@@ -65,8 +65,7 @@ public class HtmlReportGenerator implements Reporter {
     private static final Logger LOGGER = WakamitiLogger.forClass(HtmlReportGenerator.class);
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
             .registerModule(new JavaTimeModule())
-            .setSerializationInclusion(JsonInclude.Include.NON_NULL)
-            .setSerializationInclusion(JsonInclude.Include.NON_EMPTY);
+            .setSerializationInclusion(JsonInclude.Include.NON_NULL);
 
     private final freemarker.template.Configuration templateConfiguration;
     private String cssFile;

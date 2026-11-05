@@ -81,7 +81,7 @@ public class FilteredSnapshot {
         }
         filteredSnapshot.i = Strings.isNotBlank(snapshot.getId())
                 ? snapshot.getId().replaceAll("^#", "") : null;
-        filteredSnapshot.n = snapshot.getName();
+        filteredSnapshot.n = snapshot.getName() != null ? snapshot.getName() : "";
         filteredSnapshot.l = !isEmpty(snapshot.getDescription()) ? snapshot.getDescription() : null;
         filteredSnapshot.g = !isEmpty(snapshot.getTags()) ? snapshot.getTags() : null;
         filteredSnapshot.w = snapshot.getDuration() != null
