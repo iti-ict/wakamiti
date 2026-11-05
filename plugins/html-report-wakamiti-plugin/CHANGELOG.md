@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog][1],
 and this project adheres to [Semantic Versioning][2].
 
+## [Unreleased]
+
+### Fixed
+- Prevent Background nodes without a title from inheriting the scenario title in the report.
+
 
 ## [2.11.1] - 2026-09-24
 
