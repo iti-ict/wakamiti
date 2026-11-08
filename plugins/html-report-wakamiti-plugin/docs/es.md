@@ -20,6 +20,10 @@ es.iti.wakamiti:html-report-wakamiti-plugin:2.11.0
 ```
 
 
+## Filtros del visor
+
+El campo de búsqueda del visor admite varios filtros en forma de etiquetas. Escribe un texto y pulsa `Intro` o `,` para añadirlo. Todos los filtros positivos deben coincidir en el contenido del escenario (incluidos los tags); un filtro que empiece por `!` excluye las coincidencias. Selecciona una etiqueta y pulsa `Supr` o `Retroceso` para eliminarla.
+
 ## Configuración
 
 
