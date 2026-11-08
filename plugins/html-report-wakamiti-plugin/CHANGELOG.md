@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning][2].
 
 ## [Unreleased]
 
+### Added
+- Add composable search filter chips to the HTML report viewer, including negative criteria with the `!` prefix.
+
 ### Fixed
 - Prevent Background nodes without a title from inheriting the scenario title in the report.
 
