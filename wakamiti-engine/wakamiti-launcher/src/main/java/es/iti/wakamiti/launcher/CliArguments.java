@@ -121,8 +121,10 @@ public class CliArguments {
      * @throws URISyntaxException when launcher location cannot be resolved
      */
     public Configuration wakamitiConfiguration() throws URISyntaxException {
-        Configuration argumentConf = argumentConfiguration(ARG_WAKAMITI_PROPERTY, true)
-                .appendProperty(WakamitiConfiguration.DRY_RUN, String.valueOf(isNoExecution()));
+        Configuration argumentConf = argumentConfiguration(ARG_WAKAMITI_PROPERTY, true);
+        if (isNoExecution()) {
+            argumentConf = argumentConf.appendProperty(WakamitiConfiguration.DRY_RUN, "true");
+        }
         String confFile = cliCommand.getOptionValue(ARG_FILE, DEFAULT_CONF_FILE);
         return buildConfiguration(confFile, argumentConf, "wakamiti");
     }

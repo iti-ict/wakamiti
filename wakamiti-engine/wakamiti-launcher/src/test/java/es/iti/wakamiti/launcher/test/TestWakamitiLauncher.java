@@ -50,6 +50,8 @@ public class TestWakamitiLauncher {
         assertThat(result.mavenFetcherConfiguration().asMap())
                 .contains(entry("remoteRepositories", "http://maven.com"));
         assertThat(new CliArguments().parse("--dry-run").isNoExecution()).isTrue();
+        assertThat(new CliArguments().parse("-KdryRun=false", "--dry-run")
+                .wakamitiConfiguration().get("dryRun", Boolean.class)).contains(true);
     }
 
     @Test
@@ -59,6 +61,7 @@ public class TestWakamitiLauncher {
         assertThat(configuration.get("something", String.class)).isPresent();
         assertThat(configuration.get("something", String.class))
                 .contains("this_is_a_large_value_with_special_characters");
+        assertThat(configuration.get("dryRun", Boolean.class)).contains(true);
     }
 
     @Test
