@@ -459,9 +459,12 @@
             </div>
         </#if>
         <div class="nav-menu--section">
-            <label for="search-input">
-                <input id="search-input" type="search" name="search-input" placeholder="Search text" autocomplete="off" />
-            </label>
+            <div id="search-filters" class="search-filters" role="group" aria-label="Search filters">
+                <div id="search-chips" class="search-chips" role="list" aria-label="Active search filters"></div>
+                <input id="search-input" type="search" name="search-input" placeholder="Search text" autocomplete="off"
+                       aria-label="Add search filter" aria-describedby="search-filter-help" />
+                <span id="search-filter-help" class="visually-hidden">Press Enter or comma to add a filter. Prefix it with ! to exclude matching results.</span>
+            </div>
         </div>
 
         <div class="nav-menu--section">

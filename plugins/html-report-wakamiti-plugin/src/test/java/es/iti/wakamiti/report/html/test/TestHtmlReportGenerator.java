@@ -192,6 +192,20 @@ public class TestHtmlReportGenerator {
     }
 
     @Test
+    public void testReportTemplateIncludesChipSearchFilters() {
+        assertThat(xml)
+                .nodesByXPath("//div[@id='search-filters']//input[@id='search-input']")
+                .hasSize(1);
+        org.assertj.core.api.Assertions.assertThat(templateSource)
+                .contains("id=\"search-chips\"")
+                .contains("Press Enter or comma to add a filter");
+        org.assertj.core.api.Assertions.assertThat(scriptSource)
+                .contains("normalizeSearchToken")
+                .contains("matchesSearchTokens")
+                .contains("event.key !== 'Delete'");
+    }
+
+    @Test
     public void testLifecycleHooksPreserveFunctionalResultsInReport() {
         org.assertj.core.api.Assertions.assertThat(htmlLifecycle)
                 .contains("Test 7 - Lifecycle hooks 1")
