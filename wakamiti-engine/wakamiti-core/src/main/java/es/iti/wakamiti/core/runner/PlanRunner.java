@@ -104,23 +104,24 @@ public class PlanRunner {
         List<PlanNodeRunner> runners = dryRun ? buildRunners(true) : getChildren();
         boolean hasImplementedSteps = plan.descendants().anyMatch(node -> node.nodeType() == NodeType.STEP);
         boolean executeLifecycle = !dryRun && hasImplementedSteps;
-        boolean setUpError = executeLifecycle && !setUpPlan();
-        runChildren(runners, setUpError && stopExecutionOnError);
-        boolean tearDownError = executeLifecycle && !tearDownPlan();
-        if (setUpError || tearDownError) {
-            plan.prepareExecution().markFinished(Instant.now(), Result.ERROR);
+        WakamitiException setupError = executeLifecycle ? setUpPlan() : null;
+        runChildren(runners, setupError != null && stopExecutionOnError);
+        WakamitiException teardownError = executeLifecycle ? tearDownPlan() : null;
+        WakamitiException lifecycleError = setupError != null ? setupError : teardownError;
+        if (lifecycleError != null) {
+            plan.prepareExecution().markFinished(Instant.now(), Result.ERROR, lifecycleError, null);
         }
         planNodeLogger.logTestPlanResult(plan);
         wakamiti.publishEvent(Event.PLAN_RUN_FINISHED, new PlanNodeSnapshot(plan));
         return plan;
     }
 
-    private boolean setUpPlan() {
+    private WakamitiException setUpPlan() {
         try {
             lifecycleBackend().setUp(Level.PLAN);
-            return true;
+            return null;
         } catch (WakamitiException e) {
-            return false;
+            return e;
         }
     }
 
@@ -155,12 +156,12 @@ public class PlanRunner {
         }
     }
 
-    private boolean tearDownPlan() {
+    private WakamitiException tearDownPlan() {
         try {
             lifecycleBackend().tearDown(Level.PLAN);
-            return true;
+            return null;
         } catch (WakamitiException e) {
-            return false;
+            return e;
         }
     }
 

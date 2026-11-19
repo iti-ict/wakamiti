@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   per-scenario log files.
 
 ### Fixed
+- JSON reports now include `errorMessage` and `errorTrace` on the corresponding plan, feature or scenario node
+  when a `@SetUp` or `@TearDown` operation fails.
 - Preserve the `wakamiti.dryRun` configuration when the launcher is invoked without the `--dry-run` option.
 - Publish output-file lifecycle events while preparing and writing result files, rather than during report
   generation, so listeners can prepare the output before its properties are resolved.

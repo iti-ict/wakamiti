@@ -265,43 +265,46 @@ public class PlanNodeRunner {
 
     private Result executeTestCase() {
         List<Pair<Instant, Result>> results = new ArrayList<>();
-        if (prepareTestCaseExecution(results)) {
+        WakamitiException setupError = prepareTestCaseExecution(results);
+        if (setupError == null || !stopExecutionOnError()) {
             results.addAll(node.nodeType() == NodeType.LIFECYCLE_HOOK
                     ? runChildrenUntilFailure()
                     : runChildren());
         } else {
             skipPendingChildren();
         }
-        finishTestCaseExecution(results);
-        return aggregatorFinish(results);
+        WakamitiException teardownError = finishTestCaseExecution(results);
+        return aggregatorFinish(results, setupError != null ? setupError : teardownError);
     }
 
-    private boolean prepareTestCaseExecution(
+    private WakamitiException prepareTestCaseExecution(
             List<Pair<Instant, Result>> results
     ) {
         if (dryRun) {
             logger.logTestCaseHeader(node);
-            return true;
+            return null;
         }
         try {
             testCasePreExecution(node);
-            return true;
+            return null;
         } catch (WakamitiException e) {
             results.add(errorResult());
-            return !stopExecutionOnError();
+            return e;
         }
     }
 
-    private void finishTestCaseExecution(
+    private WakamitiException finishTestCaseExecution(
             List<Pair<Instant, Result>> results
     ) {
         if (dryRun) {
-            return;
+            return null;
         }
         try {
             testCasePostExecution(node);
+            return null;
         } catch (WakamitiException e) {
             results.add(errorResult());
+            return e;
         }
     }
 
@@ -330,6 +333,7 @@ public class PlanNodeRunner {
         }
 
         List<Pair<Instant, Result>> results = new ArrayList<>();
+        WakamitiException lifecycleError = null;
         boolean continueExecution = true;
         boolean hasImplementedSteps = node.descendants().anyMatch(d -> d.nodeType().isAnyOf(NodeType.STEP));
         try {
@@ -338,6 +342,7 @@ public class PlanNodeRunner {
             }
         } catch (WakamitiException e) {
             results.add(errorResult());
+            lifecycleError = e;
             continueExecution = !stopExecutionOnError();
         }
         if (continueExecution) {
@@ -351,9 +356,12 @@ public class PlanNodeRunner {
             }
         } catch (WakamitiException e) {
             results.add(errorResult());
+            if (lifecycleError == null) {
+                lifecycleError = e;
+            }
         }
 
-        return aggregatorFinish(results);
+        return aggregatorFinish(results, lifecycleError);
     }
 
     private List<Pair<Instant, Result>> runFeatureChildren(
@@ -376,11 +384,18 @@ public class PlanNodeRunner {
     private Result aggregatorFinish(
             List<Pair<Instant, Result>> results
     ) {
+        return aggregatorFinish(results, null);
+    }
+
+    private Result aggregatorFinish(
+            List<Pair<Instant, Result>> results,
+            Throwable error
+    ) {
         Pair<Instant, Result> aux = results.stream()
                 .max((p1, p2) -> Comparator.<Result>naturalOrder().compare(p1.value(), p2.value()))
                 .orElse(new Pair<>(Instant.now(), Result.FAILED));
         Result result = aux.value();
-        node.prepareExecution().markFinished(aux.key(), result);
+        node.prepareExecution().markFinished(aux.key(), result, error, null);
         return result;
     }
 

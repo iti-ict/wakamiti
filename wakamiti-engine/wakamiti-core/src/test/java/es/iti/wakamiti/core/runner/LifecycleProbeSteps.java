@@ -9,6 +9,7 @@ package es.iti.wakamiti.core.runner;
 
 
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -28,11 +29,12 @@ public class LifecycleProbeSteps implements StepContributor {
 
     public enum FailurePoint {
 
-        NONE,
         PLAN_SET_UP,
         PLAN_TEAR_DOWN,
         FEATURE_SET_UP,
-        FEATURE_TEAR_DOWN
+        FEATURE_TEAR_DOWN,
+        SCENARIO_SET_UP,
+        SCENARIO_TEAR_DOWN
 
     }
 
@@ -41,7 +43,7 @@ public class LifecycleProbeSteps implements StepContributor {
     private static final List<Integer> FEATURE_SET_UP_INSTANCES = new CopyOnWriteArrayList<>();
     private static final List<Integer> FEATURE_TEAR_DOWN_INSTANCES = new CopyOnWriteArrayList<>();
     private static final List<Boolean> SCENARIO_CONTEXTS = new CopyOnWriteArrayList<>();
-    private static volatile FailurePoint failurePoint = FailurePoint.NONE;
+    private static volatile Set<FailurePoint> failurePoints = Set.of();
     private static volatile Integer planSetUpInstance;
     private static volatile Integer planTearDownInstance;
 
@@ -52,15 +54,15 @@ public class LifecycleProbeSteps implements StepContributor {
         FEATURE_SET_UP_INSTANCES.clear();
         FEATURE_TEAR_DOWN_INSTANCES.clear();
         SCENARIO_CONTEXTS.clear();
-        failurePoint = FailurePoint.NONE;
+        failurePoints = Set.of();
         planSetUpInstance = null;
         planTearDownInstance = null;
     }
 
     public static void failAt(
-            FailurePoint point
+            FailurePoint... points
     ) {
-        failurePoint = point;
+        failurePoints = Set.of(points);
     }
 
     public static List<String> events() {
@@ -119,13 +121,13 @@ public class LifecycleProbeSteps implements StepContributor {
     @SetUp(level = Level.SCENARIO)
     public void setUpScenario() {
         SCENARIO_CONTEXTS.add(WakamitiStepRunContext.current() != null);
-        EVENTS.add("SCENARIO_SET_UP");
+        addEvent("SCENARIO_SET_UP", FailurePoint.SCENARIO_SET_UP);
     }
 
     @TearDown(level = Level.SCENARIO)
     public void tearDownScenario() {
         SCENARIO_CONTEXTS.add(WakamitiStepRunContext.current() != null);
-        EVENTS.add("SCENARIO_TEAR_DOWN");
+        addEvent("SCENARIO_TEAR_DOWN", FailurePoint.SCENARIO_TEAR_DOWN);
     }
 
     @Step("given.lifecycle.probe")
@@ -150,7 +152,7 @@ public class LifecycleProbeSteps implements StepContributor {
             FailurePoint point
     ) {
         EVENTS.add(event);
-        if (failurePoint == point) {
+        if (failurePoints.contains(point)) {
             throw new WakamitiException("forced {} error", event);
         }
     }
