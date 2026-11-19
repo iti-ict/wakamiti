@@ -1,0 +1,86 @@
+{
+  "nodeType": "AGGREGATOR",
+  "name": "Lifecycle errors",
+  "startInstant": "2026-09-10T10:00:00Z",
+  "finishInstant": "2026-09-10T10:00:01Z",
+  "duration": 1000,
+  "result": "ERROR",
+  "errorMessage": "Plan setup <failed>",
+  "errorTrace": "PlanException: Plan setup <failed>\n\tat Plan.setUp(Plan.java:10)",
+  "testCaseResults": { "ERROR": 3, "SKIPPED": 1 },
+  "childrenResults": { "ERROR": 2 },
+  "children": [
+    {
+      "nodeType": "AGGREGATOR",
+      "id": "feature-own-error",
+      "keyword": "Feature",
+      "name": "Feature with a hook error",
+      "duration": 4684,
+      "result": "ERROR",
+      "errorMessage": "Feature teardown <failed>",
+      "errorTrace": "FeatureException: Feature teardown <failed>\n\tat Feature.tearDown(Feature.java:20)",
+      "testCaseResults": { "ERROR": 1, "SKIPPED": 1 },
+      "children": [
+        {
+          "nodeType": "TEST_CASE",
+          "id": "scenario-setup-error",
+          "name": "Scenario with a setup error",
+          "keyword": "Scenario",
+          "result": "ERROR",
+          "errorMessage": "Scenario setup <failed>",
+          "errorTrace": "SetupException: Scenario setup <failed>\n\tat Scenario.setUp(Scenario.java:30)",
+          "children": [
+            { "nodeType": "STEP", "name": "Pending step", "result": "SKIPPED" }
+          ]
+        },
+        { "nodeType": "TEST_CASE", "id": "skipped-scenario", "name": "Skipped scenario", "result": "SKIPPED" }
+      ]
+    },
+    {
+      "nodeType": "AGGREGATOR",
+      "id": "feature-inherited-error",
+      "keyword": "Feature",
+      "name": "Feature with a scenario error",
+      "duration": 4680,
+      "result": "ERROR",
+      "errorMessage": "Step failed",
+      "errorTrace": "StepException: Step failed",
+      "testCaseResults": { "ERROR": 2 },
+      "children": [
+        {
+          "nodeType": "TEST_CASE",
+          "id": "errored-scenario",
+          "name": "Errored scenario",
+          "keyword": "Scenario",
+          "duration": 512,
+          "result": "ERROR",
+          "errorMessage": "Step failed",
+          "errorTrace": "StepException: Step failed",
+          "children": [
+            {
+              "nodeType": "STEP",
+              "name": "Paso de negocio A2",
+              "keyword": "*",
+              "duration": 1,
+              "result": "ERROR",
+              "errorMessage": "Step failed",
+              "errorTrace": "StepException: Step failed"
+            }
+          ]
+        },
+        {
+          "nodeType": "TEST_CASE",
+          "id": "scenario-teardown-error",
+          "name": "Scenario with a teardown error",
+          "keyword": "Scenario",
+          "result": "ERROR",
+          "errorMessage": "Scenario teardown <failed>",
+          "errorTrace": "TeardownException: Scenario teardown <failed>\n\tat Scenario.tearDown(Scenario.java:40)",
+          "children": [
+            { "nodeType": "STEP", "name": "Completed step", "result": "PASSED" }
+          ]
+        }
+      ]
+    }
+  ]
+}

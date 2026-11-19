@@ -87,6 +87,35 @@ public class TestHtmlReportGenerator {
     }
 
     @Test
+    public void testAggregateErrorPanels() throws IOException, ParserConfigurationException, SAXException {
+        load("wakamiti_aggregate_errors",
+                "htmlReport.output", "target/wakamiti_aggregate_errors.html",
+                "htmlReport.extra_info.environment", "Integration test");
+
+        try (Reader reader = Files.newBufferedReader(Path.of("src/test/resources/wakamiti_aggregate_errors.json"))) {
+            PlanNodeSnapshot plan = WakamitiAPI.instance().planSerializer().read(reader);
+            var features = FilteredSnapshot.of(plan.getChildren());
+            org.assertj.core.api.Assertions.assertThat(features.get(0).getAggregateError())
+                    .containsEntry("message", "Feature teardown <failed>")
+                    .containsEntry("trace", "FeatureException: Feature teardown <failed>\n"
+                            + "\tat Feature.tearDown(Feature.java:20)");
+            org.assertj.core.api.Assertions.assertThat(features.get(1).getAggregateError()).isNull();
+            org.assertj.core.api.Assertions.assertThat(features.get(0).getC().get(0).getAggregateError())
+                    .containsEntry("message", "Scenario setup <failed>")
+                    .containsEntry("trace", "SetupException: Scenario setup <failed>\n"
+                            + "\tat Scenario.setUp(Scenario.java:30)");
+            org.assertj.core.api.Assertions.assertThat(features.get(0).getC().get(1).getAggregateError()).isNull();
+            var stepFailure = features.get(1).getC().get(0);
+            org.assertj.core.api.Assertions.assertThat(stepFailure.getAggregateError()).isNull();
+            org.assertj.core.api.Assertions.assertThat(stepFailure.getC().get(0).getM()).isEqualTo("Step failed");
+            org.assertj.core.api.Assertions.assertThat(features.get(1).getC().get(1).getAggregateError())
+                    .containsEntry("message", "Scenario teardown <failed>")
+                    .containsEntry("trace", "TeardownException: Scenario teardown <failed>\n"
+                            + "\tat Scenario.tearDown(Scenario.java:40)");
+        }
+    }
+
+    @Test
     public void testReportTitle() {
         String elem = "//div[@id='report']/div[@class='navbar']/div[@class='report-info']/h1";
 

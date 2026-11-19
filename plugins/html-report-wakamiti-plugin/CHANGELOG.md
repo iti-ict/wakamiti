@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning][2].
 ## [Unreleased]
 
 ### Added
+- Display the first setup or teardown error recorded for each plan, feature or scenario in a dedicated panel. 
 - Add composable search filter chips to the HTML report viewer, including negative criteria with the `!` prefix.
 
 ### Fixed

@@ -17,6 +17,8 @@ const TEMPLATE_VIEW_HELPERS = {
     },
     isPassed: function () { return this._isPassed; },
     hasChildren: function () { return this._hasChildren; },
+    hasOwnError: function () { return Boolean(this.aggregateError); },
+    hasSuiteBody: function () { return this._hasChildren || Boolean(this.aggregateError); },
     hasTags: function () { return this._hasTags; },
     cResults: function () { return this._cResults; },
     sum: function () { return this._sum; },
@@ -97,6 +99,7 @@ function buildSearchText(node) {
         node.p,
         ...(node.d || []).flat(Infinity),
         node.m,
+        node.aggregateError?.message,
         node.response
     ]
         .filter(Boolean)
@@ -484,7 +487,7 @@ function filtered() {
             ...afterHooks
         ];
 
-        if (allVisible.length === 0) {
+        if (allVisible.length === 0 && !feature.aggregateError) {
             return result;
         }
 
@@ -524,6 +527,9 @@ function toggleGroup(element, className) {
     const alreadyOn = $(element).hasClass(className);
     for (const target of parent.getElementsByClassName('toggle')) {
         $(target).removeClass(className);
+        if (target.hasAttribute('aria-expanded')) {
+            target.setAttribute('aria-expanded', 'false');
+        }
     }
     if (!alreadyOn) {
         $(element).toggleClass(className);
@@ -541,7 +547,7 @@ function focusAnchor() {
         return;
     }
     const id = getUrlId();
-    $(`li:has(#${id})`).find('.suite--header .test--header-btn').addClass('on');
+    $(`li:has(#${id})`).find('.suite--header .toggle-group').addClass('on');
     $(`#${id}`).find('.test--header-btn').addClass('on');
     document.getElementById(id)?.scrollIntoView();
 }
@@ -600,6 +606,9 @@ function buttons() {
 
     $(document).on('click', '.toggle:not(.toggle-group)', function () {
         $(this).toggleClass('on');
+        if (this.hasAttribute('aria-expanded')) {
+            this.setAttribute('aria-expanded', this.classList.contains('on'));
+        }
         return false;
     });
 
