@@ -18,6 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   parameters.
 - Upgrade dependencies: `es.iti.wakamiti:wakamiti-starter`
 
+### Fixed
+- `ExecutableTreeNode.errors()` includes errors recorded on aggregate nodes as well as their descendants, with the
+  aggregate's own error first.
+
 
 ## [2.11.0] - 2026-09-24
 
