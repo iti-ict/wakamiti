@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Observers are now notified of every plan node that is skipped without being executed (for example, after an error
   when `stopExecutionOnError` is enabled), so tools following the execution can account for them as they happen.
+- Execution results now have a human-readable name (e.g. "not implemented") for displaying them to users.
 - Extensible HTTP token provider API with configurable retrieval strategies and optional shared token caching.
 - `JwtProvider` and its configuration for credential-based JWT retrieval, configurable JSON fields and token path, and
   expiration-aware caching.

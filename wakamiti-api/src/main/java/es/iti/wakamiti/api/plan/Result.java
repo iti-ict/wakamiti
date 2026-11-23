@@ -22,33 +22,50 @@ public enum Result implements Comparable<Result> {
      * The node and all of its children have been executed
      * successfully.
      */
-    PASSED,
+    PASSED("passed"),
 
     /**
      * The node could not be executed because it has no runnable steps.
      */
-    NOT_IMPLEMENTED,
+    NOT_IMPLEMENTED("not implemented"),
 
     /**
      * The node was intentionally not executed because a previous prerequisite
      * failed or was filtered out.
      */
-    SKIPPED,
+    SKIPPED("skipped"),
 
     /**
      * The node definition cannot be resolved into an executable step.
      */
-    UNDEFINED,
+    UNDEFINED("undefined"),
 
     /**
      * The node completed but assertions or validations did not pass.
      */
-    FAILED,
+    FAILED("failed"),
 
     /**
      * The node execution aborted due to an unexpected runtime error.
      */
-    ERROR;
+    ERROR("error");
+
+    private final String label;
+
+    Result(
+            String label
+    ) {
+        this.label = label;
+    }
+
+    /**
+     * Returns the human-readable name of this result, suitable for console output.
+     *
+     * @return the lowercase display name, such as {@code "not implemented"}.
+     */
+    public String label() {
+        return label;
+    }
 
     /**
      * Checks if the result represents a successful execution.
