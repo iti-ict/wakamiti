@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Upgrade dependencies: `es.iti.wakamiti:wakamiti-api`, `es.iti.wakamiti:wakamiti-starter`
 - Keep launcher console logging at `INFO` while applying `wakamiti.log.level` only to file logging, including
   per-scenario log files.
+- The Docker image now runs as the non-root user `wakamiti` (uid/gid 1000) instead of `root`, so the files generated
+  during execution are no longer owned by root.
 
 ### Fixed
 - JSON reports now include `errorMessage` and `errorTrace` on the corresponding plan, feature or scenario node

@@ -13,11 +13,14 @@ LABEL org.label-schema.description="Wakamiti core"
 LABEL org.label-schema.url="https://iti-ict.github.io/wakamiti/"
 LABEL org.label-schema.version=$BUILD_VERSION
 
+RUN addgroup -g 1000 wakamitigroup && \
+    adduser -u 1000 -G wakamitigroup -D wakamiti
+
 WORKDIR /wakamiti
 
 ENV TZ=Europe/Madrid
 ENV WAKAMITI_HOME=/opt/wakamiti
-ENV WAKAMITI_REPOSITORY=/root/.local/share/wakamiti/repository
+ENV WAKAMITI_REPOSITORY=/home/wakamiti/.local/share/wakamiti/repository
 
 RUN apk add --no-cache bash libxext libxrender libxtst libxi fontconfig ttf-dejavu
 
@@ -36,6 +39,8 @@ RUN mkdir -p $WAKAMITI_REPOSITORY \
     && ln -s $WAKAMITI_HOME/wakamiti /usr/local/bin/wakamiti \
     && chmod +x /usr/local/bin/wakamiti
 
+RUN chown -R wakamiti:wakamitigroup /wakamiti
 
+USER wakamiti
 
 ENTRYPOINT ["/entrypoint.sh"]
