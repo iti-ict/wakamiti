@@ -19,6 +19,6 @@
     "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
-    "sass": "^1.104.0"
+    "sass": "^1.108.2"
   }
 }
