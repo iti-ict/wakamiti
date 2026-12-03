@@ -16,7 +16,7 @@
     "feather-icons": "^4.29.2",
     "jszip": "^3.10.2",
     "mdast-util-toc": "^7.2.0",
-    "unist-util-visit": "^5.1.0"
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
     "sass": "^1.104.0"
