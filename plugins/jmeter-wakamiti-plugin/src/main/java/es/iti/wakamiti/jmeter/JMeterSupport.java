@@ -51,6 +51,7 @@ import us.abstracta.jmeter.javadsl.core.DslTestPlan;
 import us.abstracta.jmeter.javadsl.core.TestPlanStats;
 import us.abstracta.jmeter.javadsl.core.configs.BaseConfigElement;
 import us.abstracta.jmeter.javadsl.core.configs.DslCsvDataSet;
+import us.abstracta.jmeter.javadsl.core.engines.EmbeddedJmeterEngine;
 import us.abstracta.jmeter.javadsl.core.listeners.BaseListener;
 import us.abstracta.jmeter.javadsl.core.threadgroups.DslDefaultThreadGroup;
 import us.abstracta.jmeter.javadsl.http.DslHttpDefaults;
@@ -171,7 +172,11 @@ public class JMeterSupport {
     }
 
     protected void executePlan() throws IOException {
-        stats = newTestPlan().run();
+        // JMeter's summary is never written to stdout; it goes to the logger only when TRACE is enabled
+        EmbeddedJmeterEngine engine = new EmbeddedJmeterEngine()
+                .prop("summariser.out", "false")
+                .prop("summariser.log", String.valueOf(LOGGER.isTraceEnabled()));
+        stats = engine.run(newTestPlan());
     }
 
     /**
