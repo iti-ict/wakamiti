@@ -148,4 +148,4 @@ The current states available in Wakamiti are:
 
 ## Here's the demo!
 
-![demo](asciinema:/wakamiti_en.cast?poster=npt:2:13&cols=86&fit=width)
+![demo](asciinema:/wakamiti_en.cast?poster=npt:2:25&cols=86&fit=width)

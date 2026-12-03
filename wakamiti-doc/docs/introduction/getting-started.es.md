@@ -154,4 +154,4 @@ Los estados que existen actualmente en Wakamiti son:
 
 ## ¡Aquí la demo!
 
-![demo](asciinema:/wakamiti.cast?poster=npt:2:13&cols=86&fit=width)
+![demo](asciinema:/wakamiti.cast?poster=npt:2:&cols=86&fit=width)
