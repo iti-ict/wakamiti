@@ -119,15 +119,15 @@ Las pruebas se ejecutan con el terminal, desde el directorio de trabajo (el que 
 el fichero `.feature` que hemos creado), con el siguiente comando:
 
 * Windows:
-```Shell tags=type name=cmd copy=true
+```shell tabs=type name=cmd copy=true
 docker run --rm -v "%cd%:/wakamiti" wakamiti/wakamiti
 ```
-```Shell tags=type name=powershell copy=true
+```shell tabs=type name=powershell copy=true
 docker run --rm -v "${PWD}:/wakamiti" wakamiti/wakamiti
 ```
 
 * Linux:
-```Shell copy=true
+```shell copy=true
 docker run --rm -v "$(pwd):/wakamiti" --add-host=host.docker.internal:host-gateway wakamiti/wakamiti
 ```
 Con este comando, se lanzarán todas las pruebas que haya en el directorio,
@@ -154,4 +154,4 @@ Los estados que existen actualmente en Wakamiti son:
 
 ## ¡Aquí la demo!
 
-![demo](asciinema:/wakamiti.cast?poster=npt:2:25&cols=86&fit=width)
+![demo](asciinema:/wakamiti.cast?poster=npt:2:13&cols=86&fit=width)

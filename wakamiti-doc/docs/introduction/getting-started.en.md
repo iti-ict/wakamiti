@@ -115,16 +115,16 @@ Tests are executed with the terminal, from the working directory (the one contai
 `.feature` file we have created), with the following command:
 
 * Windows:
-```Shell tags=type name=cmd copy=true
-docker run --rm -v "%cd%:/wakamiti" wakamiti/wakamiti
+```shell tabs=type name=cmd copy=true
+docker run --rm -it -v "%cd%:/wakamiti" wakamiti/wakamiti
 ```
-```Shell tags=type name=powershell copy=true
-docker run --rm -v "${PWD}:/wakamiti" wakamiti/wakamiti
+```shell tabs=type name=powershell copy=true
+docker run --rm -it -v "${PWD}:/wakamiti" wakamiti/wakamiti
 ```
 
 * Linux:
-```Shell copy=true
-docker run --rm -v "$(pwd):/wakamiti" --add-host=host.docker.internal:host-gateway wakamiti/wakamiti
+```shell copy=true
+docker run --rm -it -v "$(pwd):/wakamiti" --add-host=host.docker.internal:host-gateway wakamiti/wakamiti
 ```
 With this command, the latest version of Wakamiti will be downloaded. To work with a specific version, it should be
 specified in the Docker command as follows: `wakamiti/wakamiti:version`. The available versions can be checked in the
@@ -148,4 +148,4 @@ The current states available in Wakamiti are:
 
 ## Here's the demo!
 
-![demo](asciinema:/wakamiti_en.cast?poster=npt:2:25&cols=86&fit=width)
+![demo](asciinema:/wakamiti_en.cast?poster=npt:2:13&cols=86&fit=width)

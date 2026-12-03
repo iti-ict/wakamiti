@@ -35,13 +35,13 @@ docker logs -f app-petclinic
 ### Windows
 
 ```shell
-docker run --rm -v "%cd%/wakamiti:/wakamiti" wakamiti/wakamiti
+docker run --rm -ti -v "%cd%/wakamiti:/wakamiti" wakamiti/wakamiti
 ```
 
 ### Linux
 
 ```shell
-docker run --rm -v "$(pwd)/wakamiti:/wakamiti" --add-host=host.docker.internal:host-gateway wakamiti/wakamiti
+docker run --rm -ti -v "$(pwd)/wakamiti:/wakamiti" --add-host=host.docker.internal:host-gateway wakamiti/wakamiti
 ```
 
 ## Limpiar contenedores del ejemplo
