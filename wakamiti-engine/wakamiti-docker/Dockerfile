@@ -35,11 +35,10 @@ RUN mkdir -p $WAKAMITI_REPOSITORY \
     && chmod +x /repository \
     && chmod +x /entrypoint.sh \
     && chmod +x $WAKAMITI_HOME/wakamiti \
-    && echo $WAKAMITI_HOME >> ~/.profile \
     && ln -s $WAKAMITI_HOME/wakamiti /usr/local/bin/wakamiti \
     && chmod +x /usr/local/bin/wakamiti
 
-RUN chown -R wakamiti:wakamitigroup /wakamiti
+RUN chown -R wakamiti:wakamitigroup /wakamiti /home/wakamiti
 
 USER wakamiti
 
