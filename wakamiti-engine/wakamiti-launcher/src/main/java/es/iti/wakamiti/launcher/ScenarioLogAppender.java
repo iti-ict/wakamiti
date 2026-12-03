@@ -18,7 +18,6 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 
-import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.core.Appender;
 import org.apache.logging.log4j.core.Filter;
 import org.apache.logging.log4j.core.LogEvent;
@@ -26,7 +25,6 @@ import org.apache.logging.log4j.core.LoggerContext;
 import org.apache.logging.log4j.core.appender.AbstractAppender;
 import org.apache.logging.log4j.core.config.Configuration;
 import org.apache.logging.log4j.core.config.LoggerConfig;
-import org.apache.logging.log4j.core.filter.ThresholdFilter;
 import org.apache.logging.log4j.core.layout.PatternLayout;
 
 
@@ -42,12 +40,10 @@ final class ScenarioLogAppender extends AbstractAppender {
 
     private final Map<Path, OutputStream> streams;
 
-    private ScenarioLogAppender(
-            Level level
-    ) {
+    private ScenarioLogAppender() {
         super(
                 APPENDER_NAME,
-                ThresholdFilter.createFilter(level, Filter.Result.ACCEPT, Filter.Result.DENY),
+                (Filter) null,
                 PatternLayout.newBuilder().withPattern(LOG_FILE_PATTERN).build(),
                 true,
                 null
@@ -57,8 +53,7 @@ final class ScenarioLogAppender extends AbstractAppender {
 
     static void install(
             LoggerContext context,
-            String loggerName,
-            Level level
+            String loggerName
     ) {
         Configuration configuration = context.getConfiguration();
         Appender previousAppender = configuration.getAppender(APPENDER_NAME);
@@ -69,7 +64,7 @@ final class ScenarioLogAppender extends AbstractAppender {
             namedLogger.removeAppender(APPENDER_NAME);
             configuration.getAppenders().remove(APPENDER_NAME);
         }
-        ScenarioLogAppender appender = new ScenarioLogAppender(level);
+        ScenarioLogAppender appender = new ScenarioLogAppender();
         appender.start();
         configuration.addAppender(appender);
         configuration.getRootLogger().addAppender(appender, null, null);

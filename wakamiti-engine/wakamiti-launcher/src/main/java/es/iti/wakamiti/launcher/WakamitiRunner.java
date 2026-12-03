@@ -8,6 +8,7 @@
 package es.iti.wakamiti.launcher;
 
 
+import java.io.Console;
 import java.net.URISyntaxException;
 
 import es.iti.wakamiti.api.WakamitiException;
@@ -67,7 +68,7 @@ public class WakamitiRunner {
             if (!plan.hasChildren()) {
                 WakamitiLauncher.logger().warn("Test Plan is empty!");
             } else {
-                wakamiti.executePlan(plan, configuration);
+                runPlan(wakamiti, plan, configuration);
             }
             return plan.result().map(Result::isPassed).orElse(false);
         } catch (ConfigurationException e) {
@@ -77,6 +78,46 @@ public class WakamitiRunner {
             throw new WakamitiException(e);
         }
         return false;
+    }
+
+    private void runPlan(
+            Wakamiti wakamiti,
+            PlanNode plan,
+            Configuration configuration
+    ) {
+        if (WakamitiLauncher.debugMode()) {
+            wakamiti.executePlan(plan, configuration);
+            return;
+        }
+        try (LauncherProgressRenderer progressRenderer = new LauncherProgressRenderer(System.out, isTerminal(), isRichTerminal(configuration))) {
+            wakamiti.addEventDispatcherObserver(progressRenderer);
+            try {
+                wakamiti.executePlan(plan, configuration);
+            } finally {
+                wakamiti.removeEventDispatcherObserver(progressRenderer);
+            }
+        }
+    }
+
+    /**
+     * Detects whether stdout is an interactive terminal. {@code System.console()} is reliable on Java 17, but from
+     * JDK 22 it may be non-null even when the output is redirected, where {@code Console.isTerminal()} must be used.
+     */
+    private static boolean isTerminal() {
+        return System.console() != null;
+    }
+
+    /**
+     * Whether colors and block characters can be used: interactive terminal whose charset can encode them, and
+     * not disabled through {@code --no-color} / {@code wakamiti.color: false}.
+     */
+    private static boolean isRichTerminal(
+            Configuration configuration
+    ) {
+        Console console = System.console();
+        return console != null
+                && configuration.get("color", Boolean.class).orElse(true)
+                && console.charset().newEncoder().canEncode('\u2588');
     }
 
     /**

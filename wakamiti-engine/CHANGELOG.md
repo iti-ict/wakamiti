@@ -10,8 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Upgrade dependencies: `es.iti.wakamiti:wakamiti-api`, `es.iti.wakamiti:wakamiti-starter`
-- Keep launcher console logging at `INFO` while applying `wakamiti.log.level` only to file logging, including
-  per-scenario log files.
+- The launcher console shows a progress bar and, when the execution ends, a summary (plan result, features and
+  scenarios per result, and execution time) instead of the per-step log output; warnings and errors are still shown.
+  `--debug` or `wakamiti.debug: true` restore the full log output at the configured `wakamiti.log.level`. Colors can be
+  disabled with `--no-color` or `wakamiti.color: false`.
 - The Docker image now runs as the non-root user `wakamiti` (uid/gid 1000) instead of `root`, so the files generated
   during execution are no longer owned by root.
 

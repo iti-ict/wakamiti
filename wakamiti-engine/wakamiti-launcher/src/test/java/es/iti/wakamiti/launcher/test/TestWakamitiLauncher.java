@@ -61,6 +61,7 @@ public class TestWakamitiLauncher {
         assertThat(configuration.get("something", String.class)).isPresent();
         assertThat(configuration.get("something", String.class))
                 .contains("this_is_a_large_value_with_special_characters");
+        assertThat(configuration.get("debug", Boolean.class)).contains(true);
         assertThat(configuration.get("dryRun", Boolean.class)).contains(true);
     }
 
@@ -89,8 +90,7 @@ public class TestWakamitiLauncher {
                         && Files.linesOf(file, Charset.defaultCharset()).stream()
                                 .anyMatch(l -> l.contains("Info console and file message")));
         assertThat(consoleOutput)
-                .contains("Info console and file message")
-                .doesNotContain("Debug file message");
+                .doesNotContain("Debug file message", "Info console and file message");
     }
 
     @Test
@@ -127,8 +127,41 @@ public class TestWakamitiLauncher {
     }
 
     @Test
-    public void testConfiguredLogLevelDoesNotChangeConsoleWithoutLogFile() {
-        String args = "--dry-run -KresourceTypes=gherkin -Klog.level=debug";
+    public void testConsoleShowsNoLogsWithoutDebug() {
+        String consoleOutput = launchAndLog("--dry-run -KresourceTypes=gherkin -Klog.level=debug");
+
+        assertThat(consoleOutput)
+                .doesNotContain("Debug console message", "Info console message");
+    }
+
+    @Test
+    public void testConsoleShowsLogsWithDebugOption() {
+        String consoleOutput = launchAndLog("--debug --dry-run -KresourceTypes=gherkin -Klog.level=debug");
+
+        assertThat(consoleOutput)
+                .contains("Debug console message", "Info console message");
+    }
+
+    @Test
+    public void testDebugUsesInfoLevelByDefault() {
+        String consoleOutput = launchAndLog("--debug --dry-run -KresourceTypes=gherkin");
+
+        assertThat(consoleOutput)
+                .contains("Info console message")
+                .doesNotContain("Debug console message");
+    }
+
+    @Test
+    public void testConsoleShowsLogsWithDebugConfiguration() {
+        String consoleOutput = launchAndLog("--dry-run -KresourceTypes=gherkin -Kdebug=true -Klog.level=debug");
+
+        assertThat(consoleOutput)
+                .contains("Debug console message", "Info console message");
+    }
+
+    private String launchAndLog(
+            String args
+    ) {
         try (MockedConstruction<WakamitiLauncherFetcher> mockPaymentService =
                      Mockito.mockConstruction(WakamitiLauncherFetcher.class, (mock, context) ->
                              when(mock.fetchAndUpdateClasspath()).thenReturn(new ArrayList<>()))
@@ -139,13 +172,8 @@ public class TestWakamitiLauncher {
                 WakamitiLauncher.main(args.split(" "));
             }
         }
-
         Logger logger = WakamitiLogger.forClass(this.getClass());
-        String consoleOutput = logMessages(logger, "Debug console message", "Info console message");
-
-        assertThat(consoleOutput)
-                .contains("Info console message")
-                .doesNotContain("Debug console message");
+        return logMessages(logger, "Debug console message", "Info console message");
     }
 
     @Test

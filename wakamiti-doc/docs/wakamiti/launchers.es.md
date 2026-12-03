@@ -324,11 +324,32 @@ wakamiti -h
 ### `-d`, `--debug`
 - Tipo: `boolean` (flag)
 
-Activa trazas de depuración. Si no se define [`wakamiti.log.level`](/wakamiti/architecture#wakamitiloglevel), se usa `debug`.
+Restaura la salida completa de logs por consola (features, escenarios, pasos y mensajes del motor) al nivel indicado en
+[`wakamiti.log.level`](/wakamiti/architecture#wakamitiloglevel). Equivale a definir `wakamiti.debug: true` en la
+configuración.
+
+Sin esta opción la consola muestra una barra de progreso (escenarios completados, resultados hasta el momento y tiempo
+transcurrido) y, al terminar la ejecución, un resumen con el resultado del plan, las features y escenarios por resultado
+y el tiempo de ejecución. Los avisos y errores se siguen mostrando. En una terminal interactiva la barra se actualiza en
+la misma línea; en caso contrario (CI, pipes, contenedores) se imprime una línea nueva cada vez que avanza el porcentaje
+y, como mínimo, cada 15 segundos. Los colores se pueden desactivar con [`--no-color`](#--no-color), o `wakamiti.color: false`. Los ficheros de
+log (`wakamiti.log.path`) no se ven afectados.
 
 Ejemplo:
 ```shell copy=true
 wakamiti -d
+```
+
+
+### `--no-color`
+- Tipo: `boolean` (flag)
+
+Desactiva los colores y los caracteres de bloque en la barra de progreso y el resumen de la consola (se usa ASCII
+plano). Equivale a definir `wakamiti.color: false` en la configuración.
+
+Ejemplo:
+```shell copy=true
+wakamiti --no-color
 ```
 
 

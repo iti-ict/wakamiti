@@ -13,6 +13,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -22,10 +23,13 @@ import org.slf4j.Logger;
 import es.iti.wakamiti.api.BackendFactory;
 import es.iti.wakamiti.api.WakamitiConfiguration;
 import es.iti.wakamiti.api.WakamitiException;
+import es.iti.wakamiti.api.event.Event;
+import es.iti.wakamiti.api.extensions.EventObserver;
 import es.iti.wakamiti.api.imconfig.Configuration;
 import es.iti.wakamiti.api.plan.NodeType;
 import es.iti.wakamiti.api.plan.PlanNode;
 import es.iti.wakamiti.api.plan.Result;
+import es.iti.wakamiti.core.Wakamiti;
 
 
 public class PlanRunnerErrorHandlingTest {
@@ -122,6 +126,49 @@ public class PlanRunnerErrorHandlingTest {
         assertThat(firstExecutions).hasValue(1);
         assertThat(secondExecutions).hasValue(0);
         assertThat(secondNode.result()).contains(Result.SKIPPED);
+    }
+
+    @Test
+    public void testPlanNodeRunnerPublishesSkippedEventForSkippedSiblings() {
+        PlanNode firstNode = new PlanNode(NodeType.STEP, List.of());
+        PlanNode secondNode = new PlanNode(NodeType.STEP, List.of());
+        TestablePlanNodeRunner runner = new TestablePlanNodeRunner(
+                new PlanNode(NodeType.AGGREGATOR, List.of(firstNode, secondNode)),
+                WakamitiConfiguration.DEFAULTS.append(
+                        Configuration.factory().fromPairs(STOP_EXECUTION_ON_ERROR, "true")
+                ),
+                List.of(
+                        fixedRunner(firstNode, Result.ERROR, new AtomicInteger()),
+                        fixedRunner(secondNode, Result.PASSED, new AtomicInteger())
+                ),
+                false
+        );
+        List<String> events = new ArrayList<>();
+        EventObserver observer = new EventObserver() {
+
+            @Override
+            public void eventReceived(
+                    Event event
+            ) {
+                events.add(event.type());
+            }
+
+            @Override
+            public boolean acceptType(
+                    String eventType
+            ) {
+                return Event.NODE_RUN_SKIPPED.equals(eventType);
+            }
+
+        };
+        Wakamiti.instance().addEventDispatcherObserver(observer);
+        try {
+            runner.runNode();
+        } finally {
+            Wakamiti.instance().removeEventDispatcherObserver(observer);
+        }
+
+        assertThat(events).containsExactly(Event.NODE_RUN_SKIPPED);
     }
 
     @Test

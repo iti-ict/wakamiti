@@ -699,6 +699,7 @@ public class PlanNodeRunner {
         Instant instant = Instant.now();
         node.prepareExecution().markStarted(instant);
         node.prepareExecution().markFinished(instant, Result.SKIPPED);
+        Wakamiti.instance().publishEvent(Event.NODE_RUN_SKIPPED, new PlanNodeSnapshot(node));
     }
 
     private static void markSkippedRecursively(
