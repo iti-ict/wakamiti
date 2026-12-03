@@ -18,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   during execution are no longer owned by root.
 
 ### Fixed
+- The Docker image now includes the latest security updates of its operating system packages, fixing known
+  vulnerabilities reported in the previous image.
 - JSON reports now include `errorMessage` and `errorTrace` on the corresponding plan, feature or scenario node
   when a `@SetUp` or `@TearDown` operation fails.
 - Preserve the `wakamiti.dryRun` configuration when the launcher is invoked without the `--dry-run` option.

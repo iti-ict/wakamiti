@@ -22,7 +22,7 @@ ENV TZ=Europe/Madrid
 ENV WAKAMITI_HOME=/opt/wakamiti
 ENV WAKAMITI_REPOSITORY=/home/wakamiti/.local/share/wakamiti/repository
 
-RUN apk add --no-cache bash libxext libxrender libxtst libxi fontconfig ttf-dejavu
+RUN apk upgrade --no-cache && apk add --no-cache bash libxext libxrender libxtst libxi fontconfig ttf-dejavu
 
 COPY src/entrypoint.sh /
 
