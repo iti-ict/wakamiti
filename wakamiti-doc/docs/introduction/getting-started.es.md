@@ -120,10 +120,10 @@ el fichero `.feature` que hemos creado), con el siguiente comando:
 
 * Windows:
 ```shell tabs=type name=cmd copy=true
-docker run --rm -v "%cd%:/wakamiti" wakamiti/wakamiti
+docker run --rm -it -v "%cd%:/wakamiti" wakamiti/wakamiti
 ```
 ```shell tabs=type name=powershell copy=true
-docker run --rm -v "${PWD}:/wakamiti" wakamiti/wakamiti
+docker run --rm -it -v "${PWD}:/wakamiti" wakamiti/wakamiti
 ```
 
 * Linux:
