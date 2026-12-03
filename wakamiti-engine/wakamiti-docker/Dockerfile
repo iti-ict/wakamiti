@@ -22,7 +22,7 @@ ENV TZ=Europe/Madrid
 ENV WAKAMITI_HOME=/opt/wakamiti
 ENV WAKAMITI_REPOSITORY=/home/wakamiti/.local/share/wakamiti/repository
 
-RUN apk upgrade --no-cache && apk add --no-cache bash libxext libxrender libxtst libxi fontconfig ttf-dejavu
+RUN apk upgrade --no-cache && apk add --no-cache bash su-exec libxext libxrender libxtst libxi fontconfig ttf-dejavu
 
 COPY src/entrypoint.sh /
 
@@ -40,6 +40,8 @@ RUN mkdir -p $WAKAMITI_REPOSITORY \
 
 RUN chown -R wakamiti:wakamitigroup /wakamiti /home/wakamiti
 
-USER wakamiti
+# The entrypoint starts as root only to match the 'wakamiti' uid/gid with the owner of the mounted /wakamiti,
+# and then drops privileges (su-exec), so Wakamiti never runs as root.
+#USER wakamiti
 
 ENTRYPOINT ["/entrypoint.sh"]

@@ -14,8 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   scenarios per result, and execution time) instead of the per-step log output; warnings and errors are still shown.
   `--debug` or `wakamiti.debug: true` restore the full log output at the configured `wakamiti.log.level`. Colors can be
   disabled with `--no-color` or `wakamiti.color: false`.
-- The Docker image now runs as the non-root user `wakamiti` (uid/gid 1000) instead of `root`, so the files generated
-  during execution are no longer owned by root.
+- The Docker image no longer runs Wakamiti as `root`: it runs as the user `wakamiti`, which takes the uid/gid of the
+  owner of the directory mounted at `/wakamiti` (uid/gid 1000 by default), so the files generated during execution
+  belong to the host user instead of root.
 
 ### Fixed
 - The Docker image now includes the latest security updates of its operating system packages, fixing known
