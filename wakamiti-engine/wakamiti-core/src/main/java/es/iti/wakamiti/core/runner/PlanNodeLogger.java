@@ -86,6 +86,23 @@ public class PlanNodeLogger {
     }
 
     /**
+     * Logs a framed heading: a line of dashes, the title and an optional suffix, and a closing line of dashes.
+     */
+    private void logBox(
+            String title,
+            String suffix,
+            Object... suffixArgs
+    ) {
+        String dashes = "-".repeat(title.length() + HEADING_PADDING);
+        Object[] args = new Object[suffixArgs.length + 1];
+        args[0] = "| " + title + " |";
+        System.arraycopy(suffixArgs, 0, args, 1, suffixArgs.length);
+        logger.info("{highlight}", dashes);
+        logger.info("{highlight}" + suffix, args);
+        logger.info("{highlight}", dashes);
+    }
+
+    /**
      * Logs the header information for the entire test plan.
      *
      * @param plan The root node of the test plan.
@@ -140,14 +157,7 @@ public class PlanNodeLogger {
         }
         currentFeatureNumber++;
         if (logger.isInfoEnabled()) {
-            logger.info("{highlight}", "-".repeat(node.name().length() + HEADING_PADDING));
-            logger.info(
-                    "{highlight} (Feature {}/{})",
-                    "| " + node.name() + " |",
-                    currentFeatureNumber,
-                    totalNumberFeatures
-            );
-            logger.info("{highlight}", "-".repeat(node.name().length() + HEADING_PADDING));
+            logBox(node.name(), " (Feature {}/{})", currentFeatureNumber, totalNumberFeatures);
         }
     }
 
@@ -169,14 +179,7 @@ public class PlanNodeLogger {
                 name.add(node.keyword());
             }
             name.add(resolveNodeName(node));
-            logger.info("{highlight}", "-".repeat(name.length() + HEADING_PADDING));
-            logger.info(
-                    "{highlight} (Test Case {}/{})",
-                    "| " + name + " |",
-                    currentTestCaseNumber,
-                    totalNumberTestCases
-            );
-            logger.info("{highlight}", "-".repeat(name.length() + HEADING_PADDING));
+            logBox(name.toString(), " (Test Case {}/{})", currentTestCaseNumber, totalNumberTestCases);
         }
     }
 
@@ -198,12 +201,7 @@ public class PlanNodeLogger {
                 name.add(StringUtils.capitalize(gherkinType) + " hook");
             }
             name.add(resolveNodeName(node));
-            logger.info("{highlight}", "-".repeat(name.length() + HEADING_PADDING));
-            logger.info(
-                    "{highlight}",
-                    "| " + name + " |"
-            );
-            logger.info("{highlight}", "-".repeat(name.length() + HEADING_PADDING));
+            logBox(name.toString(), "");
         }
     }
 
