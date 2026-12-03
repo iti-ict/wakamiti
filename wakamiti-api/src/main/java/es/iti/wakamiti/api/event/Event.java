@@ -44,6 +44,12 @@ public class Event {
      */
     public static final String NODE_RUN_FINISHED = "NODE_RUN_FINISHED";
     /**
+     * Event emitted when a plan node (and each of its descendants) is skipped without being executed, for example
+     * after an error when {@code stopExecutionOnError} is enabled. It is published instead of
+     * {@link #NODE_RUN_STARTED} and {@link #NODE_RUN_FINISHED}. Its payload is a snapshot of the skipped node.
+     */
+    public static final String NODE_RUN_SKIPPED = "NODE_RUN_SKIPPED";
+    /**
      * Event emitted immediately before a backend step implementation is
      * invoked.
      */

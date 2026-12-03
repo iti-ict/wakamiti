@@ -20,6 +20,10 @@ es.iti.wakamiti:html-report-wakamiti-plugin:2.11.0
 ```
 
 
+## Viewer filters
+
+The viewer search field accepts multiple chip filters. Type text and press `Enter` or `,` to add it. Every positive filter must match the scenario content (including tags); a filter starting with `!` excludes matches. Select a chip and press `Delete` or `Backspace` to remove it.
+
 ## Options
 
 

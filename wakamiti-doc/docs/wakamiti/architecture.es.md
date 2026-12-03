@@ -336,6 +336,35 @@ wakamiti:
 ```
 
 
+### `wakamiti.debug`
+- Tipo: `boolean`
+- por defecto: `false`
+
+Solo aplica al [lanzador CLI](/wakamiti/launchers#wakamiti-cli). Por defecto su consola muestra una barra de progreso y
+un resumen final en lugar del log paso a paso. Si se activa, se muestra la salida completa de logs (igual que la opción
+[`--debug`](/wakamiti/launchers#-d---debug)).
+
+Ejemplo:
+```yaml
+wakamiti:
+  debug: true
+```
+
+
+### `wakamiti.color`
+- Tipo: `boolean`
+- por defecto: `true`
+
+Solo aplica al [lanzador CLI](/wakamiti/launchers#wakamiti-cli). Si es `false`, desactiva los colores en la barra de
+progreso y el resumen de su consola (igual que la opción [`--no-color`](/wakamiti/launchers#--no-color)).
+
+Ejemplo:
+```yaml
+wakamiti:
+  color: false
+```
+
+
 ### `wakamiti.log.level`
 - Tipo: `string`
 - por defecto: `info`

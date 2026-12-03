@@ -265,41 +265,46 @@ public class PlanNodeRunner {
 
     private Result executeTestCase() {
         List<Pair<Instant, Result>> results = new ArrayList<>();
-        if (prepareTestCaseExecution(results)) {
-            results.addAll(runChildren());
+        WakamitiException setupError = prepareTestCaseExecution(results);
+        if (setupError == null || !stopExecutionOnError()) {
+            results.addAll(node.nodeType() == NodeType.LIFECYCLE_HOOK
+                    ? runChildrenUntilFailure()
+                    : runChildren());
         } else {
             skipPendingChildren();
         }
-        finishTestCaseExecution(results);
-        return aggregatorFinish(results);
+        WakamitiException teardownError = finishTestCaseExecution(results);
+        return aggregatorFinish(results, setupError != null ? setupError : teardownError);
     }
 
-    private boolean prepareTestCaseExecution(
+    private WakamitiException prepareTestCaseExecution(
             List<Pair<Instant, Result>> results
     ) {
         if (dryRun) {
             logger.logTestCaseHeader(node);
-            return true;
+            return null;
         }
         try {
             testCasePreExecution(node);
-            return true;
+            return null;
         } catch (WakamitiException e) {
             results.add(errorResult());
-            return !stopExecutionOnError();
+            return e;
         }
     }
 
-    private void finishTestCaseExecution(
+    private WakamitiException finishTestCaseExecution(
             List<Pair<Instant, Result>> results
     ) {
         if (dryRun) {
-            return;
+            return null;
         }
         try {
             testCasePostExecution(node);
+            return null;
         } catch (WakamitiException e) {
             results.add(errorResult());
+            return e;
         }
     }
 
@@ -328,6 +333,7 @@ public class PlanNodeRunner {
         }
 
         List<Pair<Instant, Result>> results = new ArrayList<>();
+        WakamitiException lifecycleError = null;
         boolean continueExecution = true;
         boolean hasImplementedSteps = node.descendants().anyMatch(d -> d.nodeType().isAnyOf(NodeType.STEP));
         try {
@@ -336,10 +342,11 @@ public class PlanNodeRunner {
             }
         } catch (WakamitiException e) {
             results.add(errorResult());
+            lifecycleError = e;
             continueExecution = !stopExecutionOnError();
         }
         if (continueExecution) {
-            results.addAll(runChildren());
+            results.addAll(runFeatureChildren(beforeRunners, scenarioRunners, afterRunners));
         } else {
             skipPendingChildren();
         }
@@ -349,19 +356,46 @@ public class PlanNodeRunner {
             }
         } catch (WakamitiException e) {
             results.add(errorResult());
+            if (lifecycleError == null) {
+                lifecycleError = e;
+            }
         }
 
-        return aggregatorFinish(results);
+        return aggregatorFinish(results, lifecycleError);
+    }
+
+    private List<Pair<Instant, Result>> runFeatureChildren(
+            List<PlanNodeRunner> beforeRunners,
+            List<PlanNodeRunner> scenarioRunners,
+            List<PlanNodeRunner> afterRunners
+    ) {
+        List<Pair<Instant, Result>> results = new ArrayList<>();
+        List<Pair<Instant, Result>> beforeResults = runSelectedChildren(beforeRunners);
+        results.addAll(beforeResults);
+        if (beforeResults.stream().allMatch(result -> result.value().isPassed())) {
+            results.addAll(runSelectedChildren(scenarioRunners));
+        } else {
+            scenarioRunners.forEach(PlanNodeRunner::skipIfPending);
+        }
+        results.addAll(runSelectedChildren(afterRunners));
+        return results;
     }
 
     private Result aggregatorFinish(
             List<Pair<Instant, Result>> results
     ) {
+        return aggregatorFinish(results, null);
+    }
+
+    private Result aggregatorFinish(
+            List<Pair<Instant, Result>> results,
+            Throwable error
+    ) {
         Pair<Instant, Result> aux = results.stream()
                 .max((p1, p2) -> Comparator.<Result>naturalOrder().compare(p1.value(), p2.value()))
                 .orElse(new Pair<>(Instant.now(), Result.FAILED));
         Result result = aux.value();
-        node.prepareExecution().markFinished(aux.key(), result);
+        node.prepareExecution().markFinished(aux.key(), result, error, null);
         return result;
     }
 
@@ -385,18 +419,38 @@ public class PlanNodeRunner {
     protected List<Pair<Instant, Result>> runSelectedChildren(
             List<PlanNodeRunner> childRunners
     ) {
+        return runChildren(childRunners, false);
+    }
+
+    private List<Pair<Instant, Result>> runChildrenUntilFailure() {
+        return runChildren(getChildren(), true);
+    }
+
+    private List<Pair<Instant, Result>> runChildren(
+            List<PlanNodeRunner> childRunners,
+            boolean stopOnAnyFailure
+    ) {
         List<Pair<Instant, Result>> results = new ArrayList<>();
         for (int i = 0; i < childRunners.size(); i++) {
             Result result = runChild(childRunners.get(i));
             if (result != null) {
                 results.add(new Pair<>(Instant.now(), result));
             }
-            if (stopExecutionOnError() && result == Result.ERROR) {
+            if (shouldStopChildExecution(result, stopOnAnyFailure)) {
                 skipPendingChildren(childRunners, i + 1);
                 break;
             }
         }
         return results;
+    }
+
+    private boolean shouldStopChildExecution(
+            Result result,
+            boolean stopOnAnyFailure
+    ) {
+        return result != null && (stopOnAnyFailure
+                ? !result.isPassed()
+                : stopExecutionOnError() && result == Result.ERROR);
     }
 
     /**
@@ -645,6 +699,7 @@ public class PlanNodeRunner {
         Instant instant = Instant.now();
         node.prepareExecution().markStarted(instant);
         node.prepareExecution().markFinished(instant, Result.SKIPPED);
+        Wakamiti.instance().publishEvent(Event.NODE_RUN_SKIPPED, new PlanNodeSnapshot(node));
     }
 
     private static void markSkippedRecursively(

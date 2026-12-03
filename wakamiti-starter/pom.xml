@@ -19,13 +19,13 @@
     <artifactId>wakamiti-starter</artifactId>
     <packaging>pom</packaging>
     <!-- This version number refers to the build process defined in this same POM, not the content of the components -->
-    <version>1.3.0</version>
+    <version>1.4.0</version>
 
 
     <name>Wakamiti Starter</name>
     <description>Parent POM for sharing build configuration among Wakamiti components</description>
     <url>https://github.com/iti-ict/wakamiti</url>
-    <inceptionYear>2023</inceptionYear>
+    <inceptionYear>2022</inceptionYear>
     <organization>
         <name>ITI - Instituto Tecnológico de Informática</name>
         <url>https://www.iti.es</url>
@@ -41,7 +41,17 @@
     </scm>
     <developers>
         <developer>
+            <id>mgalbis</id>
+            <name>María Galbis</name>
             <email>mgalbis@iti.es</email>
+            <url>https://github.com/mgalbis</url>
+            <organization>ITI - Instituto Tecnológico de Informática</organization>
+            <organizationUrl>https://www.iti.es</organizationUrl>
+            <roles>
+                <role>Tech Lead</role>
+                <role>Backend Developer</role>
+            </roles>
+            <timezone>Europe/Madrid</timezone>
         </developer>
     </developers>
 
@@ -552,32 +562,32 @@
             <dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
                 <artifactId>jackson-core</artifactId>
-                <version>2.22.1</version>
+                <version>2.22.3</version>
             </dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson.core</groupId>
                 <artifactId>jackson-databind</artifactId>
-                <version>2.22.1</version>
+                <version>2.22.3</version>
             </dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson.dataformat</groupId>
                 <artifactId>jackson-dataformat-xml</artifactId>
-                <version>2.22.1</version>
+                <version>2.22.3</version>
             </dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson.dataformat</groupId>
                 <artifactId>jackson-dataformat-yaml</artifactId>
-                <version>2.22.1</version>
+                <version>2.22.3</version>
             </dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson.dataformat</groupId>
                 <artifactId>jackson-dataformat-toml</artifactId>
-                <version>2.22.1</version>
+                <version>2.22.3</version>
             </dependency>
             <dependency>
                 <groupId>com.fasterxml.jackson.datatype</groupId>
                 <artifactId>jackson-datatype-jsr310</artifactId>
-                <version>2.22.1</version>
+                <version>2.22.3</version>
             </dependency>
             <dependency>
                 <groupId>com.jayway.jsonpath</groupId>

@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog][1],
 and this project adheres to [Semantic Versioning][2].
 
+## [2.12.0] - 2026-12-03
+
+### Added
+- Display the first setup or teardown error recorded for each plan, feature or scenario in a dedicated panel. 
+- Add composable search filter chips to the HTML report viewer, including negative criteria with the `!` prefix.
+
+### Fixed
+- Prevent Background nodes without a title from inheriting the scenario title in the report.
+
 
 ## [2.11.1] - 2026-09-24
 

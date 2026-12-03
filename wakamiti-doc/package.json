@@ -9,16 +9,16 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.3.1",
-    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource/source-sans-pro": "^5.3.0",
-    "astro": "^7.3.2",
+    "astro": "^7.4.14",
     "feather-icons": "^4.29.2",
     "jszip": "^3.10.2",
-    "mdast-util-toc": "^7.1.0",
-    "unist-util-visit": "^5.1.0"
+    "mdast-util-toc": "^7.2.0",
+    "unist-util-visit": "^5.2.0"
   },
   "devDependencies": {
-    "sass": "^1.104.0"
+    "sass": "^1.108.2"
   }
 }

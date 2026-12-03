@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog][1],
 and this project adheres to [Semantic Versioning][2].
 
 
+## [1.4.0] - 2026-12-03
+
+### Added
+- JWT authentication with configurable JSON login requests and token caching.
+
+### Changed
+- JMeter's execution summary is no longer printed to the console; it is only logged when the TRACE level is enabled.
+
+
 ## [1.3.0] - 2026-09-10
 
 ### Changed

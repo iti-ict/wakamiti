@@ -189,7 +189,7 @@ public class LifecycleBackend extends AbstractBackend {
             if (e instanceof WakamitiException) {
                 throw (WakamitiException) e;
             } else {
-                throw new WakamitiException(e);
+                throw new WakamitiException(tr.getLocalizedMessage(), e);
             }
         } finally {
             afterLifecycleOperation();

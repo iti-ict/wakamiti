@@ -3,7 +3,7 @@
   <parent>
     <groupId>es.iti.wakamiti</groupId>
     <artifactId>wakamiti-starter</artifactId>
-    <version>1.3.0</version>
+    <version>1.4.0</version>
     <relativePath>../wakamiti-starter</relativePath>
   </parent>
   <!--
@@ -16,6 +16,7 @@
   <name>Wakamiti Plugin Aggregator</name>
   <modules>
     <module>rest-wakamiti-plugin</module>
+<!--    <module>wiremock-wakamiti-plugin</module>-->
     <module>jmeter-wakamiti-plugin</module>
     <module>amqp-wakamiti-plugin</module>
     <module>appium-wakamiti-plugin</module>

@@ -6,6 +6,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [3.2.0] - 2026-12-03
+
+### Changed
+- Upgrade dependencies: `es.iti.wakamiti:wakamiti-api`, `es.iti.wakamiti:wakamiti-starter`
+- The launcher console shows a progress bar and, when the execution ends, a summary (plan result, features and
+  scenarios per result, and execution time) instead of the per-step log output; warnings and errors are still shown.
+  `--debug` or `wakamiti.debug: true` restore the full log output at the configured `wakamiti.log.level`. Colors can be
+  disabled with `--no-color` or `wakamiti.color: false`.
+- The Docker image no longer runs Wakamiti as `root`: it runs as the user `wakamiti`, which takes the uid/gid of the
+  owner of the directory mounted at `/wakamiti` (uid/gid 1000 by default), so the files generated during execution
+  belong to the host user instead of root.
+
+### Fixed
+- The Docker image now includes the latest security updates of its operating system packages, fixing known
+  vulnerabilities reported in the previous image.
+- JSON reports now include `errorMessage` and `errorTrace` on the corresponding plan, feature or scenario node
+  when a `@SetUp` or `@TearDown` operation fails.
+- Preserve the `wakamiti.dryRun` configuration when the launcher is invoked without the `--dry-run` option.
+- Publish output-file lifecycle events while preparing and writing result files, rather than during report
+  generation, so listeners can prepare the output before its properties are resolved.
+- Preserve the feature `@After` hook when a Gherkin `@Before` or functional scenario fails. Hook steps following any
+  non-successful result are now marked as `SKIPPED`, and `stopExecutionOnError` does not cancel cleanup for a feature
+  already in progress.
+
+
 ## [3.1.0] - 2026-09-24
 
 ### Added

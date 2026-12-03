@@ -152,6 +152,24 @@
             </#if>
         </ul>
 
+        <#if planError?has_content>
+            <section class="aggregate-error aggregate-error--plan test--component step--component" aria-labelledby="plan-error-title">
+                <header class="step--header">
+                    <button class="step--header-btn toggle on" type="button">
+                        <i class="material-icons md-18 icon--error"></i>
+                        <h5 class="step--title">
+                            <span>${planError.message?html}</span>
+                        </h5>
+                    </button>
+                </header>
+                <div class="step--body-wrap collapsable">
+                    <div class="step--body">
+                        <pre class="step--code-snippet text hljs"><code class="step--error-message">${planError.trace?html}</code></pre>
+                    </div>
+                </div>
+            </section>
+        </#if>
+
         <div class="pagination">
             <div class="page-size">
                 <label for="numElements">Features per page</label>
@@ -201,202 +219,244 @@
             <li id="<%i%>">
                 <section class="suite--component">
                     <header class="suite--header">
-                        <button class="test--header-btn toggle toggle-group <%^isPassed%>on<%/isPassed%> <%^hasChildren%>disabled<%/hasChildren%>" type="button">
+                        <button class="test--header-btn toggle toggle-group <%^isPassed%>on<%/isPassed%> <%^hasSuiteBody%>disabled<%/hasSuiteBody%>" type="button">
                             <h2 class="suite--title">
                                 <span><strong class="keyword"><%k%>:</strong> <%n%></span>
-                                <%#hasChildren%><i class="material-icons md-18">expand_more</i><%/hasChildren%>
+                                <%#hasSuiteBody%><i class="material-icons md-18">expand_more</i><%/hasSuiteBody%>
                             </h2>
                             <%#l%>
                                 <h6 class="test--comment"><%.%></h6>
                             <%/l%>
-            <#if plan.testCaseResults?has_content>
-                            <ul class="test-summary--component">
-                                <li class="test-summary--item" title="Result: <%#r%><%toView%><%/r%>">
-                                    <i class="material-icons md-18 icon--<%#r%><%toHTML%><%/r%>"></i>
-                                </li>
-                                <li class="test-summary--item" title="Duration">
-                                    <i class="material-icons md-18">access_time</i>
-                                    <span><%w%></span>
-                                </li>
-                                <li class="test-summary--item" title="Scenarios">
-                                    <i class="material-icons md-18">article</i>
-                                    <span><%sum%></span>
-                                </li>
-                                <%#hasChildren%>
-                                <li class="test-summary--item">
-                                    <ul class="test-summary--results">
-                                        <%#cResults%>
-                                        <li class="test-summary--item" title="<%#key%><%toView%><%/key%>">
-                                                <i class="material-icons md-18 icon--<%#key%><%toHTML%><%/key%>"></i>
-                                                <span><%value%></span>
-                                        </li>
-                                        <%/cResults%>
-                                    </ul>
-                                </li>
-                                <%/hasChildren%>
-                            </ul>
+                            <#if plan.testCaseResults?has_content>
+                                <ul class="test-summary--component">
+                                    <li class="test-summary--item" title="Result: <%#r%><%toView%><%/r%>">
+                                        <i class="material-icons md-18 icon--<%#r%><%toHTML%><%/r%>"></i>
+                                    </li>
+                                    <li class="test-summary--item" title="Duration">
+                                        <i class="material-icons md-18">access_time</i>
+                                        <span><%w%></span>
+                                    </li>
+                                    <li class="test-summary--item" title="Scenarios">
+                                        <i class="material-icons md-18">article</i>
+                                        <span><%sum%></span>
+                                    </li>
+                                    <%#hasChildren%>
+                                    <li class="test-summary--item">
+                                        <ul class="test-summary--results">
+                                            <%#cResults%>
+                                            <li class="test-summary--item" title="<%#key%><%toView%><%/key%>">
+                                                    <i class="material-icons md-18 icon--<%#key%><%toHTML%><%/key%>"></i>
+                                                    <span><%value%></span>
+                                            </li>
+                                            <%/cResults%>
+                                        </ul>
+                                    </li>
+                                    <%/hasChildren%>
+                                </ul>
                             </#if>
-            </button>
-        </header>
-        <%#c%>
-        <div class="suite--body collapsable">
-            <ul class="test--list">
-                <%#isAggregator%>
-                <%#c%><%>scenario%><%/c%>
-                <%/isAggregator%>
-                <%^isAggregator%><%>scenario%><%/isAggregator%>
-            </ul>
-        </div>
-        <%/c%>
-    </section>
-</li>
+                        </button>
+                    </header>
+                    <%#hasSuiteBody%>
+                        <div class="suite--body collapsable">
+                            <ul class="test--list">
+                                <%#aggregateError%>
+                                    <li>
+                                        <section class="test--component step--component">
+                                            <header class="step--header">
+                                                <button class="step--header-btn toggle on" type="button">
+                                                    <i class="material-icons md-18 icon--error"></i>
+                                                    <h5 class="step--title">
+                                                        <span><%message%></span>
+                                                    </h5>
+                                                </button>
+                                            </header>
+                                            <div class="step--body-wrap collapsable">
+                                                <div class="step--body">
+                                                    <pre class="step--code-snippet text hljs"><code class="step--error-message"><%trace%></code></pre>
+                                                </div>
+                                            </div>
+                                        </section>
+                                    </li>
+                                <%/aggregateError%>
+                                <%#c%>
+                                    <%#isAggregator%>
+                                    <%#c%><%>scenario%><%/c%>
+                                    <%/isAggregator%>
+                                    <%^isAggregator%><%>scenario%><%/isAggregator%>
+                                <%/c%>
+                            </ul>
+                        </div>
+                    <%/hasSuiteBody%>
+                </section>
+            </li>
         </script>
         <script id="step" type="x-tmpl-mustache">
             <li class="step--component">
                 <header class="step--header">
                     <button class="step--header-btn toggle <%^isPassed%>on<%/isPassed%>" type="button">
-            <#if plan.testCaseResults?has_content>
-                        <i class="material-icons md-18 icon--<%#r%><%toHTML%><%/r%>" title="Result: <%#r%><%toView%><%/r%>"></i>
+                        <#if plan.testCaseResults?has_content>
+                            <i class="material-icons md-18 icon--<%#r%><%toHTML%><%/r%>" title="Result: <%#r%><%toView%><%/r%>"></i>
                         </#if>
-            <h5 class="step--title" title="<%n%>">
-                <span><strong class="keyword"><%k%></strong> <%n%></span>
-            </h5>
-            <div class="step--info">
-                <%#m%><i class="material-icons-outlined md-18" title="<%.%>">feedback</i><%/m%>
-            <#if plan.testCaseResults?has_content>
-                            <span title="Duration"><%w%></span>
-                            <i class="material-icons md-18 step--duration-icon" title="Duration">access_time</i>
+                        <h5 class="step--title" title="<%n%>">
+                            <span><strong class="keyword"><%k%></strong> <%n%></span>
+                        </h5>
+                        <div class="step--info">
+                            <%#m%><i class="material-icons-outlined md-18" title="<%.%>">feedback</i><%/m%>
+                            <#if plan.testCaseResults?has_content>
+                                <span title="Duration"><%w%></span>
+                                <i class="material-icons md-18 step--duration-icon" title="Duration">access_time</i>
                             </#if>
-            </div>
-        </button>
-    </header>
-    <%#hasDoc%>
-        <div class="step--body-wrap collapsable">
-            <%#p%>
-            <div class="step--body">
-                <pre class="step--code-snippet <%#o%>language-<%.%><%/o%> hljs"><code><%p%></code></pre>
-            </div>
-            <%/p%>
-            <%#hasDataTable%>
-            <div class="step--body ">
-                <table class="panel-body-datatable step--code-snippet hljs">
-                    <thead>
-                        <tr><%#getHeader%><th scope="col"><%.%></th><%/getHeader%></tr>
-                    </thead>
-                    <tbody>
-                        <%#getBody%>
-                        <tr><%#.%><td><%.%></td><%/.%></tr>
-                        <%/getBody%>
-                    </tbody>
-                </table>
-            </div>
-            <%/hasDataTable%>
-            <%#response%>
-            <div class="step--body-heading-wrap">
-                <div class="step--body-heading">Response</div>
-                <%#prettyResponse%>
-                <button class="step--format-button" data-action="toggle-response-format" data-mode="raw" title="Pretty format" type="button">{ }</button>
-                <%/prettyResponse%>
-            </div>
-            <div class="step--body">
-                <pre class="step--code-snippet text hljs"><code class="step--response"><%response%></code></pre>
-            </div>
-            <%/response%>
-            <%#m%>
-            <div class="step--body-heading-wrap">
-                <div class="step--body-heading">Response</div>
-            </div>
-            <div class="step--body">
-                <pre class="step--code-snippet text hljs"><code class="step--<#if plan.testCaseResults?has_content><%#r%><%toHTML%><%/r%>-</#if>message"><%#e%><%e%><%/e%><%^e%><%m%><%/e%></code></pre>
-            </div>
-            <%/m%>
-        </div>
-        <%/hasDoc%>
-    </li>
+                        </div>
+                    </button>
+                </header>
+                <%#hasDoc%>
+                    <div class="step--body-wrap collapsable">
+                        <%#p%>
+                        <div class="step--body">
+                            <pre class="step--code-snippet <%#o%>language-<%.%><%/o%> hljs"><code><%p%></code></pre>
+                        </div>
+                        <%/p%>
+                        <%#hasDataTable%>
+                        <div class="step--body">
+                            <table class="panel-body-datatable step--code-snippet hljs">
+                                <thead>
+                                    <tr><%#getHeader%><th scope="col"><%.%></th><%/getHeader%></tr>
+                                </thead>
+                                <tbody>
+                                    <%#getBody%>
+                                    <tr><%#.%><td><%.%></td><%/.%></tr>
+                                    <%/getBody%>
+                                </tbody>
+                            </table>
+                        </div>
+                        <%/hasDataTable%>
+                        <%#response%>
+                        <div class="step--body-heading-wrap">
+                            <div class="step--body-heading">Response</div>
+                            <%#prettyResponse%>
+                            <button class="step--format-button" data-action="toggle-response-format" data-mode="raw" title="Pretty format" type="button">{ }</button>
+                            <%/prettyResponse%>
+                        </div>
+                        <div class="step--body">
+                            <pre class="step--code-snippet text hljs"><code class="step--response"><%response%></code></pre>
+                        </div>
+                        <%/response%>
+                        <%#m%>
+                        <div class="step--body-heading-wrap">
+                            <div class="step--body-heading">Error</div>
+                        </div>
+                        <div class="step--body">
+                            <pre class="step--code-snippet text hljs"><code class="step--<#if plan.testCaseResults?has_content><%#r%><%toHTML%><%/r%>-</#if>message"><%#e%><%e%><%/e%><%^e%><%m%><%/e%></code></pre>
+                        </div>
+                        <%/m%>
+                    </div>
+                <%/hasDoc%>
+            </li>
         </script>
         <script id="scenario" type="x-tmpl-mustache">
             <li id="<%i%>">
                 <section class="test--component <%#isLifecycleHook%>lifecycle-hook<%/isLifecycleHook%>">
                     <header class="test--header">
-                        <button class="test--header-btn toggle toggle-group <%^isPassed%>on<%/isPassed%> <%^hasChildren%>disabled<%/hasChildren%>" type="button">
+                        <button class="test--header-btn toggle toggle-group <%^isPassed%>on<%/isPassed%> <%^hasSuiteBody%>disabled<%/hasSuiteBody%>" type="button">
                             <%#hasTags%>
                             <h5 class="test--title">
                                 <span class="test--tags"><%#g%>@<%.%> <%/g%></span>
-                                <%#hasChildren%><i class="material-icons md-18">expand_more</i><%/hasChildren%>
+                                <%#hasSuiteBody%><i class="material-icons md-18">expand_more</i><%/hasSuiteBody%>
                             </h5>
                             <%/hasTags%>
                             <h3 class="test--title">
                                 <span><strong class="keyword"><%k%>:</strong> <%n%></span>
                                 <%^hasTags%>
-                                <%#hasChildren%><i class="material-icons md-18">expand_more</i><%/hasChildren%>
+                                <%#hasSuiteBody%><i class="material-icons md-18">expand_more</i><%/hasSuiteBody%>
                                 <%/hasTags%>
                             </h3>
                             <%#l%>
                             <h6 class="test--comment"><%.%></h6>
                             <%/l%>
                             <ul class="test-summary--component">
-            <#if plan.testCaseResults?has_content>
-                                <li class="test-summary--item" title="Result: <%#r%><%toView%><%/r%>">
-                                    <i class="material-icons md-18 icon--<%#r%><%toHTML%><%/r%>"></i>
-                                </li>
-                                <li class="test-summary--item" title="Duration">
-                                    <i class="material-icons md-18">access_time</i>
-                                    <span><%w%></span>
-                                </li>
+                                <#if plan.testCaseResults?has_content>
+                                    <li class="test-summary--item" title="Result: <%#r%><%toView%><%/r%>">
+                                        <i class="material-icons md-18 icon--<%#r%><%toHTML%><%/r%>"></i>
+                                    </li>
+                                    <li class="test-summary--item" title="Duration">
+                                        <i class="material-icons md-18">access_time</i>
+                                        <span><%w%></span>
+                                    </li>
                                 </#if>
-            <li class="test-summary--item" title="Steps">
-                <i class="material-icons md-18">fact_check</i>
-                <span><%count%></span>
-            </li>
-            <#if plan.testCaseResults?has_content>
-                                <%#hasChildren%>
-                                <li class="test-summary--item">
-                                    <ul class="test-summary--results">
-                                        <%#cFResults%>
-                                        <li class="test-summary--item" title="<%#key%><%toView%><%/key%>">
-                                                <i class="material-icons md-18 icon--<%#key%><%toHTML%><%/key%>"></i>
-                                                <span><%value%></span>
-                                        </li>
-                                        <%/cFResults%>
-                                    </ul>
+                                <li class="test-summary--item" title="Steps">
+                                    <i class="material-icons md-18">fact_check</i>
+                                    <span><%count%></span>
                                 </li>
-                                <%/hasChildren%>
+                                <#if plan.testCaseResults?has_content>
+                                    <%#hasChildren%>
+                                    <li class="test-summary--item">
+                                        <ul class="test-summary--results">
+                                            <%#cFResults%>
+                                            <li class="test-summary--item" title="<%#key%><%toView%><%/key%>">
+                                                    <i class="material-icons md-18 icon--<%#key%><%toHTML%><%/key%>"></i>
+                                                    <span><%value%></span>
+                                            </li>
+                                            <%/cFResults%>
+                                        </ul>
+                                    </li>
+                                    <%/hasChildren%>
                                 </#if>
-            </ul>
-        </button>
-    </header>
-    <%#hasChildren%>
-    <div class="test--body collapsable">
-        <ul class="step--list">
-            <%#c%>
-            <%#hasChildren%>
-            <li>
-                <section class="test--component">
-                    <header class="test--header">
-                        <button class="test--header-btn toggle toggle-group <%^isPassed%>on<%/isPassed%>" type="button">
-                            <h5 class="test--title">
-                                <span><strong class="keyword"><%k%>:</strong> <%n%></span>
-                                <i class="material-icons md-18">expand_more</i>
-                            </h5>
+                            </ul>
                         </button>
                     </header>
-                    <div class="test--body collapsable">
-                        <ul class="step--list">
-                            <%#c%>
-                            <%>step%>
-                            <%/c%>
-                        </ul>
-                    </div>
+                    <%#hasSuiteBody%>
+                        <div class="test--body collapsable">
+                            <ul class="step--list">
+                                <%#hasOwnError%>
+                                    <%#aggregateError%>
+                                        <li>
+                                            <section class="step--component">
+                                                <header class="step--header">
+                                                    <button class="step--header-btn toggle on" type="button">
+                                                        <i class="material-icons md-18 icon--error"></i>
+                                                        <h5 class="step--title">
+                                                            <span><%message%></span>
+                                                        </h5>
+                                                    </button>
+                                                </header>
+                                                <div class="step--body-wrap collapsable">
+                                                    <div class="step--body">
+                                                        <pre class="step--code-snippet text hljs"><code class="step--error-message"><%trace%></code></pre>
+                                                    </div>
+                                                </div>
+                                            </section>
+                                        </li>
+                                    <%/aggregateError%>
+                                <%/hasOwnError%>
+                                <%#c%>
+                                    <%#hasChildren%>
+                                        <li>
+                                            <section class="test--component">
+                                                <header class="test--header">
+                                                    <button class="test--header-btn toggle toggle-group <%^isPassed%>on<%/isPassed%>" type="button">
+                                                        <h5 class="test--title">
+                                                            <span><strong class="keyword"><%k%>:</strong> <%n%></span>
+                                                            <i class="material-icons md-18">expand_more</i>
+                                                        </h5>
+                                                    </button>
+                                                </header>
+                                                <div class="test--body collapsable">
+                                                    <ul class="step--list">
+                                                        <%#c%>
+                                                        <%>step%>
+                                                        <%/c%>
+                                                    </ul>
+                                                </div>
+                                            </section>
+                                        </li>
+                                    <%/hasChildren%>
+                                    <%^hasChildren%><%>step%><%/hasChildren%>
+                                <%/c%>
+                            </ul>
+                        </div>
+                    <%/hasSuiteBody%>
                 </section>
             </li>
-            <%/hasChildren%>
-            <%^hasChildren%><%>step%><%/hasChildren%>
-            <%/c%>
-        </ul>
-    </div>
-    <%/hasChildren%>
-</section>
-</li>
         </script>
     </div>
 
@@ -459,9 +519,12 @@
             </div>
         </#if>
         <div class="nav-menu--section">
-            <label for="search-input">
-                <input id="search-input" type="search" name="search-input" placeholder="Search text" autocomplete="off" />
-            </label>
+            <div id="search-filters" class="search-filters" role="group" aria-label="Search filters">
+                <div id="search-chips" class="search-chips" role="list" aria-label="Active search filters"></div>
+                <input id="search-input" type="search" name="search-input" placeholder="Search text" autocomplete="off"
+                       aria-label="Add search filter" aria-describedby="search-filter-help" />
+                <span id="search-filter-help" class="visually-hidden">Press Enter or comma to add a filter. Prefix it with ! to exclude matching results.</span>
+            </div>
         </div>
 
         <div class="nav-menu--section">

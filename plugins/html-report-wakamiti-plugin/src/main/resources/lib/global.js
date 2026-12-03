@@ -3,6 +3,7 @@ let filteredData = [];
 let currentPages = [];
 let handlersInitialized = false;
 let pageIndex = new Map();
+let searchTokens = [];
 
 const NON_PASSED_RESULTS = new Set(['ERROR', 'FAILED', 'UNDEFINED']);
 const TEMPLATE_VIEW_HELPERS = {
@@ -16,6 +17,8 @@ const TEMPLATE_VIEW_HELPERS = {
     },
     isPassed: function () { return this._isPassed; },
     hasChildren: function () { return this._hasChildren; },
+    hasOwnError: function () { return Boolean(this.aggregateError); },
+    hasSuiteBody: function () { return this._hasChildren || Boolean(this.aggregateError); },
     hasTags: function () { return this._hasTags; },
     cResults: function () { return this._cResults; },
     sum: function () { return this._sum; },
@@ -41,14 +44,6 @@ const TEMPLATE_VIEW_HELPERS = {
  */
 function toHTML(s) {
     return s?.toLowerCase().replace('_', '-');
-}
-
-function debounce(fn, wait) {
-    let timeoutId;
-    return function (...args) {
-        clearTimeout(timeoutId);
-        timeoutId = window.setTimeout(() => fn.apply(this, args), wait);
-    };
 }
 
 function looksLikeJson(text) {
@@ -104,6 +99,7 @@ function buildSearchText(node) {
         node.p,
         ...(node.d || []).flat(Infinity),
         node.m,
+        node.aggregateError?.message,
         node.response
     ]
         .filter(Boolean)
@@ -363,10 +359,72 @@ function matchesText(node, text) {
     return node._searchText?.includes(text);
 }
 
-function filterScenario(node, allowedStatuses, text) {
+function normalizeSearchToken(value) {
+    const raw = value.trim();
+    const negated = raw.startsWith('!');
+    const text = (negated ? raw.substring(1) : raw).trim();
+
+    return text ? {
+        text: text.toLowerCase(),
+        negated,
+        label: `${negated ? '!' : ''}${text}`
+    } : null;
+}
+
+function renderSearchTokens() {
+    const container = document.getElementById('search-chips');
+    if (!container) {
+        return;
+    }
+
+    container.replaceChildren(...searchTokens.map((token, index) => {
+        const chip = document.createElement('span');
+        chip.className = `search-filter-chip${token.negated ? ' search-filter-chip--negated' : ''}`;
+        chip.dataset.tokenIndex = index.toString();
+        chip.tabIndex = 0;
+        chip.setAttribute('role', 'listitem');
+        chip.setAttribute('aria-label', `${token.label}. Press Delete or Backspace to remove this filter.`);
+        chip.textContent = token.label;
+        return chip;
+    }));
+}
+
+function addSearchTokens(value) {
+    let changed = false;
+    value.split(',').forEach((part) => {
+        const token = normalizeSearchToken(part);
+        const duplicate = token && searchTokens.some((current) =>
+            current.negated === token.negated && current.text === token.text);
+        if (token && !duplicate) {
+            searchTokens.push(token);
+            changed = true;
+        }
+    });
+    if (changed) {
+        renderSearchTokens();
+    }
+    return changed;
+}
+
+function removeSearchToken(index) {
+    if (index < 0 || index >= searchTokens.length) {
+        return false;
+    }
+    searchTokens.splice(index, 1);
+    renderSearchTokens();
+    return true;
+}
+
+function matchesSearchTokens(node, tokens) {
+    return tokens.every((token) => token.negated
+        ? !matchesText(node, token.text)
+        : matchesText(node, token.text));
+}
+
+function filterScenario(node, allowedStatuses, tokens) {
     if (node.t === 'AGGREGATOR') {
         const children = (node.c || [])
-            .map((child) => filterScenario(child, allowedStatuses, text))
+            .map((child) => filterScenario(child, allowedStatuses, tokens))
             .filter(Boolean);
         return children.length > 0 ? {...node, c: children} : null;
     }
@@ -381,7 +439,7 @@ function filterScenario(node, allowedStatuses, text) {
         return null;
     }
 
-    if (!text || matchesText(node, text)) {
+    if (matchesSearchTokens(node, tokens)) {
         return node;
     }
 
@@ -398,13 +456,12 @@ function filterScenario(node, allowedStatuses, text) {
  */
 function filtered() {
     const allowedStatuses = statuses();
-    const text = document.getElementById('search-input').value.trim().toLowerCase();
 
     // Pre-scan: is there any feature with visible functional scenarios?
     const anyFunctionalVisible = sourceData.some(feature =>
         (feature.c || [])
             .filter(c => c.t !== 'LIFECYCLE_HOOK')
-            .some(s => filterScenario(s, allowedStatuses, text))
+            .some(s => filterScenario(s, allowedStatuses, searchTokens))
     );
 
     return sourceData.reduce((result, feature) => {
@@ -413,7 +470,7 @@ function filtered() {
         const hookChildren = allChildren.filter(c => c.t === 'LIFECYCLE_HOOK');
 
         const visibleFunctional = functionalChildren
-            .map(s => filterScenario(s, allowedStatuses, text))
+            .map(s => filterScenario(s, allowedStatuses, searchTokens))
             .filter(Boolean);
 
         const hasVisibleFunctional = visibleFunctional.length > 0;
@@ -430,7 +487,7 @@ function filtered() {
             ...afterHooks
         ];
 
-        if (allVisible.length === 0) {
+        if (allVisible.length === 0 && !feature.aggregateError) {
             return result;
         }
 
@@ -470,6 +527,9 @@ function toggleGroup(element, className) {
     const alreadyOn = $(element).hasClass(className);
     for (const target of parent.getElementsByClassName('toggle')) {
         $(target).removeClass(className);
+        if (target.hasAttribute('aria-expanded')) {
+            target.setAttribute('aria-expanded', 'false');
+        }
     }
     if (!alreadyOn) {
         $(element).toggleClass(className);
@@ -487,7 +547,7 @@ function focusAnchor() {
         return;
     }
     const id = getUrlId();
-    $(`li:has(#${id})`).find('.suite--header .test--header-btn').addClass('on');
+    $(`li:has(#${id})`).find('.suite--header .toggle-group').addClass('on');
     $(`#${id}`).find('.test--header-btn').addClass('on');
     document.getElementById(id)?.scrollIntoView();
 }
@@ -538,14 +598,17 @@ function buttons() {
     }
     handlersInitialized = true;
 
-    const refreshSearch = debounce(() => {
+    const refreshSearchFilters = () => {
         resetUrl();
         setPage(1);
         refresh();
-    }, 200);
+    };
 
     $(document).on('click', '.toggle:not(.toggle-group)', function () {
         $(this).toggleClass('on');
+        if (this.hasAttribute('aria-expanded')) {
+            this.setAttribute('aria-expanded', this.classList.contains('on'));
+        }
         return false;
     });
 
@@ -580,10 +643,40 @@ function buttons() {
         refresh();
     });
 
-    $(document).on('input', 'input[type="search"]', function (event) {
+    $(document).on('keydown', '#search-input', function (event) {
         event.stopImmediatePropagation();
-        $('.loader').show(50);
-        refreshSearch();
+        if (event.key === 'Enter' || event.key === ',') {
+            event.preventDefault();
+            const changed = addSearchTokens(this.value);
+            this.value = '';
+            if (changed) {
+                $('.loader').show(50);
+                refreshSearchFilters();
+            }
+        } else if (event.key === 'Backspace' && !this.value && removeSearchToken(searchTokens.length - 1)) {
+            event.preventDefault();
+            $('.loader').show(50);
+            refreshSearchFilters();
+        } else if (event.key === 'Escape') {
+            this.value = '';
+        }
+    });
+
+    $(document).on('click', '.search-filter-chip', function () {
+        this.focus();
+    });
+
+    $(document).on('keydown', '.search-filter-chip', function (event) {
+        if (event.key !== 'Backspace' && event.key !== 'Delete') {
+            return;
+        }
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (removeSearchToken(Number(this.dataset.tokenIndex))) {
+            document.getElementById('search-input').focus();
+            $('.loader').show(50);
+            refreshSearchFilters();
+        }
     });
 
     $(document).on('click', '.simple-pagination button', function (event) {

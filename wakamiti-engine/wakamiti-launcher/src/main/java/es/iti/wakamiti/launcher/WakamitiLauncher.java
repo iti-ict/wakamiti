@@ -34,10 +34,13 @@ import es.iti.wakamiti.api.util.WakamitiLogger;
  */
 public final class WakamitiLauncher {
 
+    private static final String CONSOLE_LEVEL_PROPERTY = "wakamiti.launcher.console.level";
+
     private WakamitiLauncher() {
     }
 
     private static Logger logger;
+    private static boolean debugMode;
 
     /**
      * Retrieves the logger instance.
@@ -46,6 +49,15 @@ public final class WakamitiLauncher {
      */
     static Logger logger() {
         return logger;
+    }
+
+    /**
+     * Whether detailed console output is enabled, either through {@code --debug} or {@code wakamiti.debug}.
+     *
+     * @return {@code true} if debug mode is active.
+     */
+    static boolean debugMode() {
+        return debugMode;
     }
 
     /**
@@ -68,13 +80,17 @@ public final class WakamitiLauncher {
             System.exit(1);
         }
 
-        boolean debugMode = arguments.isDebugActive();
+        Configuration wakamitiConfiguration;
         try {
-            logger = createLogger(arguments.wakamitiConfiguration().inner("log"), debugMode);
+            wakamitiConfiguration = arguments.wakamitiConfiguration();
         } catch (URISyntaxException e) {
             System.err.println(e.getMessage());
             System.exit(2);
+            return;
         }
+        debugMode = arguments.isDebugActive()
+                || wakamitiConfiguration.get("debug", Boolean.class).orElse(false);
+        logger = createLogger(wakamitiConfiguration.inner("log"), debugMode);
         if (logger.isDebugEnabled()) {
             logger.debug("{}", arguments);
         }
@@ -84,10 +100,11 @@ public final class WakamitiLauncher {
             WakamitiRunner runner = new WakamitiRunner(arguments);
 
             if (arguments.isShowContributionsEnabled()) {
-                logger().info("The available contributions are the following:");
-                logger().info("------------------------------------");
-                logger().info(runner.getContributions());
-                logger().info("------------------------------------");
+                // printed directly: an explicit request that must be visible even without debug mode
+                System.out.println("The available contributions are the following:");
+                System.out.println("------------------------------------");
+                System.out.println(runner.getContributions());
+                System.out.println("------------------------------------");
             }
 
             boolean passed = runner.run();
@@ -109,7 +126,13 @@ public final class WakamitiLauncher {
     ) {
         String loggerName = "es.iti.wakamiti";
         LoggerContext context = (LoggerContext) LogManager.getContext(false);
-        Optional<Level> level = conf.get("level", String.class).map(String::toUpperCase).map(Level::toLevel);
+        // Read by the console ThresholdFilter in log4j2*.xml, so it must be set before reconfiguring. Without debug mode
+        // the console only shows warnings and errors (progress is printed apart); log files are not affected.
+        System.setProperty(CONSOLE_LEVEL_PROPERTY, debug ? "ALL" : "WARN");
+        Level level = conf.get("level", String.class)
+                .map(String::toUpperCase)
+                .map(Level::toLevel)
+                .orElse(Level.INFO);
         Optional<String> path = conf.get("path", String.class);
         boolean perScenario = conf.get("perScenario", Boolean.class).orElse(false);
 
@@ -128,20 +151,10 @@ public final class WakamitiLauncher {
         } else {
             Configurator.reconfigure(URI.create("log4j2.xml"));
         }
-        if (level.isEmpty()) {
-            if (debug) {
-                level = Optional.of(Level.DEBUG);
-            } else {
-                level = Optional.of(Level.INFO);
-            }
+        Configurator.setLevel(loggerName, level);          //NOSONAR
+        if (debug) {
+            Configurator.setLevel("es.iti.commons", level);    //NOSONAR
         }
-
-        level.ifPresent(l -> {
-            Configurator.setLevel(loggerName, l);          //NOSONAR
-            if (debug) {
-                Configurator.setLevel("es.iti.commons", l);    //NOSONAR
-            }
-        });
 
         conf.inner("loggers").asProperties()
                 .forEach((k, v) -> Configurator.setLevel(k.toString(), Level.toLevel(v.toString())));

@@ -14,6 +14,11 @@ import static es.iti.wakamiti.api.WakamitiConfiguration.RESOURCE_TYPES;
 import static es.iti.wakamiti.api.WakamitiConfiguration.STOP_EXECUTION_ON_ERROR;
 import static org.assertj.core.api.Assertions.assertThat;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Map;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -24,6 +29,7 @@ import es.iti.wakamiti.api.plan.NodeType;
 import es.iti.wakamiti.api.plan.PlanNode;
 import es.iti.wakamiti.api.plan.PlanNodeSnapshot;
 import es.iti.wakamiti.api.plan.Result;
+import es.iti.wakamiti.core.JsonPlanSerializer;
 import es.iti.wakamiti.core.Wakamiti;
 import es.iti.wakamiti.core.gherkin.GherkinResourceType;
 
@@ -31,6 +37,7 @@ import es.iti.wakamiti.core.gherkin.GherkinResourceType;
 public class PlanRunnerLifecycleHooksIntegrationTest {
 
     private static final String FEATURES_ROOT = "src/test/resources/features/lifecycleProbe/";
+    private static final Path REPORTS_DIR = Path.of("target", "lifecycle-error-reports");
 
     @Before
     @After
@@ -94,10 +101,11 @@ public class PlanRunnerLifecycleHooksIntegrationTest {
     }
 
     @Test
-    public void continuesAfterPlanSetUpErrorAndRunsPlanTearDownWhenStopOnErrorIsDisabled() {
+    public void continuesAfterPlanSetUpErrorAndRunsPlanTearDownWhenStopOnErrorIsDisabled() throws IOException {
         LifecycleProbeSteps.failAt(LifecycleProbeSteps.FailurePoint.PLAN_SET_UP);
 
-        PlanNode plan = run("implemented", Configuration.factory().empty());
+        Path report = REPORTS_DIR.resolve("plan-setup.json");
+        PlanNode plan = runWithReport(report, Configuration.factory().empty());
 
         assertThat(LifecycleProbeSteps.events()).containsExactly(
                 "PLAN_SET_UP",
@@ -108,6 +116,7 @@ public class PlanRunnerLifecycleHooksIntegrationTest {
         assertThat(plan.result()).contains(Result.ERROR);
         assertThat(feature(plan, "First feature").result()).contains(Result.PASSED);
         assertThat(feature(plan, "Second feature").result()).contains(Result.PASSED);
+        assertLifecycleErrorRecorded(readReport(report), "forced PLAN_SET_UP error", "setUpPlan");
     }
 
     @Test
@@ -123,10 +132,11 @@ public class PlanRunnerLifecycleHooksIntegrationTest {
     }
 
     @Test
-    public void marksPlanAsErrorWhenPlanTearDownFails() {
+    public void marksPlanAsErrorWhenPlanTearDownFails() throws IOException {
         LifecycleProbeSteps.failAt(LifecycleProbeSteps.FailurePoint.PLAN_TEAR_DOWN);
 
-        PlanNode plan = run("implemented", Configuration.factory().empty());
+        Path report = REPORTS_DIR.resolve("plan-teardown.json");
+        PlanNode plan = runWithReport(report, Configuration.factory().empty());
 
         assertThat(LifecycleProbeSteps.events()).containsExactly(
                 "PLAN_SET_UP",
@@ -137,6 +147,7 @@ public class PlanRunnerLifecycleHooksIntegrationTest {
         assertThat(plan.result()).contains(Result.ERROR);
         assertThat(feature(plan, "First feature").result()).contains(Result.PASSED);
         assertThat(feature(plan, "Second feature").result()).contains(Result.PASSED);
+        assertLifecycleErrorRecorded(readReport(report), "forced PLAN_TEAR_DOWN error", "tearDownPlan");
     }
 
     @Test
@@ -156,23 +167,26 @@ public class PlanRunnerLifecycleHooksIntegrationTest {
     }
 
     @Test
-    public void stopsAfterFeatureSetUpErrorAndStillRunsScopeTeardownsWhenEnabled() {
+    public void stopsAfterFeatureSetUpErrorAndStillRunsScopeTeardownsWhenEnabled() throws IOException {
         LifecycleProbeSteps.failAt(LifecycleProbeSteps.FailurePoint.FEATURE_SET_UP);
 
-        PlanNode plan = run("implemented", stopOnError());
+        Path report = REPORTS_DIR.resolve("feature-setup.json");
+        PlanNode plan = runWithReport(report, stopOnError());
 
         assertThat(LifecycleProbeSteps.events()).containsExactly(
                 "PLAN_SET_UP", "FEATURE_SET_UP", "FEATURE_TEAR_DOWN", "PLAN_TEAR_DOWN"
         );
         assertThat(feature(plan, "First feature").result()).contains(Result.ERROR);
         assertThat(feature(plan, "Second feature").result()).contains(Result.SKIPPED);
+        assertFeatureErrorRecorded(readReport(report), "forced FEATURE_SET_UP error", "setUpFeature");
     }
 
     @Test
-    public void stopsAfterFeatureTearDownErrorWhenEnabled() {
+    public void stopsAfterFeatureTearDownErrorWhenEnabled() throws IOException {
         LifecycleProbeSteps.failAt(LifecycleProbeSteps.FailurePoint.FEATURE_TEAR_DOWN);
 
-        PlanNode plan = run("implemented", stopOnError());
+        Path report = REPORTS_DIR.resolve("feature-teardown.json");
+        PlanNode plan = runWithReport(report, stopOnError());
 
         assertThat(LifecycleProbeSteps.events()).containsExactly(
                 "PLAN_SET_UP",
@@ -181,43 +195,164 @@ public class PlanRunnerLifecycleHooksIntegrationTest {
         );
         assertThat(feature(plan, "First feature").result()).contains(Result.ERROR);
         assertThat(feature(plan, "Second feature").result()).contains(Result.SKIPPED);
+        assertFeatureErrorRecorded(readReport(report), "forced FEATURE_TEAR_DOWN error", "tearDownFeature");
     }
 
     @Test
-    public void propagatesBeforeHookErrorToFeatureWhileContinuingWhenStopOnErrorIsDisabled() {
+    public void recordsScenarioSetupErrorInReportWithoutSkippingStepsWhenStopOnErrorIsDisabled() throws IOException {
+        LifecycleProbeSteps.failAt(LifecycleProbeSteps.FailurePoint.SCENARIO_SET_UP);
+        Path report = REPORTS_DIR.resolve("scenario-setup.json");
+
+        runWithReport(report, Configuration.factory().empty());
+
+        PlanNodeSnapshot scenario = firstScenario(readReport(report));
+        assertLifecycleErrorRecorded(scenario, "forced SCENARIO_SET_UP error", "setUpScenario");
+        assertThat(scenario.getChildren()).extracting(PlanNodeSnapshot::getResult).containsExactly(Result.PASSED);
+    }
+
+    @Test
+    public void recordsScenarioTeardownErrorInReportAfterSuccessfulSteps() throws IOException {
+        LifecycleProbeSteps.failAt(LifecycleProbeSteps.FailurePoint.SCENARIO_TEAR_DOWN);
+        Path report = REPORTS_DIR.resolve("scenario-teardown.json");
+
+        runWithReport(report, stopOnError());
+
+        PlanNodeSnapshot scenario = firstScenario(readReport(report));
+        assertLifecycleErrorRecorded(scenario, "forced SCENARIO_TEAR_DOWN error", "tearDownScenario");
+        assertThat(scenario.getChildren()).extracting(PlanNodeSnapshot::getResult).containsExactly(Result.PASSED);
+    }
+
+    @Test
+    public void keepsFirstScenarioHookErrorInReportWhenStepsAreSkipped() throws IOException {
+        LifecycleProbeSteps.failAt(
+                LifecycleProbeSteps.FailurePoint.SCENARIO_SET_UP,
+                LifecycleProbeSteps.FailurePoint.SCENARIO_TEAR_DOWN
+        );
+        Path report = REPORTS_DIR.resolve("scenario-setup-and-teardown.json");
+
+        runWithReport(report, stopOnError());
+
+        PlanNodeSnapshot scenario = firstScenario(readReport(report));
+        assertLifecycleErrorRecorded(scenario, "forced SCENARIO_SET_UP error", "setUpScenario");
+        assertThat(scenario.getErrorTrace()).doesNotContain("forced SCENARIO_TEAR_DOWN error");
+        assertThat(LifecycleProbeSteps.events()).containsSubsequence("SCENARIO_SET_UP", "SCENARIO_TEAR_DOWN");
+        assertThat(scenario.getChildren()).extracting(PlanNodeSnapshot::getResult).containsExactly(Result.SKIPPED);
+    }
+
+    @Test
+    public void keepsFirstHookErrorAtEachScopeWhenStopOnErrorIsDisabled() throws IOException {
+        LifecycleProbeSteps.failAt(
+                LifecycleProbeSteps.FailurePoint.PLAN_SET_UP,
+                LifecycleProbeSteps.FailurePoint.PLAN_TEAR_DOWN,
+                LifecycleProbeSteps.FailurePoint.FEATURE_SET_UP,
+                LifecycleProbeSteps.FailurePoint.FEATURE_TEAR_DOWN,
+                LifecycleProbeSteps.FailurePoint.SCENARIO_SET_UP,
+                LifecycleProbeSteps.FailurePoint.SCENARIO_TEAR_DOWN
+        );
+        Path report = REPORTS_DIR.resolve("first-lifecycle-errors.json");
+
+        runWithReport(report, Configuration.factory().fromPairs(STOP_EXECUTION_ON_ERROR, "false"));
+
+        assertThat(LifecycleProbeSteps.events()).containsExactly(
+                "PLAN_SET_UP",
+                "FEATURE_SET_UP", "SCENARIO_SET_UP", "STEP", "SCENARIO_TEAR_DOWN", "FEATURE_TEAR_DOWN",
+                "FEATURE_SET_UP", "SCENARIO_SET_UP", "STEP", "SCENARIO_TEAR_DOWN", "FEATURE_TEAR_DOWN",
+                "PLAN_TEAR_DOWN"
+        );
+        PlanNodeSnapshot plan = readReport(report);
+        assertLifecycleErrorRecorded(plan, "forced PLAN_SET_UP error", "setUpPlan");
+        assertThat(plan.getErrorTrace()).doesNotContain("forced PLAN_TEAR_DOWN error");
+        assertThat(plan.getChildren()).allSatisfy(feature -> {
+            assertLifecycleErrorRecorded(feature, "forced FEATURE_SET_UP error", "setUpFeature");
+            assertThat(feature.getErrorTrace()).doesNotContain("forced FEATURE_TEAR_DOWN error");
+            assertThat(feature.getChildren()).allSatisfy(scenario -> {
+                assertLifecycleErrorRecorded(scenario, "forced SCENARIO_SET_UP error", "setUpScenario");
+                assertThat(scenario.getErrorTrace()).doesNotContain("forced SCENARIO_TEAR_DOWN error");
+            });
+        });
+    }
+
+    @Test
+    public void skipsRemainingScenariosAndRunsAfterHookWhenBeforeHookFailsAndStopOnErrorIsDisabled() {
         PlanNode plan = run("beforeFails", Configuration.factory().empty());
 
-        assertThat(LifecycleProbeSteps.events()).containsSubsequence(
-                "FAILING_STEP", "SCENARIO_TEAR_DOWN", "SCENARIO_SET_UP", "STEP"
+        assertThat(LifecycleProbeSteps.events()).containsExactly(
+                "PLAN_SET_UP", "FEATURE_SET_UP",
+                "SCENARIO_SET_UP", "FAILING_STEP", "SCENARIO_TEAR_DOWN",
+                "SCENARIO_SET_UP", "STEP", "SCENARIO_TEAR_DOWN", "FEATURE_TEAR_DOWN",
+                "FEATURE_SET_UP", "SCENARIO_SET_UP", "STEP", "SCENARIO_TEAR_DOWN", "FEATURE_TEAR_DOWN",
+                "PLAN_TEAR_DOWN"
         );
-        assertThat(feature(plan, "Feature with failing before hook").result()).contains(Result.ERROR);
-        assertThat(feature(plan, "Second feature").result()).contains(Result.PASSED);
-        assertThat(new PlanNodeSnapshot(plan).getTestCaseResults()).doesNotContainKey(Result.ERROR);
+        PlanNode firstFeature = feature(plan, "Feature with failing before hook");
+        PlanNode secondFeature = feature(plan, "Second feature");
+        assertThat(firstFeature.result()).contains(Result.ERROR);
+        assertStepResults(featureChild(firstFeature, "Failing setup"), Result.ERROR, Result.SKIPPED);
+        assertSkippedTree(featureChild(firstFeature, "Functional scenario"));
+        assertPassedTree(featureChild(firstFeature, "Cleanup"));
+        assertPassedTree(secondFeature);
     }
 
     @Test
-    public void stopsAfterBeforeHookErrorWhenStopOnErrorIsEnabled() {
+    public void runsAfterHookAndSkipsRemainingFeaturesWhenBeforeHookFailsAndStopOnErrorIsEnabled() {
         PlanNode plan = run("beforeFails", stopOnError());
 
         assertThat(LifecycleProbeSteps.events()).containsExactly(
                 "PLAN_SET_UP", "FEATURE_SET_UP", "SCENARIO_SET_UP", "FAILING_STEP", "SCENARIO_TEAR_DOWN",
+                "SCENARIO_SET_UP", "STEP", "SCENARIO_TEAR_DOWN",
                 "FEATURE_TEAR_DOWN", "PLAN_TEAR_DOWN"
         );
-        assertThat(feature(plan, "Feature with failing before hook").result()).contains(Result.ERROR);
-        assertThat(feature(plan, "Second feature").result()).contains(Result.SKIPPED);
+        PlanNode firstFeature = feature(plan, "Feature with failing before hook");
+        assertThat(firstFeature.result()).contains(Result.ERROR);
+        assertStepResults(featureChild(firstFeature, "Failing setup"), Result.ERROR, Result.SKIPPED);
+        assertSkippedTree(featureChild(firstFeature, "Functional scenario"));
+        assertPassedTree(featureChild(firstFeature, "Cleanup"));
+        assertSkippedTree(feature(plan, "Second feature"));
     }
 
     @Test
-    public void propagatesAfterHookErrorToFeatureAndStopsFollowingFeaturesWhenEnabled() {
+    public void skipsRemainingAfterStepsWhenAnAfterStepFails() {
         PlanNode plan = run("afterFails", stopOnError());
 
         assertThat(LifecycleProbeSteps.events()).containsExactly(
                 "PLAN_SET_UP",
                 "FEATURE_SET_UP", "SCENARIO_SET_UP", "STEP", "SCENARIO_TEAR_DOWN",
-                "SCENARIO_SET_UP", "FAILING_STEP", "SCENARIO_TEAR_DOWN", "FEATURE_TEAR_DOWN", "PLAN_TEAR_DOWN"
+                "SCENARIO_SET_UP", "FAILING_ASSERTION_STEP", "SCENARIO_TEAR_DOWN", "FEATURE_TEAR_DOWN",
+                "FEATURE_SET_UP", "SCENARIO_SET_UP", "STEP", "SCENARIO_TEAR_DOWN", "FEATURE_TEAR_DOWN",
+                "PLAN_TEAR_DOWN"
         );
-        assertThat(feature(plan, "Feature with failing after hook").result()).contains(Result.ERROR);
-        assertThat(feature(plan, "Second feature").result()).contains(Result.SKIPPED);
+        PlanNode failingFeature = feature(plan, "Feature with failing after hook");
+        assertThat(failingFeature.result()).contains(Result.FAILED);
+        assertStepResults(featureChild(failingFeature, "Failing cleanup"), Result.FAILED, Result.SKIPPED);
+        assertPassedTree(feature(plan, "Second feature"));
+    }
+
+    @Test
+    public void aggregatesFunctionalAndLifecycleResultsForMixedHookOutcomes() {
+        PlanNode plan = run("reportResults", Configuration.factory().empty());
+
+        PlanNode failedStepFeature = feature(plan, "Feature with failed functional scenario");
+        assertPassedTree(featureChild(failedStepFeature, "Setup"));
+        assertFailedTree(featureChild(failedStepFeature, "Functional scenario"));
+        assertPassedTree(featureChild(failedStepFeature, "Cleanup"));
+        assertThat(failedStepFeature.result()).contains(Result.FAILED);
+
+        PlanNode beforeFailsFeature = feature(plan, "Feature with failing before hook");
+        assertErrorTree(featureChild(beforeFailsFeature, "Failing setup"));
+        assertSkippedTree(featureChild(beforeFailsFeature, "Functional scenario"));
+        assertPassedTree(featureChild(beforeFailsFeature, "Cleanup"));
+        assertThat(beforeFailsFeature.result()).contains(Result.ERROR);
+
+        PlanNode afterFailsFeature = feature(plan, "Feature with failing after hook");
+        assertPassedTree(featureChild(afterFailsFeature, "Setup"));
+        assertPassedTree(featureChild(afterFailsFeature, "Functional scenario"));
+        assertErrorTree(featureChild(afterFailsFeature, "Failing cleanup"));
+        assertThat(afterFailsFeature.result()).contains(Result.ERROR);
+
+        PlanNodeSnapshot snapshot = new PlanNodeSnapshot(plan);
+        assertThat(plan.result()).contains(Result.ERROR);
+        assertThat(snapshot.getTestCaseResults())
+                .isEqualTo(Map.of(Result.FAILED, 1L, Result.SKIPPED, 1L, Result.PASSED, 1L));
+        assertThat(snapshot.getChildrenResults()).isEqualTo(Map.of(Result.FAILED, 1L, Result.ERROR, 2L));
     }
 
     private PlanNode run(
@@ -246,6 +381,105 @@ public class PlanRunnerLifecycleHooksIntegrationTest {
                 .filter(node -> node.nodeType() == NodeType.AGGREGATOR && name.equals(node.name()))
                 .findFirst()
                 .orElseThrow();
+    }
+
+    private PlanNode featureChild(
+            PlanNode feature,
+            String name
+    ) {
+        return feature.children()
+                .filter(node -> name.equals(node.name()))
+                .findFirst()
+                .orElseThrow();
+    }
+
+    private void assertSkippedTree(
+            PlanNode node
+    ) {
+        assertThat(node.result()).contains(Result.SKIPPED);
+        node.descendants().forEach(descendant -> assertThat(descendant.result()).contains(Result.SKIPPED));
+    }
+
+    private void assertPassedTree(
+            PlanNode node
+    ) {
+        assertThat(node.result()).contains(Result.PASSED);
+        node.descendants().forEach(descendant -> assertThat(descendant.result()).contains(Result.PASSED));
+    }
+
+    private void assertFailedTree(
+            PlanNode node
+    ) {
+        assertThat(node.result()).contains(Result.FAILED);
+        node.descendants().forEach(descendant -> assertThat(descendant.result()).contains(Result.FAILED));
+    }
+
+    private void assertErrorTree(
+            PlanNode node
+    ) {
+        assertThat(node.result()).contains(Result.ERROR);
+        node.descendants().forEach(descendant -> assertThat(descendant.result()).contains(Result.ERROR));
+    }
+
+    private PlanNode runWithReport(
+            Path report,
+            Configuration configuration
+    ) throws IOException {
+        Files.deleteIfExists(report);
+        return run("implemented", configuration.appendFromPairs(
+                WakamitiConfiguration.GENERATE_OUTPUT_FILE, "true",
+                WakamitiConfiguration.OUTPUT_FILE_PATH, report.toString()
+        ));
+    }
+
+    private PlanNodeSnapshot readReport(
+            Path report
+    ) throws IOException {
+        assertThat(report).isRegularFile();
+        return new JsonPlanSerializer().deserialize(Files.readString(report));
+    }
+
+    private PlanNodeSnapshot firstScenario(
+            PlanNodeSnapshot report
+    ) {
+        return report.flatten(node -> node.getNodeType() == NodeType.TEST_CASE
+                        && "First scenario".equals(node.getName()))
+                .findFirst()
+                .orElseThrow();
+    }
+
+    private void assertFeatureErrorRecorded(
+            PlanNodeSnapshot report,
+            String expectedMessage,
+            String hookMethod
+    ) {
+        PlanNodeSnapshot feature = report.getChildren().stream()
+                .filter(child -> "First feature".equals(child.getName()))
+                .findFirst()
+                .orElseThrow();
+        assertThat(feature.getNodeType()).isEqualTo(NodeType.AGGREGATOR);
+        assertLifecycleErrorRecorded(feature, expectedMessage, hookMethod);
+        assertLifecycleErrorRecorded(report, expectedMessage, hookMethod);
+    }
+
+    private void assertLifecycleErrorRecorded(
+            PlanNodeSnapshot node,
+            String expectedMessage,
+            String hookMethod
+    ) {
+        assertThat(node.getResult()).isEqualTo(Result.ERROR);
+        assertThat(node.getErrorMessage()).isEqualTo(expectedMessage);
+        assertThat(node.getErrorTrace()).contains(expectedMessage, "LifecycleProbeSteps." + hookMethod + "(");
+    }
+
+    private void assertStepResults(
+            PlanNode testCase,
+            Result... expectedResults
+    ) {
+        assertThat(testCase.descendants()
+                .filter(node -> node.nodeType() == NodeType.STEP)
+                .map(node -> node.result().orElseThrow())
+                .toList()).containsExactly(expectedResults);
     }
 
 }

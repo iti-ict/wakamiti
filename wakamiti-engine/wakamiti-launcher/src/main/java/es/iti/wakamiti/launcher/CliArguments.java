@@ -49,6 +49,7 @@ public class CliArguments {
     private static final String DEFAULT_CONF_FILE = "wakamiti.yaml";
     private static final String ARG_HELP = "h";
     private static final String ARG_DEBUG = "d";
+    private static final String ARG_NO_COLOR = "no-color";
     private static final String ARG_CLEAN = "c";
     private static final String ARG_FILE = "f";
     private static final String ARG_MODULES = "m";
@@ -67,6 +68,7 @@ public class CliArguments {
         this.cliOptions = new Options();
         cliOptions.addOption(ARG_HELP, "help", false, "Show this help screen");
         cliOptions.addOption(ARG_DEBUG, "debug", false, "Show debug information");
+        cliOptions.addOption(null, ARG_NO_COLOR, false, "Disable colors in the console progress");
         cliOptions.addOption(ARG_CLEAN, "clean", false, "Force any module to be re-gathered");
         cliOptions.addOption(ARG_FILE, "file", true, "Configuration file to use (./wakamiti.yaml by default)");
         cliOptions.addOption(ARG_MODULES, "modules", true, "Comma-separated modules, in format group:artifact:version");
@@ -121,8 +123,13 @@ public class CliArguments {
      * @throws URISyntaxException when launcher location cannot be resolved
      */
     public Configuration wakamitiConfiguration() throws URISyntaxException {
-        Configuration argumentConf = argumentConfiguration(ARG_WAKAMITI_PROPERTY, true)
-                .appendProperty(WakamitiConfiguration.DRY_RUN, String.valueOf(isNoExecution()));
+        Configuration argumentConf = argumentConfiguration(ARG_WAKAMITI_PROPERTY, true);
+        if (isNoExecution()) {
+            argumentConf = argumentConf.appendProperty(WakamitiConfiguration.DRY_RUN, "true");
+        }
+        if (cliCommand.hasOption(ARG_NO_COLOR)) {
+            argumentConf = argumentConf.appendProperty("color", "false");
+        }
         String confFile = cliCommand.getOptionValue(ARG_FILE, DEFAULT_CONF_FILE);
         return buildConfiguration(confFile, argumentConf, "wakamiti");
     }

@@ -13,6 +13,7 @@ import static org.apache.commons.collections4.CollectionUtils.isEmpty;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import org.apache.commons.collections4.MapUtils;
@@ -53,6 +54,7 @@ public class FilteredSnapshot {
     private String response;
     private String m;
     private String e;
+    private Map<String, String> aggregateError;
     private Result r;
     private Map<Result, Long> tr;
     private List<FilteredSnapshot> c = new LinkedList<>();
@@ -81,7 +83,7 @@ public class FilteredSnapshot {
         }
         filteredSnapshot.i = Strings.isNotBlank(snapshot.getId())
                 ? snapshot.getId().replaceAll("^#", "") : null;
-        filteredSnapshot.n = snapshot.getName();
+        filteredSnapshot.n = snapshot.getName() != null ? snapshot.getName() : "";
         filteredSnapshot.l = !isEmpty(snapshot.getDescription()) ? snapshot.getDescription() : null;
         filteredSnapshot.g = !isEmpty(snapshot.getTags()) ? snapshot.getTags() : null;
         filteredSnapshot.w = snapshot.getDuration() != null
@@ -94,12 +96,32 @@ public class FilteredSnapshot {
                 ? snapshot.getErrorMessage() : null;
         filteredSnapshot.e = snapshot.getNodeType().isAnyOf(NodeType.STEP, NodeType.VIRTUAL_STEP)
                 && snapshot.getResult() == Result.ERROR ? snapshot.getErrorTrace() : null;
+        filteredSnapshot.aggregateError = ownNodeError(snapshot);
         filteredSnapshot.r = snapshot.getResult();
         filteredSnapshot.tr = MapUtils.isNotEmpty(snapshot.getTestCaseResults())
                 && snapshot.getNodeType() == NodeType.AGGREGATOR ? snapshot.getTestCaseResults() : null;
         filteredSnapshot.c = !isEmpty(snapshot.getChildren()) ? of(snapshot.getChildren()) : null;
 
         return filteredSnapshot;
+    }
+
+    static Map<String, String> ownNodeError(
+            PlanNodeSnapshot snapshot
+    ) {
+        String message = snapshot.getErrorMessage();
+        String trace = snapshot.getErrorTrace();
+        NodeType type = snapshot.getNodeType();
+        if (type == null || !type.isAnyOf(NodeType.AGGREGATOR, NodeType.TEST_CASE, NodeType.LIFECYCLE_HOOK)
+                || snapshot.getResult() != Result.ERROR
+                || (StringUtils.isBlank(message) && StringUtils.isBlank(trace))) {
+            return null;
+        }
+        // Snapshots also copy the first descendant error onto ancestors.
+        if (!isEmpty(snapshot.getChildren()) && snapshot.getChildren().stream().anyMatch(child ->
+                Objects.equals(message, child.getErrorMessage()) && Objects.equals(trace, child.getErrorTrace()))) {
+            return null;
+        }
+        return Map.of("message", Objects.toString(message, ""), "trace", Objects.toString(trace, ""));
     }
 
     /**
@@ -213,6 +235,13 @@ public class FilteredSnapshot {
      */
     public String getE() {
         return e;
+    }
+
+    /**
+     * @return the node's own lifecycle error diagnostics, or {@code null} if absent
+     */
+    public Map<String, String> getAggregateError() {
+        return aggregateError;
     }
 
     /**

@@ -5,7 +5,13 @@ slug: /en/plugins/html-reporter
 ---
 
 
-A report generator in `HTML` format with the tests results.
+An `HTML` report generator with an interactive viewer for test results. The report shows result summaries and charts, 
+and lets users inspect features, scenarios and steps with their statuses, duration, errors, documents, data tables and 
+responses. The side menu supports navigation and results are split into pages.
+
+The viewer can filter by status and combine text filters as chips, including tags. Type text and press `Enter` or `,` 
+to add it; every positive filter must match, while a filter starting with `!` excludes matches. Select a chip and press 
+`Delete` or `Backspace` to remove it.
 
 
 ---
@@ -20,14 +26,14 @@ A report generator in `HTML` format with the tests results.
 Include the module in the corresponding section.
 
 ```text tabs=coord name=yaml copy=true
-es.iti.wakamiti:html-report-wakamiti-plugin:2.11.0
+es.iti.wakamiti:html-report-wakamiti-plugin:2.12.0
 ```
 
 ```text tabs=coord name=maven copy=true
 <dependency>
   <groupId>es.iti.wakamiti</groupId>
   <artifactId>html-report-wakamiti-plugin</artifactId>
-  <version>2.11.0</version>
+  <version>2.12.0</version>
 </dependency>
 ```
 

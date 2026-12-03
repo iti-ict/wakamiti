@@ -176,15 +176,17 @@ public abstract class ExecutableTreeNode<S extends ExecutableTreeNode<S, R>, R e
     /**
      * Gets a stream with the errors of this node, if executed
      * and failed. In the case of child-populated nodes returns
-     * all the errors of its children.
+     * errors recorded on this node and all its children.
      *
      * @return A stream of errors
      */
     public Stream<Throwable> errors() {
-        if (hasChildren()) {
-            return children().flatMap(S::errors);
-        }
-        return executionState().flatMap(ExecutionState::error).stream();
+        Stream<Throwable> nodeErrors = executionState()
+                .flatMap(ExecutionState::error)
+                .stream();
+        return hasChildren()
+                ? Stream.concat(nodeErrors, children().flatMap(S::errors))
+                : nodeErrors;
     }
 
     /**

@@ -65,8 +65,7 @@ public class HtmlReportGenerator implements Reporter {
     private static final Logger LOGGER = WakamitiLogger.forClass(HtmlReportGenerator.class);
     private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
             .registerModule(new JavaTimeModule())
-            .setSerializationInclusion(JsonInclude.Include.NON_NULL)
-            .setSerializationInclusion(JsonInclude.Include.NON_EMPTY);
+            .setSerializationInclusion(JsonInclude.Include.NON_NULL);
 
     private final freemarker.template.Configuration templateConfiguration;
     private String cssFile;
@@ -151,6 +150,7 @@ public class HtmlReportGenerator implements Reporter {
             templateParameters.put("globalScript", readJavascript("lib/global.js"));
             templateParameters.put("chartsScript", readJavascript("lib/charts.js"));
             templateParameters.put("plan", rootNode.withoutChildren());
+            templateParameters.put("planError", FilteredSnapshot.ownNodeError(rootNode));
             templateParameters.put("title", title);
             templateParameters.put("report_lang", Locale.getDefault().toLanguageTag());
             templateParameters.put("version", WakamitiAPI.instance().version());

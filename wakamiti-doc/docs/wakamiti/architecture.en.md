@@ -333,6 +333,35 @@ wakamiti:
 ```
 
 
+### `wakamiti.debug`
+- Type: `boolean`
+- Default: `false`
+
+Only applies to the [CLI launcher](/en/wakamiti/launchers#wakamiti-cli). By default its console shows a progress bar and
+a final summary instead of the per-step log. When enabled, the full log output is shown instead (same as the
+[`--debug`](/en/wakamiti/launchers#-d---debug) option).
+
+Example:
+```yaml
+wakamiti:
+  debug: true
+```
+
+
+### `wakamiti.color`
+- Type: `boolean`
+- Default: `true`
+
+Only applies to the [CLI launcher](/en/wakamiti/launchers#wakamiti-cli). Set to `false` to disable colors in its console
+progress bar and summary (same as the [`--no-color`](/en/wakamiti/launchers#--no-color) option).
+
+Example:
+```yaml
+wakamiti:
+  color: false
+```
+
+
 ### `wakamiti.log.level`
 - Type: `string`
 - Default: `info`

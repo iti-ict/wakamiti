@@ -103,6 +103,14 @@ Launcher logging is configured through `wakamiti.log.*`. Besides `wakamiti.log.p
 setting `wakamiti.log.perScenario=true` replaces the single execution log with one file per scenario named
 `wakamiti-{timestamp}-{scenarioId}.log`.
 
+By default, the launcher shows a compact progress summary for test cases. Use `--debug` or add the following to the
+YAML configuration to restore the full log output (features, scenarios, steps and engine messages) in the console:
+
+```yaml
+wakamiti:
+  debug: true
+```
+
 The launcher caches downloaded artifacts in a platform-specific user data directory managed by `appdirs`. It no longer
 uses a `.wakamiti` folder in the current working directory.
 
