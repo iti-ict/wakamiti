@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [3.2.1] - 2026-12-04
+
+### Fixed
+- In the launcher console, warnings and errors no longer get mixed with the progress bar: they are printed on their
+  own line, as a message without stack trace (the trace is still written to the log files), and the progress bar
+  continues on the next line.
+
+
 ## [3.2.0] - 2026-12-03
 
 ### Changed

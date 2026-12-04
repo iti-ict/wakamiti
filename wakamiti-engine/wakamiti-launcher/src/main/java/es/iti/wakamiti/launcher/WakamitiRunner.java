@@ -91,9 +91,11 @@ public class WakamitiRunner {
         }
         try (LauncherProgressRenderer progressRenderer = new LauncherProgressRenderer(System.out, isTerminal(), isRichTerminal(configuration))) {
             wakamiti.addEventDispatcherObserver(progressRenderer);
+            ConsoleLogAppender.attach(progressRenderer);
             try {
                 wakamiti.executePlan(plan, configuration);
             } finally {
+                ConsoleLogAppender.attach(null);
                 wakamiti.removeEventDispatcherObserver(progressRenderer);
             }
         }

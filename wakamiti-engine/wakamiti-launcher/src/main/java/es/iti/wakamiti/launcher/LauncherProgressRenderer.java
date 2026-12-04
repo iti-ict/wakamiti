@@ -127,6 +127,34 @@ final class LauncherProgressRenderer implements EventObserver, AutoCloseable {
         }
     }
 
+    /**
+     * Prints a message (a warning or an error, for instance) without breaking the progress. On an interactive
+     * terminal the progress line is erased, the message is printed in its place and the progress is drawn again on
+     * the next line.
+     *
+     * @param message the text to print
+     */
+    synchronized void printAbove(
+            String message
+    ) {
+        printAbove(message, Instant.now());
+    }
+
+    synchronized void printAbove(
+            String message,
+            Instant now
+    ) {
+        if (interactive && !finished && previousLineLength > 0) {
+            output.print('\r' + " ".repeat(previousLineLength) + '\r');
+            previousLineLength = 0;
+            output.println(message);
+            render(now);
+        } else {
+            output.println(message);
+            output.flush();
+        }
+    }
+
     @Override
     public synchronized void close() {
         if (ticker != null) {
