@@ -8,6 +8,8 @@
 package es.iti.wakamiti.launcher;
 
 
+import java.util.concurrent.atomic.AtomicReference;
+
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.core.Filter;
 import org.apache.logging.log4j.core.LogEvent;
@@ -16,8 +18,6 @@ import org.apache.logging.log4j.core.appender.AbstractAppender;
 import org.apache.logging.log4j.core.config.Configuration;
 import org.apache.logging.log4j.core.filter.ThresholdFilter;
 import org.apache.logging.log4j.core.layout.PatternLayout;
-
-import java.util.concurrent.atomic.AtomicReference;
 
 
 /**
