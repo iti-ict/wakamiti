@@ -127,8 +127,9 @@ public final class WakamitiLauncher {
         String loggerName = "es.iti.wakamiti";
         LoggerContext context = (LoggerContext) LogManager.getContext(false);
         // Read by the console ThresholdFilter in log4j2*.xml, so it must be set before reconfiguring. Without debug mode
-        // the console only shows warnings and errors (progress is printed apart); log files are not affected.
-        System.setProperty(CONSOLE_LEVEL_PROPERTY, debug ? "ALL" : "WARN");
+        // that console appender is off: warnings and errors are shown by ConsoleLogAppender, aware of the progress
+        // line; log files are not affected.
+        System.setProperty(CONSOLE_LEVEL_PROPERTY, debug ? "ALL" : "OFF");
         Level level = conf.get("level", String.class)
                 .map(String::toUpperCase)
                 .map(Level::toLevel)
@@ -150,6 +151,9 @@ public final class WakamitiLauncher {
             }
         } else {
             Configurator.reconfigure(URI.create("log4j2.xml"));
+        }
+        if (!debug) {
+            ConsoleLogAppender.install(context);
         }
         Configurator.setLevel(loggerName, level);          //NOSONAR
         if (debug) {

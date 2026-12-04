@@ -135,6 +135,42 @@ public class TestWakamitiLauncher {
     }
 
     @Test
+    public void testWarningsAndErrorsShowOnConsoleWithoutTraceAndWithTraceInLogFileWithoutDebug() {
+        File logDirectory = new File("target/testWarningsAndErrors-" + System.nanoTime());
+        assertThat(logDirectory.mkdirs()).isTrue();
+        String args = "--dry-run -KresourceTypes=gherkin -Klog.path=" + logDirectory.getPath();
+        try (MockedConstruction<WakamitiLauncherFetcher> fetcher =
+                     Mockito.mockConstruction(WakamitiLauncherFetcher.class, (mock, context) ->
+                             when(mock.fetchAndUpdateClasspath()).thenReturn(new ArrayList<>()))
+        ) {
+            try (MockedConstruction<WakamitiRunner> runner =
+                         Mockito.mockConstruction(WakamitiRunner.class, (mock, context) ->
+                                 when(mock.run()).thenReturn(true))) {
+                WakamitiLauncher.main(args.split(" "));
+            }
+        }
+
+        Logger logger = WakamitiLogger.forClass(this.getClass());
+        PrintStream originalConsole = System.out;
+        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        try (PrintStream capturedConsole = new PrintStream(output, true, Charset.defaultCharset())) {
+            System.setOut(capturedConsole);
+            logger.info("Info message");
+            logger.warn("Warning message");
+            logger.error("Error message", new IllegalStateException("Cause message"));
+        } finally {
+            System.setOut(originalConsole);
+        }
+
+        assertThat(output.toString(Charset.defaultCharset()).replaceAll("\\u001B\\[[0-9;]*m", "").lines().toList())
+                .containsExactly("Warning message", "Error message");
+        assertThat(logDirectory.listFiles()).anyMatch(file ->
+                Files.linesOf(file, Charset.defaultCharset()).stream().anyMatch(l -> l.contains("Warning message"))
+                        && Files.linesOf(file, Charset.defaultCharset()).stream()
+                        .anyMatch(l -> l.contains("IllegalStateException")));
+    }
+
+    @Test
     public void testConsoleShowsLogsWithDebugOption() {
         String consoleOutput = launchAndLog("--debug --dry-run -KresourceTypes=gherkin -Klog.level=debug");
 

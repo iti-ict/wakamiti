@@ -15,6 +15,7 @@ import static org.mockito.Mockito.when;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -149,6 +150,58 @@ public class LauncherProgressRendererTest {
     }
 
     @Test
+    public void testMessageIsPrintedInPlaceOfTheProgressAndTheProgressContinuesBelow() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        LauncherProgressRenderer renderer = new LauncherProgressRenderer(new PrintStream(bytes), true, false);
+        PlanNodeSnapshot test = snapshot(NodeType.TEST_CASE, Result.PASSED, List.of(), null);
+        PlanNodeSnapshot plan = snapshot(NodeType.AGGREGATOR, Result.PASSED, List.of(test), Map.of(Result.PASSED, 1L));
+
+        renderer.eventReceived(event(Event.PLAN_RUN_STARTED, plan, 0));
+        renderer.printAbove("Something went wrong", Instant.ofEpochSecond(1));
+        renderer.tick(Instant.ofEpochSecond(2));
+        renderer.close();
+
+        List<String> rows = screenRows(bytes.toString());
+        assertThat(rows).hasSize(2);
+        assertThat(rows.get(0)).isEqualTo("Something went wrong");
+        assertThat(rows.get(1)).startsWith("Progress").contains("0/1", "00:02");
+    }
+
+    @Test
+    public void testConsecutiveMessagesLeaveASingleProgressLineAtTheBottom() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        LauncherProgressRenderer renderer = new LauncherProgressRenderer(new PrintStream(bytes), true, false);
+        PlanNodeSnapshot test = snapshot(NodeType.TEST_CASE, Result.PASSED, List.of(), null);
+        PlanNodeSnapshot plan = snapshot(NodeType.AGGREGATOR, Result.PASSED, List.of(test), Map.of(Result.PASSED, 1L));
+
+        renderer.eventReceived(event(Event.PLAN_RUN_STARTED, plan, 0));
+        renderer.printAbove("First warning", Instant.ofEpochSecond(1));
+        renderer.printAbove("Second error", Instant.ofEpochSecond(2));
+        renderer.close();
+
+        List<String> rows = screenRows(bytes.toString());
+        assertThat(rows).hasSize(3);
+        assertThat(rows.subList(0, 2)).containsExactly("First warning", "Second error");
+        assertThat(rows.get(2)).startsWith("Progress").endsWith("00:02");
+    }
+
+    @Test
+    public void testMessageIsPrintedAsIsWhenThereIsNoInteractiveProgress() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        LauncherProgressRenderer renderer = new LauncherProgressRenderer(new PrintStream(bytes), false, false);
+        PlanNodeSnapshot plan = snapshot(NodeType.AGGREGATOR, Result.PASSED, List.of(), Map.of(Result.PASSED, 1L));
+
+        renderer.printAbove("Before the plan");
+        renderer.eventReceived(event(Event.PLAN_RUN_STARTED, plan, 0));
+        renderer.printAbove("During the plan");
+        renderer.eventReceived(event(Event.PLAN_RUN_FINISHED, plan, 1));
+        renderer.printAbove("After the plan");
+
+        assertThat(lines(bytes)).startsWith("Before the plan").contains("During the plan").endsWith("After the plan");
+        assertThat(lines(bytes).get(1)).startsWith("Progress");
+    }
+
+    @Test
     public void testSkippedTestCasesAdvanceProgress() {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
         LauncherProgressRenderer renderer = new LauncherProgressRenderer(new PrintStream(bytes), false, false);
@@ -224,6 +277,34 @@ public class LauncherProgressRendererTest {
             ByteArrayOutputStream bytes
     ) {
         return bytes.toString().lines().toList();
+    }
+
+    /**
+     * Minimal terminal emulation: {@code \r} returns to the start of the row (overwriting what is there) and
+     * {@code \n} moves to a new row.
+     */
+    private static List<String> screenRows(
+            String output
+    ) {
+        List<StringBuilder> rows = new ArrayList<>(List.of(new StringBuilder()));
+        int column = 0;
+        for (char c : output.toCharArray()) {
+            StringBuilder row = rows.get(rows.size() - 1);
+            if (c == '\r') {
+                column = 0;
+            } else if (c == '\n') {
+                rows.add(new StringBuilder());
+                column = 0;
+            } else {
+                if (column < row.length()) {
+                    row.setCharAt(column, c);
+                } else {
+                    row.append(c);
+                }
+                column++;
+            }
+        }
+        return rows.stream().map(row -> row.toString().stripTrailing()).toList();
     }
 
     private static Event event(
