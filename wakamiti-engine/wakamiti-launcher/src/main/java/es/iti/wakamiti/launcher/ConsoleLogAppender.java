@@ -17,6 +17,8 @@ import org.apache.logging.log4j.core.config.Configuration;
 import org.apache.logging.log4j.core.filter.ThresholdFilter;
 import org.apache.logging.log4j.core.layout.PatternLayout;
 
+import java.util.concurrent.atomic.AtomicReference;
+
 
 /**
  * Console appender used when the detailed console output is not requested ({@code --debug}). It only shows warnings
@@ -27,7 +29,7 @@ final class ConsoleLogAppender extends AbstractAppender {
 
     static final String APPENDER_NAME = "LauncherConsoleAppender";
 
-    private static volatile LauncherProgressRenderer progress;
+    private static final AtomicReference<LauncherProgressRenderer> PROGRESS = new AtomicReference<>();
 
     private ConsoleLogAppender() {
         super(
@@ -58,7 +60,7 @@ final class ConsoleLogAppender extends AbstractAppender {
     static void attach(
             LauncherProgressRenderer renderer
     ) {
-        progress = renderer;
+        PROGRESS.set(renderer);
     }
 
     @Override
@@ -66,7 +68,7 @@ final class ConsoleLogAppender extends AbstractAppender {
             LogEvent event
     ) {
         String message = getLayout().toSerializable(event).toString();
-        LauncherProgressRenderer renderer = progress;
+        LauncherProgressRenderer renderer = PROGRESS.get();
         if (renderer != null) {
             renderer.printAbove(message);
         } else {
