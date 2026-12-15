@@ -99,6 +99,7 @@ public class PlanRunner {
                 configuration.get(WakamitiConfiguration.EXECUTION_ID, String.class)
                         .orElse(UUID.randomUUID().toString())
         );
+        plan.prepareExecution().markStarted(Instant.now());
         wakamiti.publishEvent(Event.PLAN_RUN_STARTED, new PlanNodeSnapshot(plan));
         planNodeLogger.logTestPlanHeader(plan);
         List<PlanNodeRunner> runners = dryRun ? buildRunners(true) : getChildren();
@@ -110,6 +111,9 @@ public class PlanRunner {
         WakamitiException lifecycleError = setupError != null ? setupError : teardownError;
         if (lifecycleError != null) {
             plan.prepareExecution().markFinished(Instant.now(), Result.ERROR, lifecycleError, null);
+        } else {
+            // the plan result is still derived from its children; only the finish instant is recorded
+            plan.result().ifPresent(result -> plan.prepareExecution().markFinished(Instant.now(), result));
         }
         planNodeLogger.logTestPlanResult(plan);
         wakamiti.publishEvent(Event.PLAN_RUN_FINISHED, new PlanNodeSnapshot(plan));

@@ -225,6 +225,10 @@ public class PlanNodeRunner {
         }
         Result result = null;
         state = State.RUNNING;
+        if (!node.nodeType().isAnyOf(NodeType.STEP, NodeType.VIRTUAL_STEP)) {
+            // aggregators time their own preparation, children and cleanup
+            markStartedIfNeeded(node, Instant.now());
+        }
         Wakamiti.instance().publishEvent(Event.NODE_RUN_STARTED, new PlanNodeSnapshot(node));
 
         if (node.nodeType().isAnyOf(NodeType.TEST_CASE, NodeType.LIFECYCLE_HOOK)) {
@@ -325,7 +329,7 @@ public class PlanNodeRunner {
             afterRunners.forEach(PlanNodeRunner::skipIfPending);
             if (scenarioRunners.isEmpty()) {
                 Instant instant = Instant.now();
-                node.prepareExecution().markStarted(instant);
+                markStartedIfNeeded(node, instant);
                 node.prepareExecution().markFinished(instant, Result.SKIPPED);
                 return Result.SKIPPED;
             }
@@ -391,11 +395,11 @@ public class PlanNodeRunner {
             List<Pair<Instant, Result>> results,
             Throwable error
     ) {
-        Pair<Instant, Result> aux = results.stream()
-                .max((p1, p2) -> Comparator.<Result>naturalOrder().compare(p1.value(), p2.value()))
-                .orElse(new Pair<>(Instant.now(), Result.FAILED));
-        Result result = aux.value();
-        node.prepareExecution().markFinished(aux.key(), result, error, null);
+        Result result = results.stream()
+                .map(Pair::value)
+                .max(Comparator.<Result>naturalOrder())
+                .orElse(Result.FAILED);
+        node.prepareExecution().markFinished(Instant.now(), result, error, null);
         return result;
     }
 
@@ -510,16 +514,25 @@ public class PlanNodeRunner {
             doNotImplemented(c, isBackground && c.hasChildren() ? Result.SKIPPED : result);
         });
 
-        node.prepareExecution().markStarted(startInstant);
+        markStartedIfNeeded(node, startInstant);
         node.prepareExecution().markFinished(startInstant, result);
     }
 
     private void markFilteredTestCase(
             PlanNode node
     ) {
-        Instant startInstant = Instant.now();
-        node.prepareExecution().markStarted(startInstant);
-        node.prepareExecution().markFinished(startInstant, Result.SKIPPED);
+        Instant instant = Instant.now();
+        markStartedIfNeeded(node, instant);
+        node.prepareExecution().markFinished(instant, Result.SKIPPED);
+    }
+
+    private static void markStartedIfNeeded(
+            PlanNode node,
+            Instant instant
+    ) {
+        if (!node.prepareExecution().hasStarted()) {
+            node.prepareExecution().markStarted(instant);
+        }
     }
 
     protected List<PlanNodeRunner> createChildren() {
@@ -697,7 +710,7 @@ public class PlanNodeRunner {
             PlanNode node
     ) {
         Instant instant = Instant.now();
-        node.prepareExecution().markStarted(instant);
+        markStartedIfNeeded(node, instant);
         node.prepareExecution().markFinished(instant, Result.SKIPPED);
         Wakamiti.instance().publishEvent(Event.NODE_RUN_SKIPPED, new PlanNodeSnapshot(node));
     }
