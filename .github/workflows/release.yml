@@ -73,13 +73,58 @@ jobs:
           test -n "$ZIP_FILE"
           gh release upload "${{ needs.get-env.outputs.TAG_NAME }}" "$ZIP_FILE" --clobber
 
-      - name: Publish Docker tagged version and latest version
+      - name: Get Docker image version
+        id: docker-meta
         if: ${{ startsWith(needs.get-env.outputs.TAG_NAME, 'v') }}
-        env:
-          WAKAMITI_DOCKER_PWD: ${{ secrets.WAKAMITI_DOCKER_PWD }}
         run: |
-          ./mvnw -B deploy -DskipTests -ntp -pl wakamiti-engine/wakamiti-docker -P release,-default \
-          -Ddocker.pwd=$WAKAMITI_DOCKER_PWD
+          VERSION=$(./mvnw -q -ntp -f wakamiti-engine/wakamiti-docker/pom.xml help:evaluate -Dexpression=project.version -DforceStdout)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "date=$(date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+          if curl -sf -o /dev/null "https://hub.docker.com/v2/repositories/wakamiti/wakamiti/tags/$VERSION"; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "Docker tag wakamiti/wakamiti:$VERSION already exists, skipping"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up QEMU
+        if: ${{ steps.docker-meta.outputs.exists == 'false' }}
+        uses: docker/setup-qemu-action@v3
+
+      - name: Set up Docker Buildx
+        if: ${{ steps.docker-meta.outputs.exists == 'false' }}
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        if: ${{ steps.docker-meta.outputs.exists == 'false' }}
+        uses: docker/login-action@v3
+        with:
+          username: wakamiti
+          password: ${{ secrets.WAKAMITI_DOCKER_PWD }}
+
+      - name: Publish Docker tagged version and latest version (amd64 and arm64)
+        if: ${{ steps.docker-meta.outputs.exists == 'false' }}
+        uses: docker/build-push-action@v6
+        with:
+          context: wakamiti-engine/wakamiti-docker
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            wakamiti/wakamiti:${{ steps.docker-meta.outputs.version }}
+            wakamiti/wakamiti:latest
+          build-args: |
+            BUILD_DATE=${{ steps.docker-meta.outputs.date }}
+            BUILD_VERSION=${{ steps.docker-meta.outputs.version }}
+
+      - name: Update Docker Hub repository overview
+        if: ${{ steps.docker-meta.outputs.exists == 'false' }}
+        uses: peter-evans/dockerhub-description@v4
+        with:
+          username: wakamiti
+          password: ${{ secrets.WAKAMITI_DOCKER_PWD }}
+          repository: wakamiti/wakamiti
+          readme-filepath: wakamiti-engine/wakamiti-docker/README.md
+          short-description: Wakamiti, a BDD-style black-box testing framework
 
       - name: Stage JARs into Maven Central Repository
         env:
