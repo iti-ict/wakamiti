@@ -102,56 +102,57 @@ public abstract class ExecutableTreeNode<S extends ExecutableTreeNode<S, R>, R e
 
     /**
      * Gets the start instant of this node, if executed.
-     * In the case of child-populated nodes returns the
-     * minimum start instant of its children.
+     * It is the instant recorded on the node itself. If the node
+     * has none and is child-populated, returns the minimum start
+     * instant of its children.
      *
      * @return The nullable optional start instant
      */
     public Optional<Instant> startInstant() {
-        if (hasChildren()) {
+        Optional<Instant> own = executionState().flatMap(ExecutionState::startInstant);
+        if (own.isEmpty() && hasChildren()) {
             return children()
                     .map(S::startInstant)
                     .filter(Optional::isPresent)
                     .map(Optional::get)
                     .min(Comparator.naturalOrder());
         }
-        return executionState().flatMap(ExecutionState::startInstant);
+        return own;
     }
 
     /**
      * Gets the finish instant of this node, if executed.
-     * In the case of child-populated nodes returns the
-     * maximum finish instant of its children.
+     * It is the instant recorded on the node itself. If the node
+     * has none and is child-populated, returns the maximum finish
+     * instant of its children.
      *
      * @return The nullable optional finish instant
      */
     public Optional<Instant> finishInstant() {
-        if (hasChildren()) {
+        Optional<Instant> own = executionState().flatMap(ExecutionState::finishInstant);
+        if (own.isEmpty() && hasChildren()) {
             return children()
                     .map(S::finishInstant)
                     .filter(Optional::isPresent)
                     .map(Optional::get)
                     .max(Comparator.naturalOrder());
         }
-        return executionState().flatMap(ExecutionState::finishInstant);
+        return own;
     }
 
     /**
-     * Gets the duration of the execution of this node, if executed.
-     * In the case of child-populated nodes returns the sum of
-     * durations of its children.
+     * Gets the elapsed time of this node, if executed: the time between
+     * {@link #startInstant()} and {@link #finishInstant()}, including any
+     * preparation and cleanup that happens around its children.
      *
      * @return The nullable optional duration
      */
     public Optional<Duration> duration() {
-        if (hasChildren()) {
-            return children()
-                    .map(S::duration)
-                    .filter(Optional::isPresent)
-                    .map(Optional::get)
-                    .reduce(Duration::plus);
-        }
-        return executionState().flatMap(ExecutionState::duration);
+        Optional<Instant> start = startInstant();
+        Optional<Instant> finish = finishInstant();
+        return start.isPresent() && finish.isPresent()
+                ? Optional.of(Duration.between(start.get(), finish.get()))
+                : Optional.empty();
     }
 
     /**

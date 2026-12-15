@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased]
+
+### Changed
+- The duration of a plan node that contains other nodes (test case, feature, plan) is now its total elapsed time, from
+  its own start to its own finish, instead of the sum of the durations of its children. It therefore includes the
+  preparation and cleanup around its children and is no longer overcounted when children overlap.
+
+
 ## [2.12.0] - 2026-12-03
 
 ### Added
