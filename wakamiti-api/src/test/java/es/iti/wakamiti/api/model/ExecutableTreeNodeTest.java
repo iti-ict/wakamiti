@@ -51,4 +51,29 @@ public class ExecutableTreeNodeTest {
         assertThat(result.get().toMinutes()).isEqualTo(5);
     }
 
+    @Test
+    public void testDurationIncludesOwnPreparationAndCleanup() {
+        Instant base = Instant.parse("2018-11-30T18:00:24.00Z");
+        plan.prepareExecution().markStarted(base.minusSeconds(30));
+        plan.prepareExecution().markFinished(base.plusSeconds(60 * 5 + 30), Result.PASSED);
+
+        assertThat(plan.startInstant()).contains(base.minusSeconds(30));
+        assertThat(plan.finishInstant()).contains(base.plusSeconds(60 * 5 + 30));
+        assertThat(plan.duration()).contains(Duration.ofSeconds(60 * 5 + 60));
+    }
+
+    @Test
+    public void testDurationIsNotSummedForOverlappingChildren() {
+        Instant base = Instant.parse("2018-11-30T18:00:24.00Z");
+        List<PlanNode> children = new LinkedList<>();
+        for (int i = 0; i < 2; i++) {
+            PlanNode child = new PlanNode(NodeType.STEP, new ArrayList<>());
+            child.prepareExecution().markStarted(base);
+            child.prepareExecution().markFinished(base.plusSeconds(60), Result.PASSED);
+            children.add(child);
+        }
+
+        assertThat(new PlanNode(NodeType.TEST_CASE, children).duration()).contains(Duration.ofSeconds(60));
+    }
+
 }

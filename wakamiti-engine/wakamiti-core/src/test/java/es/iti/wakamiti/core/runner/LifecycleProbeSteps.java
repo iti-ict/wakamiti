@@ -44,6 +44,8 @@ public class LifecycleProbeSteps implements StepContributor {
     private static final List<Integer> FEATURE_TEAR_DOWN_INSTANCES = new CopyOnWriteArrayList<>();
     private static final List<Boolean> SCENARIO_CONTEXTS = new CopyOnWriteArrayList<>();
     private static volatile Set<FailurePoint> failurePoints = Set.of();
+    private static volatile Set<FailurePoint> delayPoints = Set.of();
+    private static volatile long delayMillis;
     private static volatile Integer planSetUpInstance;
     private static volatile Integer planTearDownInstance;
 
@@ -55,6 +57,8 @@ public class LifecycleProbeSteps implements StepContributor {
         FEATURE_TEAR_DOWN_INSTANCES.clear();
         SCENARIO_CONTEXTS.clear();
         failurePoints = Set.of();
+        delayPoints = Set.of();
+        delayMillis = 0;
         planSetUpInstance = null;
         planTearDownInstance = null;
     }
@@ -63,6 +67,15 @@ public class LifecycleProbeSteps implements StepContributor {
             FailurePoint... points
     ) {
         failurePoints = Set.of(points);
+    }
+
+    /** Makes the given lifecycle hooks take at least the given time to run. */
+    public static void delayAt(
+            long millis,
+            FailurePoint... points
+    ) {
+        delayMillis = millis;
+        delayPoints = Set.of(points);
     }
 
     public static List<String> events() {
@@ -152,6 +165,13 @@ public class LifecycleProbeSteps implements StepContributor {
             FailurePoint point
     ) {
         EVENTS.add(event);
+        if (delayPoints.contains(point)) {
+            try {
+                Thread.sleep(delayMillis);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
         if (failurePoints.contains(point)) {
             throw new WakamitiException("forced {} error", event);
         }

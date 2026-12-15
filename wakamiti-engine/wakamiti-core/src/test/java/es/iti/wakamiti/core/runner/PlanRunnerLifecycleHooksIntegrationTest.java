@@ -17,7 +17,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.Map;
+import java.util.stream.Stream;
 
 import org.junit.After;
 import org.junit.Before;
@@ -353,6 +355,41 @@ public class PlanRunnerLifecycleHooksIntegrationTest {
         assertThat(snapshot.getTestCaseResults())
                 .isEqualTo(Map.of(Result.FAILED, 1L, Result.SKIPPED, 1L, Result.PASSED, 1L));
         assertThat(snapshot.getChildrenResults()).isEqualTo(Map.of(Result.FAILED, 1L, Result.ERROR, 2L));
+    }
+
+    @Test
+    public void nodeDurationCoversItsOwnSetUpAndTearDown() {
+        long delay = 50;
+        LifecycleProbeSteps.delayAt(delay, LifecycleProbeSteps.FailurePoint.values());
+
+        PlanNode plan = run("implemented", Configuration.factory().empty());
+
+        PlanNode feature = feature(plan, "First feature");
+        PlanNode scenario = feature.children().filter(node -> node.nodeType() == NodeType.TEST_CASE)
+                .findFirst().orElseThrow();
+        Duration stepsTime = sumOfChildren(scenario);
+        Duration scenarioTime = sumOfChildren(feature);
+        Duration featuresTime = sumOfChildren(plan);
+
+        assertThat(scenario.duration().orElseThrow()).isGreaterThanOrEqualTo(stepsTime.plusMillis(2 * delay));
+        assertThat(feature.duration().orElseThrow()).isGreaterThanOrEqualTo(scenarioTime.plusMillis(2 * delay));
+        assertThat(plan.duration().orElseThrow()).isGreaterThanOrEqualTo(featuresTime.plusMillis(2 * delay));
+        Stream.of(plan, feature, scenario).forEach(node -> {
+            assertThat(node.startInstant()).isPresent();
+            assertThat(node.finishInstant()).isPresent();
+            assertThat(node.duration()).contains(Duration.between(
+                    node.startInstant().orElseThrow(), node.finishInstant().orElseThrow()
+            ));
+        });
+        assertThat(plan.startInstant().orElseThrow()).isBeforeOrEqualTo(feature.startInstant().orElseThrow());
+        assertThat(plan.finishInstant().orElseThrow()).isAfterOrEqualTo(feature.finishInstant().orElseThrow());
+        assertThat(feature.finishInstant().orElseThrow()).isAfterOrEqualTo(scenario.finishInstant().orElseThrow());
+    }
+
+    private Duration sumOfChildren(
+            PlanNode node
+    ) {
+        return node.children().map(child -> child.duration().orElseThrow()).reduce(Duration.ZERO, Duration::plus);
     }
 
     private PlanNode run(
