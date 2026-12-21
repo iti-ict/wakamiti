@@ -4,10 +4,12 @@ allowBuilds:
   '@parcel/watcher': true
   core-js: true
 minimumReleaseAgeExclude:
-  - js-yaml@4.3.2
-  - svgo@4.1.0
-  - smol-toml@1.7.1
-  - devalue@5.9.1
-  - source-map-js@1.2.2
-  - sharp@0.35.5
-  - undici@8.12.2
+  - '@astrojs/internal-helpers@0.14.1'
+  - '@astrojs/markdown-satteri@0.5.1'
+  - '@astrojs/runtime@0.1.5'
+  - '@astrojs/vite-plugin-astro@0.1.8'
+  - astro@7.5.3
+  - css-what@8.1.0
+overrides:
+  css-what@>=2.0.0 <8.1.0: ^8.1.0
+  css-what@>=3.0.0 <8.1.0: ^8.1.0
