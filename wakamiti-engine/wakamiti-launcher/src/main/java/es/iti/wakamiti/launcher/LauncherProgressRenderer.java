@@ -24,7 +24,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 
+import es.iti.commons.jext.Extension;
+import es.iti.wakamiti.api.event.DispatchListener;
 import es.iti.wakamiti.api.event.Event;
+import es.iti.wakamiti.api.extensions.Contributor;
 import es.iti.wakamiti.api.extensions.EventObserver;
 import es.iti.wakamiti.api.plan.NodeType;
 import es.iti.wakamiti.api.plan.PlanNodeSnapshot;
@@ -40,10 +43,16 @@ import es.iti.wakamiti.api.plan.Result;
  *
  * <p>When the terminal supports it ({@code rich}), the bar is drawn with block characters and colored by outcome;
  * otherwise plain ASCII is used. When the plan finishes, the progress line is replaced by a multi-line summary.</p>
+ *
+ * <p>After the plan, the observers that handle the writing of the output files and the reporters can take a long
+ * time, so what is running is shown as a temporary message ({@code Running jacoco-reporter...}) once it lasts
+ * more than {@link #TASK_THRESHOLD}. On an interactive terminal the line is erased when the task finishes;
+ * otherwise it stays as one more line of the output.</p>
  */
-final class LauncherProgressRenderer implements EventObserver, AutoCloseable {
+final class LauncherProgressRenderer implements EventObserver, DispatchListener, AutoCloseable {
 
     static final Duration HEARTBEAT = Duration.ofSeconds(15);
+    static final Duration TASK_THRESHOLD = Duration.ofSeconds(1);
     private static final int BAR_WIDTH = 30;
     private static final String RESET = "\u001B[0m";
     private static final String BOLD = "\u001B[1m";
@@ -58,6 +67,9 @@ final class LauncherProgressRenderer implements EventObserver, AutoCloseable {
     private static final int LABEL_WIDTH = 12;
     private static final Set<String> ACCEPTED_TYPES =
             Set.of(Event.PLAN_RUN_STARTED, Event.NODE_RUN_FINISHED, Event.NODE_RUN_SKIPPED, Event.PLAN_RUN_FINISHED);
+    /** Events that are handled outside the execution of the plan and whose handling is shown while it lasts. */
+    private static final Set<String> TASK_TYPES =
+            Set.of(Event.BEFORE_WRITE_OUTPUT_FILES, Event.AFTER_WRITE_OUTPUT_FILES);
 
     private final PrintStream output;
     private final boolean interactive;
@@ -71,6 +83,10 @@ final class LauncherProgressRenderer implements EventObserver, AutoCloseable {
     private int previousLineLength;
     private boolean finished;
     private ScheduledExecutorService ticker;
+    private ScheduledExecutorService taskTimer;
+    private Contributor task;
+    private String taskName;
+    private boolean taskShown;
 
     /**
      * Creates a renderer.
@@ -144,11 +160,15 @@ final class LauncherProgressRenderer implements EventObserver, AutoCloseable {
             String message,
             Instant now
     ) {
-        if (interactive && !finished && previousLineLength > 0) {
+        if (interactive && previousLineLength > 0) {
             output.print('\r' + " ".repeat(previousLineLength) + '\r');
             previousLineLength = 0;
             output.println(message);
-            render(now);
+            if (task != null) {
+                drawTask();
+            } else if (!finished) {
+                render(now);
+            }
         } else {
             output.println(message);
             output.flush();
@@ -156,10 +176,99 @@ final class LauncherProgressRenderer implements EventObserver, AutoCloseable {
     }
 
     @Override
+    public void started(
+            Contributor contributor,
+            String eventType
+    ) {
+        synchronized (this) {
+            startTask(contributor, eventType);
+            if (task == contributor) {
+                if (taskTimer == null) {
+                    taskTimer = Executors.newSingleThreadScheduledExecutor(runnable -> {
+                        Thread thread = new Thread(runnable, "wakamiti-progress-task");
+                        thread.setDaemon(true);
+                        return thread;
+                    });
+                }
+                taskTimer.schedule(() -> showTask(contributor), TASK_THRESHOLD.toMillis(), TimeUnit.MILLISECONDS);
+            }
+        }
+    }
+
+    @Override
+    public synchronized void finished(
+            Contributor contributor,
+            String eventType
+    ) {
+        if (task != contributor) {
+            return;
+        }
+        task = null;
+        taskName = null;
+        taskShown = false;
+        if (interactive && previousLineLength > 0) {
+            output.print('\r' + " ".repeat(previousLineLength) + '\r');
+            output.flush();
+            previousLineLength = 0;
+        }
+    }
+
+    /**
+     * Starts following a task, if it is one of those that are shown: the handling of the events related to the
+     * writing of the output files and the reports, which are not triggered by an event. The renderer itself is not
+     * followed. The task is not shown until {@link #showTask} is called.
+     */
+    synchronized void startTask(
+            Contributor contributor,
+            String eventType
+    ) {
+        if (contributor == this || eventType != null && !TASK_TYPES.contains(eventType)) {
+            return;
+        }
+        task = contributor;
+        taskName = nameOf(contributor);
+        taskShown = false;
+    }
+
+    /**
+     * Shows the task, if it is still running: it is called once it has lasted more than {@link #TASK_THRESHOLD}.
+     */
+    synchronized void showTask(
+            Contributor contributor
+    ) {
+        if (task != contributor || taskShown) {
+            return;
+        }
+        taskShown = true;
+        drawTask();
+    }
+
+    private void drawTask() {
+        String line = "Running " + taskName + "...";
+        if (interactive) {
+            drawLine(line);
+        } else {
+            output.println(line);
+        }
+        output.flush();
+    }
+
+    private static String nameOf(
+            Contributor contributor
+    ) {
+        Extension metadata = contributor.extensionMetadata();
+        return metadata != null ? metadata.name() : contributor.getClass().getSimpleName();
+    }
+
+    @Override
     public synchronized void close() {
         if (ticker != null) {
             ticker.shutdownNow();
             ticker = null;
+        }
+        if (taskTimer != null) {
+            taskTimer.shutdownNow();
+            taskTimer = null;
         }
     }
 
@@ -227,19 +336,28 @@ final class LauncherProgressRenderer implements EventObserver, AutoCloseable {
     ) {
         String line = progressLine(instant);
         if (interactive) {
-            output.print('\r');
-            output.print(line);
-            int visible = visibleLength(line);
-            if (previousLineLength > visible) {
-                output.print(" ".repeat(previousLineLength - visible));
-            }
-            previousLineLength = visible;
+            drawLine(line);
         } else {
             output.println(line);
         }
         output.flush();
         lastPrintedPercentage = percentage();
         lastPrintedAt = instant;
+    }
+
+    /**
+     * Rewrites the live line of an interactive terminal in place.
+     */
+    private void drawLine(
+            String line
+    ) {
+        output.print('\r');
+        output.print(line);
+        int visible = visibleLength(line);
+        if (previousLineLength > visible) {
+            output.print(" ".repeat(previousLineLength - visible));
+        }
+        previousLineLength = visible;
     }
 
     /**
@@ -252,6 +370,7 @@ final class LauncherProgressRenderer implements EventObserver, AutoCloseable {
     ) {
         if (interactive) {
             output.print('\r' + " ".repeat(previousLineLength) + '\r');
+            previousLineLength = 0;
         }
         Result outcome = plan.getResult();
         String title = outcome == null ? "Test Plan finished" : "Test Plan " + outcome.name();

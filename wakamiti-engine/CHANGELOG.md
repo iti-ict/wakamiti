@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The standalone launcher shows what is running after the plan finishes, while the observers handling the writing of
+  the output files and the reporters work: a temporary message such as `Running jacoco-reporter...`, shown once it
+  lasts more than a second. On an interactive terminal the message is erased when the task finishes.
+
 ### Fixed
 - In the JSON result, the start, finish and duration of test cases, features and the plan now cover their whole
   execution, including their setup and teardown, instead of only the time spent in their children. The finish of a
