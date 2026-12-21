@@ -11,8 +11,11 @@ package es.iti.wakamiti.jacoco;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.regex.Pattern;
 
@@ -60,6 +63,10 @@ public class JacocoConfig implements ConfigContributor<JacocoReporter> {
     public static final String JACOCO_CLASSES = "jacoco.report.classes";
     /** Configuration key containing source roots linked from coverage reports. */
     public static final String JACOCO_SOURCES = "jacoco.report.sources";
+    /**
+     * Configuration key containing the report modules, each one with its own {@code classes} and {@code sources}.
+     */
+    public static final String JACOCO_MODULES = "jacoco.report.modules";
     /** Configuration key for the source tab width used by the HTML report. */
     public static final String JACOCO_TABWITH = "jacoco.report.tabwith";
     /** Configuration key for the logical bundle name displayed in reports. */
@@ -104,14 +111,66 @@ public class JacocoConfig implements ConfigContributor<JacocoReporter> {
         configuration.get(JACOCO_HTML, Path.class)
                 .map(PathUtil::replaceTemporalPlaceholders)
                 .ifPresent(reporter::setHtml);
-        List<Path> classes = requiredListProperty(configuration, JACOCO_CLASSES, Path.class);
-        classes.forEach(path -> validateDirectory(JACOCO_CLASSES, path));
-        reporter.setClasses(classes);
-        List<Path> sources = configuration.getList(JACOCO_SOURCES, Path.class);
-        sources.forEach(path -> validateDirectory(JACOCO_SOURCES, path));
-        reporter.setSources(sources);
+        Set<String> moduleNames = moduleNames(configuration);
+        if (moduleNames.isEmpty()) {
+            List<Path> classes = requiredListProperty(configuration, JACOCO_CLASSES, Path.class);
+            classes.forEach(path -> validateDirectory(JACOCO_CLASSES, path));
+            reporter.setClasses(classes);
+            List<Path> sources = configuration.getList(JACOCO_SOURCES, Path.class);
+            sources.forEach(path -> validateDirectory(JACOCO_SOURCES, path));
+            reporter.setSources(sources);
+        } else {
+            rejectRootProperties(configuration);
+            reporter.setClasses(List.of());
+            reporter.setSources(List.of());
+            reporter.setModules(modules(configuration, moduleNames));
+        }
         configuration.get(JACOCO_TABWITH, Integer.class).ifPresent(reporter::setTabwidth);
         configuration.get(JACOCO_NAME, String.class).ifPresent(reporter::setName);
+    }
+
+    private Set<String> moduleNames(
+            Configuration configuration
+    ) {
+        String prefix = JACOCO_MODULES + ".";
+        Set<String> names = new LinkedHashSet<>();
+        configuration.keyStream()
+                .filter(key -> key.startsWith(prefix))
+                .map(key -> key.substring(prefix.length()))
+                .map(key -> key.contains(".") ? key.substring(0, key.indexOf('.')) : key)
+                .forEach(names::add);
+        return names;
+    }
+
+    private void rejectRootProperties(
+            Configuration configuration
+    ) {
+        for (String property : List.of(JACOCO_CLASSES, JACOCO_SOURCES)) {
+            if (!configuration.getList(property, String.class).isEmpty()) {
+                throw new WakamitiException(
+                        "Properties '{}' and '{}' are mutually exclusive",
+                        JACOCO_MODULES,
+                        property
+                );
+            }
+        }
+    }
+
+    private Map<String, JacocoModule> modules(
+            Configuration configuration,
+            Set<String> names
+    ) {
+        Map<String, JacocoModule> modules = new LinkedHashMap<>();
+        for (String name : names) {
+            String classesProperty = JACOCO_MODULES + "." + name + ".classes";
+            String sourcesProperty = JACOCO_MODULES + "." + name + ".sources";
+            List<Path> classes = requiredListProperty(configuration, classesProperty, Path.class);
+            classes.forEach(path -> validateDirectory(classesProperty, path));
+            List<Path> sources = configuration.getList(sourcesProperty, Path.class);
+            sources.forEach(path -> validateDirectory(sourcesProperty, path));
+            modules.put(name, new JacocoModule(classes, sources));
+        }
+        return modules;
     }
 
     private JacocoMergeMode mergeMode(

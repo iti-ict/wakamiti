@@ -131,7 +131,7 @@ jacoco:
 
 
 ### `jacoco.report.classes`
-- Type: `path[]` *required*
+- Type: `path[]` *required* (unless `jacoco.report.modules` is used)
 
 Existing root directories containing Java class files. A single path is also accepted.
 With `merge: HOST`, each report includes only classes present in that host's execution data.
@@ -157,6 +157,34 @@ jacoco:
   report:
     sources: 
       - src/main/java
+```
+
+### `jacoco.report.modules`
+- Type: `map`
+
+Splits the report into modules. Each key is the module name and its value defines its own directories:
+- `classes` (`path[]`, *required*): existing root directories containing the module's class files.
+- `sources` (`path[]`): existing root directories containing the module's source files.
+
+The report shows a separate view for each module, in the order they are defined. Modules with no classes to show are
+omitted. Source links of each module are resolved only from its own `sources`.
+
+This property is mutually exclusive with `jacoco.report.classes` and `jacoco.report.sources`: use either one or the
+others, not both. If it is not defined, the report is generated as a single set.
+
+Example:
+```yml
+jacoco:
+  report:
+    modules:
+      api:
+        classes:
+          - wakamiti-api/target/classes
+        sources:
+          - wakamiti-api/src/main/java
+      core:
+        classes: wakamiti-engine/wakamiti-core/target/classes
+        sources: wakamiti-engine/wakamiti-core/src/main/java
 ```
 
 ### `jacoco.report.tabwith`
