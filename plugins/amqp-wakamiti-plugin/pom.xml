@@ -18,7 +18,7 @@
 
 
     <artifactId>amqp-wakamiti-plugin</artifactId>
-    <version>2.11.1-SNAPSHOT</version>
+    <version>2.11.1</version>
 
     <!-- additional information -->
     <name>[Wakamiti Plugin] AMQP Steps</name>
@@ -29,7 +29,7 @@
         <qpid-broker.version>10.1.0</qpid-broker.version>
         <rabbitmq-client.version>5.38.0</rabbitmq-client.version>
 
-        <wakamiti-engine.version>3.3.0-SNAPSHOT</wakamiti-engine.version>
+        <wakamiti-engine.version>3.3.0</wakamiti-engine.version>
     </properties>
 
     <dependencies>
