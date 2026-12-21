@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- A listener can now be registered in the event dispatcher to be notified right before and right after each observer
+  handles an event, and each reporter generates its report, so a tool can tell what is running and for how long.
+
 ### Changed
 - The duration of a plan node that contains other nodes (test case, feature, plan) is now its total elapsed time, from
   its own start to its own finish, instead of the sum of the durations of its children. It therefore includes the
