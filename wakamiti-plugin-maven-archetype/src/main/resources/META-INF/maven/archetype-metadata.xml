@@ -22,7 +22,7 @@
             <defaultValue>2.13.0-SNAPSHOT</defaultValue>
         </requiredProperty>
         <requiredProperty key="defaultWakamitiCoreVersion">
-            <defaultValue>3.2.2-SNAPSHOT</defaultValue>
+            <defaultValue>3.3.0-SNAPSHOT</defaultValue>
         </requiredProperty>
         <requiredProperty key="wakamitiApiVersion">
             <defaultValue>${defaultWakamitiApiVersion}</defaultValue>
