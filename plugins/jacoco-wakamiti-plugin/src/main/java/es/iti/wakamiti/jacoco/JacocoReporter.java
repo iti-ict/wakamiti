@@ -545,8 +545,8 @@ public class JacocoReporter implements EventObserver {
             Thread.currentThread().interrupt();
             throw new IOException("Interrupted while analyzing the report modules", e);
         } catch (ExecutionException e) {
-            if (e.getCause() instanceof IOException) {
-                throw (IOException) e.getCause();
+            if (e.getCause() instanceof IOException ioException) {
+                throw ioException;
             }
             throw new WakamitiException("Cannot analyze the report modules", e.getCause());
         }
