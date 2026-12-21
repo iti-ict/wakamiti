@@ -381,9 +381,9 @@ public class LauncherProgressRendererTest {
         renderer.showTask(reporter);
 
         List<String> shown = screenRows(bytes.toString());
-        assertThat(shown).anyMatch(row -> row.startsWith("Test Plan PASSED"));
-        assertThat(shown).anyMatch(row -> row.contains("Scenarios:"));
-        assertThat(shown).last().isEqualTo("Running jacoco-reporter...");
+        assertThat(shown).anyMatch(row -> row.startsWith("Test Plan PASSED"))
+                .anyMatch(row -> row.contains("Scenarios:"))
+                .last().isEqualTo("Running jacoco-reporter...");
 
         renderer.finished(reporter, Event.AFTER_WRITE_OUTPUT_FILES);
 
