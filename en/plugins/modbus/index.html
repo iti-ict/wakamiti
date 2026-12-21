@@ -1,4 +1,4 @@
-<!DOCTYPE html><html data-astro-transition-scope="astro-vvmeq654-1" lang="en" class="bright" data-astro-cid-tq46r5sz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Modbus Steps | Wakamiti</title><meta name="theme-color" content="#10c186"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/svg+xml" href="/wakamiti/_astro/logo.Bv5JiNPM.svg"><link rel="manifest" href="/wakamiti/manifest.json"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/wakamiti/_astro/ClientRouter.astro_astro_type_script_index_0_lang.mVLAGyxH.js"></script><script>
+<!DOCTYPE html><html data-astro-transition-scope="astro-vvmeq654-1" lang="en" class="bright" data-astro-cid-tq46r5sz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Modbus Steps | Wakamiti</title><meta name="theme-color" content="#10c186"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/svg+xml" href="/wakamiti/_astro/logo.Bv5JiNPM.svg"><link rel="manifest" href="/wakamiti/manifest.json"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/wakamiti/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CRptGS2k.js"></script><script>
       const storedTheme = localStorage.getItem("theme") || "bright";
       document.documentElement.classList.remove("bright", "dark");
       document.documentElement.classList.add(storedTheme);
@@ -102,27 +102,27 @@ to communicate with the desired device.</p>
 This step is equivalent to configuring the properties <a href="#modbushost"><code>modbus.host</code></a> and <a href="#modbusport"><code>modbus.port</code></a>
 simultaneously.</p>
 <h4 id="parameters">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>host</code></td><td><code>word</code> <em>required</em></td><td>base host</td></tr><tr><td><code>port</code></td><td><code>integer</code> <em>required</em></td><td>base port</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>host</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>base host</td>
+</tr>
+<tr>
+<td><code>port</code></td>
+<td><code>integer</code> <em>required</em></td>
+<td>base port</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the base URL tcp://example.org:5021
 </code></pre></div>
@@ -132,22 +132,22 @@ simultaneously.</p>
 <p>Sets the identifier of the Modbus slave device you want to communicate with.
 This step is equivalent to configuring the property <a href="#modbusslaveid"><code>modbus.slaveId</code></a>.</p>
 <h4 id="parameters-1">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>integer</code> <em>required</em></td><td>slave id</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>integer</code> <em>required</em></td>
+<td>slave id</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-1">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the slaveId 11
 </code></pre></div>
@@ -167,27 +167,27 @@ device implementation.</p>
 <li>This step must be executed after correctly setting the slave ID</li>
 </ul>
 <h4 id="parameters-2">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>quantity</code></td><td><code>integer</code> <em>required</em></td><td>Number of registers to read</td></tr><tr><td><code>address</code></td><td><code>integer</code> <em>required</em></td><td>Starting address of the registers</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>quantity</code></td>
+<td><code>integer</code> <em>required</em></td>
+<td>Number of registers to read</td>
+</tr>
+<tr>
+<td><code>address</code></td>
+<td><code>integer</code> <em>required</em></td>
+<td>Starting address of the registers</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-2">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">When 5 are read from the address 100
 </code></pre></div>
@@ -207,27 +207,27 @@ specific register address. It is one of the most common operations for controlli
 <li>It is recommended to verify the written value with a subsequent read operation</li>
 </ul>
 <h4 id="parameters-3">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>integer</code> <em>required</em></td><td>Value to write</td></tr><tr><td><code>address</code></td><td><code>integer</code> <em>required</em></td><td>Position where to write the value</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td><code>integer</code> <em>required</em></td>
+<td>Value to write</td>
+</tr>
+<tr>
+<td><code>address</code></td>
+<td><code>integer</code> <em>required</em></td>
+<td>Position where to write the value</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-3">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">When the value 42 is written on the address 100
 </code></pre></div>
@@ -247,22 +247,22 @@ specified value is not found in any of the read registers.</p>
 <li>If you need to verify values at specific positions, it is recommended to perform individual reads for each position</li>
 </ul>
 <h4 id="parameters-4">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>integer</code> <em>required</em></td><td>Value to find in the registers</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>value</code></td>
+<td><code>integer</code> <em>required</em></td>
+<td>Value to find in the registers</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-4">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Then registers read contains value 42
-</code></pre></div></div></div></main><aside class="page-rail" data-astro-cid-tq46r5sz><nav class="page-index" aria-label="Page index" data-astro-cid-stacvfhc><ul class="page-index-sections" data-astro-cid-stacvfhc><li class="page-index-section current-section" data-page-index-section="#installation" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section current" data-page-index-link data-page-index-depth="2" data-page-index-anchor="#installation" href="#installation" data-astro-cid-stacvfhc>Installation</a></li><li class="page-index-section " data-page-index-section="#configuration" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#configuration" href="#configuration" data-astro-cid-stacvfhc>Configuration</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#modbushost" data-page-index-parent="#configuration" href="#modbushost" data-astro-cid-stacvfhc>modbus.host</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#modbusport" data-page-index-parent="#configuration" href="#modbusport" data-astro-cid-stacvfhc>modbus.port</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#modbusslaveid" data-page-index-parent="#configuration" href="#modbusslaveid" data-astro-cid-stacvfhc>modbus.slaveId</a></li></ul></li><li class="page-index-section " data-page-index-section="#steps" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#steps" href="#steps" data-astro-cid-stacvfhc>Steps</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-base-url" data-page-index-parent="#steps" href="#define-base-url" data-astro-cid-stacvfhc>Define base URL</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-slave-id" data-page-index-parent="#steps" href="#define-slave-id" data-astro-cid-stacvfhc>Define slave ID</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#read-registers" data-page-index-parent="#steps" href="#read-registers" data-astro-cid-stacvfhc>Read registers</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#write-value" data-page-index-parent="#steps" href="#write-value" data-astro-cid-stacvfhc>Write value</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-read-value" data-page-index-parent="#steps" href="#check-read-value" data-astro-cid-stacvfhc>Check read value</a></li></ul></li></ul></nav></aside><a class="back-to-top" href="#page-top" aria-label="Back to top" data-astro-cid-n67f4zmd><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up back-to-top-icon" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></a></div><script type="module" src="/wakamiti/_astro/SiteLayout.astro_astro_type_script_index_0_lang.IoMBV5lh.js"></script></body></html>
+</code></pre></div></div></div></main><aside class="page-rail" data-astro-cid-tq46r5sz><nav class="page-index" aria-label="Page index" data-astro-cid-stacvfhc><ul class="page-index-sections" data-astro-cid-stacvfhc><li class="page-index-section current-section" data-page-index-section="#installation" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section current" data-page-index-link data-page-index-depth="2" data-page-index-anchor="#installation" href="#installation" data-astro-cid-stacvfhc>Installation</a></li><li class="page-index-section " data-page-index-section="#configuration" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#configuration" href="#configuration" data-astro-cid-stacvfhc>Configuration</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#modbushost" data-page-index-parent="#configuration" href="#modbushost" data-astro-cid-stacvfhc>modbus.host</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#modbusport" data-page-index-parent="#configuration" href="#modbusport" data-astro-cid-stacvfhc>modbus.port</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#modbusslaveid" data-page-index-parent="#configuration" href="#modbusslaveid" data-astro-cid-stacvfhc>modbus.slaveId</a></li></ul></li><li class="page-index-section " data-page-index-section="#steps" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#steps" href="#steps" data-astro-cid-stacvfhc>Steps</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-base-url" data-page-index-parent="#steps" href="#define-base-url" data-astro-cid-stacvfhc>Define base URL</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-slave-id" data-page-index-parent="#steps" href="#define-slave-id" data-astro-cid-stacvfhc>Define slave ID</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#read-registers" data-page-index-parent="#steps" href="#read-registers" data-astro-cid-stacvfhc>Read registers</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#write-value" data-page-index-parent="#steps" href="#write-value" data-astro-cid-stacvfhc>Write value</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-read-value" data-page-index-parent="#steps" href="#check-read-value" data-astro-cid-stacvfhc>Check read value</a></li></ul></li></ul></nav></aside><a class="back-to-top" href="#page-top" aria-label="Back to top" data-astro-cid-n67f4zmd><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up back-to-top-icon" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></a></div><script type="module" src="/wakamiti/_astro/SiteLayout.astro_astro_type_script_index_0_lang.4Fuy4bZA.js"></script></body></html>

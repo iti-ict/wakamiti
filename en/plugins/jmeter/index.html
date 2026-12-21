@@ -1,4 +1,4 @@
-<!DOCTYPE html><html data-astro-transition-scope="astro-vvmeq654-1" lang="en" class="bright" data-astro-cid-tq46r5sz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JMeter steps | Wakamiti</title><meta name="theme-color" content="#10c186"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/svg+xml" href="/wakamiti/_astro/logo.Bv5JiNPM.svg"><link rel="manifest" href="/wakamiti/manifest.json"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/wakamiti/_astro/ClientRouter.astro_astro_type_script_index_0_lang.mVLAGyxH.js"></script><script>
+<!DOCTYPE html><html data-astro-transition-scope="astro-vvmeq654-1" lang="en" class="bright" data-astro-cid-tq46r5sz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>JMeter steps | Wakamiti</title><meta name="theme-color" content="#10c186"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/svg+xml" href="/wakamiti/_astro/logo.Bv5JiNPM.svg"><link rel="manifest" href="/wakamiti/manifest.json"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/wakamiti/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CRptGS2k.js"></script><script>
       const storedTheme = localStorage.getItem("theme") || "bright";
       document.documentElement.classList.remove("bright", "dark");
       document.documentElement.classList.add(storedTheme);
@@ -138,68 +138,68 @@ more descriptive statement is preferred.</p>
 <li>Default: <code>APPLICATION_JSON</code></li>
 </ul>
 <p>Specifies the type of content to send in the header of REST calls. Accepted values are:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>literal</th><th><code>content-type</code> header value</th></tr></thead><tbody><tr><td><code>WILDCARD</code></td><td><code>*/*</code></td></tr><tr><td><code>TEXT_PLAIN</code></td><td><code>text/plain</code></td></tr><tr><td><code>TEXT_XML</code></td><td><code>text/xml</code></td></tr><tr><td><code>TEXT_HTML</code></td><td><code>text/html</code></td></tr><tr><td><code>APPLICATION_JSON</code></td><td><code>application/json</code></td></tr><tr><td><code>APPLICATION_XML</code></td><td><code>application/xml</code></td></tr><tr><td><code>APPLICATION_XHTML_XML</code></td><td><code>application/xhtml+xml</code></td></tr><tr><td><code>APPLICATION_SVG_XML</code></td><td><code>application/svg+xml</code></td></tr><tr><td><code>APPLICATION_SOAP_XML</code></td><td><code>application/soap+xml</code></td></tr><tr><td><code>APPLICATION_ATOM_XML</code></td><td><code>application/atom+xml</code></td></tr><tr><td><code>APPLICATION_FORM_URLENCODED</code></td><td><code>application/x-www-form-urlencoded</code></td></tr><tr><td><code>APPLICATION_OCTET_STREAM</code></td><td><code>application/octet-stream</code></td></tr><tr><td><code>MULTIPART_FORM_DATA</code></td><td><code>multipart/form-data</code></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>literal</th>
+<th><code>content-type</code> header value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WILDCARD</code></td>
+<td><code>*/*</code></td>
+</tr>
+<tr>
+<td><code>TEXT_PLAIN</code></td>
+<td><code>text/plain</code></td>
+</tr>
+<tr>
+<td><code>TEXT_XML</code></td>
+<td><code>text/xml</code></td>
+</tr>
+<tr>
+<td><code>TEXT_HTML</code></td>
+<td><code>text/html</code></td>
+</tr>
+<tr>
+<td><code>APPLICATION_JSON</code></td>
+<td><code>application/json</code></td>
+</tr>
+<tr>
+<td><code>APPLICATION_XML</code></td>
+<td><code>application/xml</code></td>
+</tr>
+<tr>
+<td><code>APPLICATION_XHTML_XML</code></td>
+<td><code>application/xhtml+xml</code></td>
+</tr>
+<tr>
+<td><code>APPLICATION_SVG_XML</code></td>
+<td><code>application/svg+xml</code></td>
+</tr>
+<tr>
+<td><code>APPLICATION_SOAP_XML</code></td>
+<td><code>application/soap+xml</code></td>
+</tr>
+<tr>
+<td><code>APPLICATION_ATOM_XML</code></td>
+<td><code>application/atom+xml</code></td>
+</tr>
+<tr>
+<td><code>APPLICATION_FORM_URLENCODED</code></td>
+<td><code>application/x-www-form-urlencoded</code></td>
+</tr>
+<tr>
+<td><code>APPLICATION_OCTET_STREAM</code></td>
+<td><code>application/octet-stream</code></td>
+</tr>
+<tr>
+<td><code>MULTIPART_FORM_DATA</code></td>
+<td><code>multipart/form-data</code></td>
+</tr>
+</tbody>
+</table>
 <p>Example:</p>
 <div class="remark-code-clipboard"><pre class="language-yaml" data-language="yaml"><code class="language-yaml"><span class="token key atrule">jmeter</span><span class="token punctuation">:</span>
   <span class="token key atrule">contentType</span><span class="token punctuation">:</span> APPLICATION_XML
@@ -271,28 +271,28 @@ aborted and an error is raised.</p>
 <li>Default: <code>ALL_THREADS</code></li>
 </ul>
 <p>Accepted values are:</p>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Description</th></tr></thead><tbody><tr><td>ALL_THREADS</td><td>All threads in the test plan will share the CSV file, meaning that any thread iteration will consume an entry from it. You can think as having only one pointer to the current line of the CSV, being advanced by any thread iteration. The file is only opened once.</td></tr><tr><td>THREAD_GROUP</td><td>CSV file consumption is only shared within thread groups. This means that threads in separate thread groups will use separate indexes to consume the data. The file is open once per thread group.</td></tr><tr><td>THREAD</td><td>CSV file consumption is isolated per thread. This means that each thread will start consuming the CSV from the beginning and not share any information with other threads. The file is open once per thread.</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ALL_THREADS</td>
+<td>All threads in the test plan will share the CSV file, meaning that any thread iteration will consume an entry from it. You can think as having only one pointer to the current line of the CSV, being advanced by any thread iteration. The file is only opened once.</td>
+</tr>
+<tr>
+<td>THREAD_GROUP</td>
+<td>CSV file consumption is only shared within thread groups. This means that threads in separate thread groups will use separate indexes to consume the data. The file is open once per thread group.</td>
+</tr>
+<tr>
+<td>THREAD</td>
+<td>CSV file consumption is isolated per thread. This means that each thread will start consuming the CSV from the beginning and not share any information with other threads. The file is open once per thread.</td>
+</tr>
+</tbody>
+</table>
 <h3 id="jmeterproxyurl"><code>jmeter.proxy.url</code></h3>
 <ul>
 <li>Type: <code>url</code></li>
@@ -520,22 +520,22 @@ by the step replace any property with the same name.</p>
 </code></pre><pre class="hidden">the base URL {url}</pre></div>
 <p>Declarative-way for setting the configuration property <a href="#jmeterbaseurl"><code>jmeter.baseURL</code></a>.</p>
 <h4 id="parameters">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>url</code></td><td><code>url</code> <em>required</em></td><td>Base URL</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td><code>url</code> <em>required</em></td>
+<td>Base URL</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the base URL https://example.org/api
 </code></pre></div>
@@ -544,22 +544,22 @@ by the step replace any property with the same name.</p>
 </code></pre><pre class="hidden">{word} as content type</pre></div>
 <p>Declarative-way for setting the configuration property <a href="#jmetercontenttype"><code>jmeter.contentType</code></a>.</p>
 <h4 id="parameters-1">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>type</code></td><td><code>word</code> <em>required</em></td><td>the content type</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>the content type</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-1">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given APPLICATION_XML as content type
 </code></pre></div>
@@ -568,22 +568,22 @@ by the step replace any property with the same name.</p>
 </code></pre><pre class="hidden">a timeout of {duration}</pre></div>
 <p>Sets a response timeout for the subsequent HTTP requests.</p>
 <h4 id="parameters-2">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>duration</code></td><td><a href="en/wakamiti/architecture#duration"><code>duration</code></a> <em>required</em></td><td>The timeout</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration</code></td>
+<td><a href="en/wakamiti/architecture#duration"><code>duration</code></a> <em>required</em></td>
+<td>The timeout</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-2">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a timeout of 12000 milliseconds
 </code></pre></div>
@@ -596,22 +596,22 @@ by the step replace any property with the same name.</p>
 It’s similar to setting the configuration property <a href="#jmeterhttpcodethreshold"><code>jmeter.httpCodeTreshold</code></a> but using any
 integer assertion.</p>
 <h4 id="parameters-3">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>matcher</code></td><td><code>integer-assertion</code> <em>required</em></td><td>Numeric <a href="en/wakamiti/architecture#comparators">comparator</a></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>matcher</code></td>
+<td><code>integer-assertion</code> <em>required</em></td>
+<td>Numeric <a href="en/wakamiti/architecture#comparators">comparator</a></td>
+</tr>
+</tbody>
+</table>
 <h4 id="example">Example:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">* any request will be successful if its HTTP code is greater than 500
 </code></pre></div>
@@ -641,22 +641,22 @@ integer assertion.</p>
 </code></pre><pre class="hidden">(that) embedded resources (matching|do not match) the {pattern} pattern are downloaded</pre></div>
 <p>Specifies the regular expression of the embedded resources to download or not on all http requests.</p>
 <h4 id="parameters-4">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>pattern</code></td><td><code>regex</code> <em>required</em></td><td>A valid regular expression</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pattern</code></td>
+<td><code>regex</code> <em>required</em></td>
+<td>A valid regular expression</td>
+</tr>
+</tbody>
+</table>
 <h4 id="example-4">Example:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given that embedded resources matching the <span class="token string">'.*'</span> pattern are downloaded
 </code></pre></div>
@@ -668,32 +668,32 @@ integer assertion.</p>
 <p>Specifies the URL, with or without credentials, of a proxy server through which HTTP requests are sent to their final
 destination.</p>
 <h4 id="parameters-5">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>url</code></td><td><code>url</code> <em>required</em></td><td>The proxy url</td></tr><tr><td><code>username</code></td><td><code>text</code></td><td>The proxy username</td></tr><tr><td><code>password</code></td><td><code>text</code></td><td>The proxy password</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td><code>url</code> <em>required</em></td>
+<td>The proxy url</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td><code>text</code></td>
+<td>The proxy username</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td><code>text</code></td>
+<td>The proxy password</td>
+</tr>
+</tbody>
+</table>
 <h4 id="example-5">Example:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a proxy with the URL https://proxy.org
 </code></pre></div>
@@ -704,27 +704,27 @@ destination.</p>
 </code></pre><pre class="hidden">the service uses the basic authentication credentials {username}:{password}</pre></div>
 <p>Sets the basic authentication credentials to be sent in the <code>Authorization</code> header for the subsequent requests.</p>
 <h4 id="parameters-6">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>username</code></td><td><code>text</code> <em>required</em></td><td>The username</td></tr><tr><td><code>password</code></td><td><code>text</code> <em>required</em></td><td>The password</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>username</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The username</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The password</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-3">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the service uses the basic authentication credentials <span class="token string">'us1532'</span>:<span class="token string">'xxxxx'</span>
 </code></pre></div>
@@ -742,22 +742,22 @@ configured oauth2 service (<a href="#jmeteroauth2url">url</a>, <a href="#jmetero
 </code></pre><pre class="hidden">the service uses the oauth authentication token {token}</pre></div>
 <p>Sets the bearer authentication token to be sent in the <code>Authorization</code> header for subsequent requests.</p>
 <h4 id="parameters-7">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>token</code></td><td><code>text</code> <em>required</em></td><td>Authentication token</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>token</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>Authentication token</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-5">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the service uses the oauth authentication token <span class="token string">'hudytw9834y9cqy32t94'</span>
 </code></pre></div>
@@ -766,22 +766,22 @@ configured oauth2 service (<a href="#jmeteroauth2url">url</a>, <a href="#jmetero
 </code></pre><pre class="hidden">the service uses the oauth authentication token from the file {file}</pre></div>
 <p>Sets the bearer authentication token to be sent in the <code>Authorization</code> header for subsequent requests, from file.</p>
 <h4 id="parameters-8">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>required</em></td><td>File with the authentication token</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>required</em></td>
+<td>File with the authentication token</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-6">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the service uses the oauth authentication token from the file <span class="token string">'token.txt'</span>
 </code></pre></div>
@@ -797,32 +797,32 @@ configured oauth2 service (<a href="#jmeteroauth2url">url</a>, <a href="#jmetero
 <a href="#jmeteroauth2clientsecret">clientSecret</a>), using the indicated credentials, for the following requests.</p>
 <p>Additional parameters supported by <code>Oauth</code> can also be added using a table.</p>
 <h4 id="parameters-9">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>username</code></td><td><code>text</code> <em>required</em></td><td>The username</td></tr><tr><td><code>password</code></td><td><code>text</code> <em>required</em></td><td>The password</td></tr><tr><td><code>table</code></td><td><code>table</code></td><td>A table with <code>name</code> and <code>value</code> columns</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>username</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The username</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The password</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>table</code></td>
+<td>A table with <code>name</code> and <code>value</code> columns</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-7">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the service uses the oauth authentication credentials <span class="token string">'us1532'</span>:<span class="token string">'xxxxx'</span>
 </code></pre></div>
@@ -842,22 +842,22 @@ configured oauth2 service (<a href="#jmeteroauth2url">url</a>, <a href="#jmetero
 <a href="#jmeteroauth2clientsecret">clientSecret</a>), using client data, for the following requests.</p>
 <p>Additional parameters supported by <code>Oauth</code> can also be added using a table.</p>
 <h4 id="parameters-10">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>table</code></td><td>A table with <code>name</code> and <code>value</code> columns</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>table</code></td>
+<td>A table with <code>name</code> and <code>value</code> columns</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-8">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the service uses the oauth authentication
 </code></pre></div>
@@ -871,27 +871,27 @@ configured oauth2 service (<a href="#jmeteroauth2url">url</a>, <a href="#jmetero
 <p>Logs in to the endpoint configured with <a href="#jmeterjwturl"><code>jmeter.jwt.url</code></a>, retrieves the JWT from the response and sends it
 as <code>Authorization: Bearer &#x3C;token></code> on subsequent requests.</p>
 <h5 id="parameters-11">Parameters:</h5>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>username</code></td><td><code>text</code> <em>required</em></td><td>The username</td></tr><tr><td><code>password</code></td><td><code>text</code> <em>required</em></td><td>The password</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>username</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The username</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The password</td>
+</tr>
+</tbody>
+</table>
 <h5 id="example-6">Example:</h5>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the service uses JWT authentication with the credentials <span class="token string">'user@example.org'</span>:<span class="token string">'xxxxx'</span>
 </code></pre></div>
@@ -913,22 +913,22 @@ line in one iteration, then the following thread reading a line will continue wi
 <p>Check <a href="#jmetercsvdelimiter"><code>csv</code></a> properties for additional details and options (like changing delimiter, stopping on
 the end of file, etc.).</p>
 <h4 id="parameters-12">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>required</em></td><td>A csv file</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>required</em></td>
+<td>A csv file</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-10">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the data in file <span class="token string">'data/users.csv'</span>
 </code></pre></div>
@@ -937,27 +937,27 @@ the end of file, etc.).</p>
 </code></pre><pre class="hidden">variable {name} with value {value}</pre></div>
 <p>Sets a single variable for HTTP requests.</p>
 <h4 id="parameters-13">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>text</code> <em>required</em></td><td>The var name</td></tr><tr><td><code>value</code></td><td><code>text</code> <em>required</em></td><td>The var value</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The var name</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The var value</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-11">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given variable <span class="token string">'something'</span> with value <span class="token string">'abc'</span>
 And a GET call to the service <span class="token string">'/users/{something}'</span>
@@ -969,22 +969,22 @@ And a GET call to the service <span class="token string">'/users/{something}'</s
     {table}</pre></div>
 <p>Sets multiple variables for HTTP requests.</p>
 <h4 id="parameters-14">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>table</code> <em>required</em></td><td>A table with <code>name</code> and <code>value</code> columns</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>table</code> <em>required</em></td>
+<td>A table with <code>name</code> and <code>value</code> columns</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-12">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the following variables:<span class="token table-head">
   <span class="token punctuation">|</span><span class="token th variable"> Name </span><span class="token punctuation">|</span><span class="token th variable"> Value    </span><span class="token punctuation">|</span></span><span class="token table-body">
@@ -999,27 +999,27 @@ And a GET call to the service <span class="token string">'/users/{id}?city={city
 call is defined.</p>
 <p>Multiple calls can be defined in a scenario.</p>
 <h4 id="parameters-15">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>method</code></td><td><code>word</code> <em>required</em></td><td>The call method (<code>GET</code>, <code>PUT</code>, <code>POST</code>…)</td></tr><tr><td><code>service</code></td><td><code>text</code> <em>required</em></td><td>The service url</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>method</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The call method (<code>GET</code>, <code>PUT</code>, <code>POST</code>…)</td>
+</tr>
+<tr>
+<td><code>service</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The service url</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-13">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a GET call to the service <span class="token string">'/users'</span>
 </code></pre></div>
@@ -1030,22 +1030,22 @@ call is defined.</p>
     {data}</pre></div>
 <p>Defines the payload body of the current HTTP request.</p>
 <h4 id="parameters-16">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>document</code> <em>required</em></td><td>The request payload body</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>data</code></td>
+<td><code>document</code> <em>required</em></td>
+<td>The request payload body</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-14">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a POST call to the service <span class="token string">'/users'</span>
 * with the following data:
@@ -1063,22 +1063,22 @@ call is defined.</p>
 </code></pre><pre class="hidden">with the data from the file {file}</pre></div>
 <p>Defines the payload body of the current HTTP request. The payload is provided by the given file.</p>
 <h4 id="parameters-17">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>required</em></td><td>A file containing the request payload body</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>required</em></td>
+<td>A file containing the request payload body</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-15">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a POST call to the service <span class="token string">'/users'</span>
 * with the data from the file <span class="token string">'data/user123.json'</span>
@@ -1088,27 +1088,27 @@ call is defined.</p>
 </code></pre><pre class="hidden">with the (parameter|header|form parameter) {name} with value {value}</pre></div>
 <p>Defines a header, parameter or form parameter of the current HTTP request.</p>
 <h4 id="parameters-18">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>text</code> <em>required</em></td><td>The parameter name</td></tr><tr><td><code>value</code></td><td><code>text</code> <em>required</em></td><td>The parameter value</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The parameter name</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The parameter value</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-16">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a GET call to the service <span class="token string">'/users'</span>
 * with the parameter <span class="token string">'id'</span> with value <span class="token string">'13'</span>
@@ -1126,22 +1126,22 @@ call is defined.</p>
     {table}</pre></div>
 <p>Defines multiple headers, parameters or form parameters of the current HTTP request.</p>
 <h4 id="parameters-19">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>table</code> <em>required</em></td><td>A table with <code>name</code> and <code>value</code> columns</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>table</code> <em>required</em></td>
+<td>A table with <code>name</code> and <code>value</code> columns</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-17">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a GET call to the service <span class="token string">'/users'</span>
 * with the following parameters:<span class="token table-head">
@@ -1166,22 +1166,22 @@ call is defined.</p>
 </code></pre><pre class="hidden">with the attached file {file} named {name}</pre></div>
 <p>Defines a file attachment in the current request.</p>
 <h4 id="parameters-20">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>required</em></td><td>File to be attach</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>required</em></td>
+<td>File to be attach</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-18">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a POST call to the service <span class="token string">'/users'</span>
 * with the attached file <span class="token string">'data/data.txt'</span> named <span class="token string">'file'</span>
@@ -1196,42 +1196,42 @@ call is defined.</p>
 <p>Defines a data extractor of the current request response. This extractor can be from a regular expression, a json path
 or defined boundaries.</p>
 <h4 id="parameters-21">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>regex</code></td><td><code>text</code></td><td>The regular expression</td></tr><tr><td><code>query</code></td><td><code>text</code></td><td>The json path</td></tr><tr><td><code>leftBoundary</code></td><td><code>text</code></td><td>The left boundary</td></tr><tr><td><code>rightBoundary</code></td><td><code>text</code></td><td>The right boundary</td></tr><tr><td><code>name</code></td><td><code>text</code> <em>required</em></td><td>The name of the variable extracted</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>regex</code></td>
+<td><code>text</code></td>
+<td>The regular expression</td>
+</tr>
+<tr>
+<td><code>query</code></td>
+<td><code>text</code></td>
+<td>The json path</td>
+</tr>
+<tr>
+<td><code>leftBoundary</code></td>
+<td><code>text</code></td>
+<td>The left boundary</td>
+</tr>
+<tr>
+<td><code>rightBoundary</code></td>
+<td><code>text</code></td>
+<td>The right boundary</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The name of the variable extracted</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-19">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a GET call to the service <span class="token string">'/users'</span>
 * with the regular expression <span class="token string">'"id":\s*"([^"]+)"'</span> extracted in the variable <span class="token string">'id'</span>
@@ -1250,22 +1250,22 @@ And a GET call to the service <span class="token string">'/users/{id}'</span>
 </code></pre><pre class="hidden">{threads} thread(s) (is|are) executed</pre></div>
 <p>Executes a thread group the specified number of times.</p>
 <h4 id="parameters-22">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>threads</code></td><td><code>int</code> <em>required</em></td><td>Number of times to launch</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>threads</code></td>
+<td><code>int</code> <em>required</em></td>
+<td>Number of times to launch</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-20">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a GET call to the service <span class="token string">'/users'</span>
 When 1 thread is executed
@@ -1275,32 +1275,32 @@ When 1 thread is executed
 </code></pre><pre class="hidden">{threads} thread(s) (is|are) executed in {ramp} holding {hold}</pre></div>
 <p>Executes a thread group for the specified number of threads, ramp-up time and hold time.</p>
 <h4 id="parameters-23">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>threads</code></td><td><code>int</code> <em>required</em></td><td>Number of times to launch</td></tr><tr><td><code>ramp</code></td><td><a href="en/wakamiti/architecture#duration"><code>duration</code></a> <em>required</em></td><td></td></tr><tr><td><code>hold</code></td><td><a href="en/wakamiti/architecture#duration"><code>duration</code></a> <em>required</em></td><td></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>threads</code></td>
+<td><code>int</code> <em>required</em></td>
+<td>Number of times to launch</td>
+</tr>
+<tr>
+<td><code>ramp</code></td>
+<td><a href="en/wakamiti/architecture#duration"><code>duration</code></a> <em>required</em></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hold</code></td>
+<td><a href="en/wakamiti/architecture#duration"><code>duration</code></a> <em>required</em></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-21">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a GET call to the service <span class="token string">'/users'</span>
 When 10 threads are executed in 10 seconds holding 30 seconds
@@ -1312,32 +1312,32 @@ When 10 threads are executed in 10 seconds holding 30 seconds
 </code></pre><pre class="hidden">{threads} thread(s) (is|are) executed in {ramp} {iterations} time(s)</pre></div>
 <p>Executes a thread group for the specified number of threads, ramp-up, for the specified number of times.</p>
 <h4 id="parameters-24">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>threads</code></td><td><code>int</code> <em>required</em></td><td>Number of times to launch</td></tr><tr><td><code>ramp</code></td><td><a href="en/wakamiti/architecture#duration"><code>duration</code></a> <em>required</em></td><td></td></tr><tr><td><code>iterations</code></td><td><code>int</code> <em>required</em></td><td></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>threads</code></td>
+<td><code>int</code> <em>required</em></td>
+<td>Number of times to launch</td>
+</tr>
+<tr>
+<td><code>ramp</code></td>
+<td><a href="en/wakamiti/architecture#duration"><code>duration</code></a> <em>required</em></td>
+<td></td>
+</tr>
+<tr>
+<td><code>iterations</code></td>
+<td><code>int</code> <em>required</em></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-22">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a GET call to the service <span class="token string">'/users'</span>
 When 10 threads are executed in 10 seconds 3 times
@@ -1350,37 +1350,37 @@ When 10 threads are executed in 10 seconds 3 times
 <p>Executes a thread group for the specified number of threads, ramping up, increasing threads every specified time for a
 specified number of times.</p>
 <h4 id="parameters-25">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>threads</code></td><td><code>int</code> <em>required</em></td><td>Number of times to launch</td></tr><tr><td><code>ramp</code></td><td><a href="en/wakamiti/architecture#duration"><code>duration</code></a> <em>required</em></td><td></td></tr><tr><td><code>hold</code></td><td><a href="en/wakamiti/architecture#duration"><code>duration</code></a> <em>required</em></td><td></td></tr><tr><td><code>iterations</code></td><td><code>int</code> <em>required</em></td><td></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>threads</code></td>
+<td><code>int</code> <em>required</em></td>
+<td>Number of times to launch</td>
+</tr>
+<tr>
+<td><code>ramp</code></td>
+<td><a href="en/wakamiti/architecture#duration"><code>duration</code></a> <em>required</em></td>
+<td></td>
+</tr>
+<tr>
+<td><code>hold</code></td>
+<td><a href="en/wakamiti/architecture#duration"><code>duration</code></a> <em>required</em></td>
+<td></td>
+</tr>
+<tr>
+<td><code>iterations</code></td>
+<td><code>int</code> <em>required</em></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-23">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a GET call to the service <span class="token string">'/users'</span>
 When 10 threads are executed in 10 seconds every 10 seconds 3 times
@@ -1399,22 +1399,22 @@ When 10 threads are executed in 10 seconds every 10 seconds 3 times
 <li>The hold duration</li>
 </ol>
 <h4 id="parameters-26">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>table</code> <em>required</em></td><td>Stretches</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>table</code> <em>required</em></td>
+<td>Stretches</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-24">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given a GET call to the service <span class="token string">'/users'</span>
 When a test is executed with the following stretches:<span class="token table-head">
@@ -1431,32 +1431,32 @@ When a test is executed with the following stretches:<span class="token table-he
 </code></pre><pre class="hidden">the {metric} {matcher}</pre></div>
 <p>Validates that a result metric matches the specified matcher.</p>
 <h4 id="parameters-27">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>metric</code></td><td><code>*-metric</code> <em>required</em></td><td>The result <a href="#data-types">metric</a></td></tr><tr><td><code>matcher</code></td><td><code>*-assertion</code> <em>required</em></td><td><a href="en/wakamiti/architecture#comparators">Comparator</a></td></tr><tr><td><code>*</code>: <a href="en/wakamiti/architecture#duration"><code>duration</code></a>, <code>long</code> o <code>double</code>.</td><td></td><td></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>metric</code></td>
+<td><code>*-metric</code> <em>required</em></td>
+<td>The result <a href="#data-types">metric</a></td>
+</tr>
+<tr>
+<td><code>matcher</code></td>
+<td><code>*-assertion</code> <em>required</em></td>
+<td><a href="en/wakamiti/architecture#comparators">Comparator</a></td>
+</tr>
+<tr>
+<td><code>*</code>: <a href="en/wakamiti/architecture#duration"><code>duration</code></a>, <code>long</code> o <code>double</code>.</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-25">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Then the 99th percentile is less than 3 seconds
 </code></pre></div>
@@ -1491,4 +1491,4 @@ When a test is executed with the following stretches:<span class="token table-he
 <li><code>number of errors per second</code></li>
 <li><code>number of bytes received per second</code></li>
 <li><code>number of bytes sent per second</code></li>
-</ul></div></div></main><aside class="page-rail" data-astro-cid-tq46r5sz><nav class="page-index" aria-label="Page index" data-astro-cid-stacvfhc><ul class="page-index-sections" data-astro-cid-stacvfhc><li class="page-index-section current-section" data-page-index-section="#install" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section current" data-page-index-link data-page-index-depth="2" data-page-index-anchor="#install" href="#install" data-astro-cid-stacvfhc>Install</a></li><li class="page-index-section " data-page-index-section="#options" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#options" href="#options" data-astro-cid-stacvfhc>Options</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterbaseurl" data-page-index-parent="#options" href="#jmeterbaseurl" data-astro-cid-stacvfhc>jmeter.baseURL</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercontenttype" data-page-index-parent="#options" href="#jmetercontenttype" data-astro-cid-stacvfhc>jmeter.contentType</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterhttpcodethreshold" data-page-index-parent="#options" href="#jmeterhttpcodethreshold" data-astro-cid-stacvfhc>jmeter.httpCodeThreshold</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetertimeout" data-page-index-parent="#options" href="#jmetertimeout" data-astro-cid-stacvfhc>jmeter.timeout</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercookies" data-page-index-parent="#options" href="#jmetercookies" data-astro-cid-stacvfhc>jmeter.cookies</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercache" data-page-index-parent="#options" href="#jmetercache" data-astro-cid-stacvfhc>jmeter.cache</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterresourcesdownload" data-page-index-parent="#options" href="#jmeterresourcesdownload" data-astro-cid-stacvfhc>jmeter.resources.download</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterresourcesregex" data-page-index-parent="#options" href="#jmeterresourcesregex" data-astro-cid-stacvfhc>jmeter.resources.regex</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercsvdelimiter" data-page-index-parent="#options" href="#jmetercsvdelimiter" data-astro-cid-stacvfhc>jmeter.csv.delimiter</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercsvencoding" data-page-index-parent="#options" href="#jmetercsvencoding" data-astro-cid-stacvfhc>jmeter.csv.encoding</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercsveofstop" data-page-index-parent="#options" href="#jmetercsveofstop" data-astro-cid-stacvfhc>jmeter.csv.eofStop</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercsvrandom" data-page-index-parent="#options" href="#jmetercsvrandom" data-astro-cid-stacvfhc>jmeter.csv.random</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercsvsharing" data-page-index-parent="#options" href="#jmetercsvsharing" data-astro-cid-stacvfhc>jmeter.csv.sharing</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterproxyurl" data-page-index-parent="#options" href="#jmeterproxyurl" data-astro-cid-stacvfhc>jmeter.proxy.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterproxyusername" data-page-index-parent="#options" href="#jmeterproxyusername" data-astro-cid-stacvfhc>jmeter.proxy.username</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterproxypassword" data-page-index-parent="#options" href="#jmeterproxypassword" data-astro-cid-stacvfhc>jmeter.proxy.password</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterauthusername" data-page-index-parent="#options" href="#jmeterauthusername" data-astro-cid-stacvfhc>jmeter.auth.username</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterauthpassword" data-page-index-parent="#options" href="#jmeterauthpassword" data-astro-cid-stacvfhc>jmeter.auth.password</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeteroauth2url" data-page-index-parent="#options" href="#jmeteroauth2url" data-astro-cid-stacvfhc>jmeter.oauth2.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeteroauth2clientid" data-page-index-parent="#options" href="#jmeteroauth2clientid" data-astro-cid-stacvfhc>jmeter.oauth2.clientId</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeteroauth2clientsecret" data-page-index-parent="#options" href="#jmeteroauth2clientsecret" data-astro-cid-stacvfhc>jmeter.oauth2.clientSecret</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeteroauth2cached" data-page-index-parent="#options" href="#jmeteroauth2cached" data-astro-cid-stacvfhc>jmeter.oauth2.cached</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeteroauth2parameters" data-page-index-parent="#options" href="#jmeteroauth2parameters" data-astro-cid-stacvfhc>jmeter.oauth2.parameters</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterjwturl" data-page-index-parent="#options" href="#jmeterjwturl" data-astro-cid-stacvfhc>jmeter.jwt.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterjwtusernamefield" data-page-index-parent="#options" href="#jmeterjwtusernamefield" data-astro-cid-stacvfhc>jmeter.jwt.usernameField</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterjwtpasswordfield" data-page-index-parent="#options" href="#jmeterjwtpasswordfield" data-astro-cid-stacvfhc>jmeter.jwt.passwordField</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterjwttokenpath" data-page-index-parent="#options" href="#jmeterjwttokenpath" data-astro-cid-stacvfhc>jmeter.jwt.tokenPath</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterjwtcached" data-page-index-parent="#options" href="#jmeterjwtcached" data-astro-cid-stacvfhc>jmeter.jwt.cached</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterjwtparameters" data-page-index-parent="#options" href="#jmeterjwtparameters" data-astro-cid-stacvfhc>jmeter.jwt.parameters</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterredirectfollow" data-page-index-parent="#options" href="#jmeterredirectfollow" data-astro-cid-stacvfhc>jmeter.redirect.follow</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreporttree" data-page-index-parent="#options" href="#jmeterreporttree" data-astro-cid-stacvfhc>jmeter.report.tree</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportjtl" data-page-index-parent="#options" href="#jmeterreportjtl" data-astro-cid-stacvfhc>jmeter.report.jtl</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreporthtml" data-page-index-parent="#options" href="#jmeterreporthtml" data-astro-cid-stacvfhc>jmeter.report.html</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxurl" data-page-index-parent="#options" href="#jmeterreportinfluxurl" data-astro-cid-stacvfhc>jmeter.report.influx.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxtoken" data-page-index-parent="#options" href="#jmeterreportinfluxtoken" data-astro-cid-stacvfhc>jmeter.report.influx.token</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxtitle" data-page-index-parent="#options" href="#jmeterreportinfluxtitle" data-astro-cid-stacvfhc>jmeter.report.influx.title</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxapplication" data-page-index-parent="#options" href="#jmeterreportinfluxapplication" data-astro-cid-stacvfhc>jmeter.report.influx.application</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxmeasurement" data-page-index-parent="#options" href="#jmeterreportinfluxmeasurement" data-astro-cid-stacvfhc>jmeter.report.influx.measurement</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxsamplersregex" data-page-index-parent="#options" href="#jmeterreportinfluxsamplersregex" data-astro-cid-stacvfhc>jmeter.report.influx.samplersRegex</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxtags" data-page-index-parent="#options" href="#jmeterreportinfluxtags" data-astro-cid-stacvfhc>jmeter.report.influx.tags</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxpercentiles" data-page-index-parent="#options" href="#jmeterreportinfluxpercentiles" data-astro-cid-stacvfhc>jmeter.report.influx.percentiles</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportgraphiteurl" data-page-index-parent="#options" href="#jmeterreportgraphiteurl" data-astro-cid-stacvfhc>jmeter.report.graphite.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportgraphiteprefix" data-page-index-parent="#options" href="#jmeterreportgraphiteprefix" data-astro-cid-stacvfhc>jmeter.report.graphite.prefix</a></li></ul></li><li class="page-index-section " data-page-index-section="#steps" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#steps" href="#steps" data-astro-cid-stacvfhc>Steps</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-base-url" data-page-index-parent="#steps" href="#define-base-url" data-astro-cid-stacvfhc>Define base URL</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-content-type" data-page-index-parent="#steps" href="#define-content-type" data-astro-cid-stacvfhc>Define content type</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-timeout" data-page-index-parent="#steps" href="#define-timeout" data-astro-cid-stacvfhc>Define timeout</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-http-code-threshold" data-page-index-parent="#steps" href="#define-http-code-threshold" data-astro-cid-stacvfhc>Define HTTP code threshold</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-cookies" data-page-index-parent="#steps" href="#define-cookies" data-astro-cid-stacvfhc>Define cookies</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-cache" data-page-index-parent="#steps" href="#define-cache" data-astro-cid-stacvfhc>Define cache</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-embedded-resources-download" data-page-index-parent="#steps" href="#define-embedded-resources-download" data-astro-cid-stacvfhc>Define embedded resources download</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-embedded-resources-download-pattern" data-page-index-parent="#steps" href="#define-embedded-resources-download-pattern" data-astro-cid-stacvfhc>Define embedded resources download pattern</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-proxy" data-page-index-parent="#steps" href="#define-proxy" data-astro-cid-stacvfhc>Define proxy</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-basic-authentication" data-page-index-parent="#steps" href="#define-basic-authentication" data-astro-cid-stacvfhc>Define basic authentication</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-oauth2-authentication" data-page-index-parent="#steps" href="#define-oauth2-authentication" data-astro-cid-stacvfhc>Define oauth2 authentication</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-oauth2-authentication-by-token" data-page-index-parent="#steps" href="#define-oauth2-authentication-by-token" data-astro-cid-stacvfhc>Define oauth2 authentication by token</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-oauth2-authentication-by-token-file" data-page-index-parent="#steps" href="#define-oauth2-authentication-by-token-file" data-astro-cid-stacvfhc>Define oauth2 authentication by token (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-oauth2-authentication-by-credentials" data-page-index-parent="#steps" href="#define-oauth2-authentication-by-credentials" data-astro-cid-stacvfhc>Define oauth2 authentication by credentials</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-oauth2-authentication-by-client" data-page-index-parent="#steps" href="#define-oauth2-authentication-by-client" data-astro-cid-stacvfhc>Define oauth2 authentication by client</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-jwt-authentication" data-page-index-parent="#steps" href="#define-jwt-authentication" data-astro-cid-stacvfhc>Define JWT authentication</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#clear-authentication" data-page-index-parent="#steps" href="#clear-authentication" data-astro-cid-stacvfhc>Clear authentication</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-dataset" data-page-index-parent="#steps" href="#define-dataset" data-astro-cid-stacvfhc>Define dataset</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-variables" data-page-index-parent="#steps" href="#define-variables" data-astro-cid-stacvfhc>Define variables</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-variables-table" data-page-index-parent="#steps" href="#define-variables-table" data-astro-cid-stacvfhc>Define variables (table)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request" data-page-index-parent="#steps" href="#define-request" data-astro-cid-stacvfhc>Define request</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request-body" data-page-index-parent="#steps" href="#define-request-body" data-astro-cid-stacvfhc>Define request body</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request-body-file" data-page-index-parent="#steps" href="#define-request-body-file" data-astro-cid-stacvfhc>Define request body (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request-parameters-or-headers" data-page-index-parent="#steps" href="#define-request-parameters-or-headers" data-astro-cid-stacvfhc>Define request parameters or headers</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request-parameters-table" data-page-index-parent="#steps" href="#define-request-parameters-table" data-astro-cid-stacvfhc>Define request parameters (table)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request-attached-file" data-page-index-parent="#steps" href="#define-request-attached-file" data-astro-cid-stacvfhc>Define request attached file</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request-extractor" data-page-index-parent="#steps" href="#define-request-extractor" data-astro-cid-stacvfhc>Define request extractor</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-simple" data-page-index-parent="#steps" href="#execute-simple" data-astro-cid-stacvfhc>Execute simple</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-load" data-page-index-parent="#steps" href="#execute-load" data-astro-cid-stacvfhc>Execute load</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-load-iterations" data-page-index-parent="#steps" href="#execute-load-iterations" data-astro-cid-stacvfhc>Execute load (iterations)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-load-increase" data-page-index-parent="#steps" href="#execute-load-increase" data-astro-cid-stacvfhc>Execute load (increase)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-load-stretches" data-page-index-parent="#steps" href="#execute-load-stretches" data-astro-cid-stacvfhc>Execute load (stretches)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-metric" data-page-index-parent="#steps" href="#check-metric" data-astro-cid-stacvfhc>Check metric</a></li></ul></li><li class="page-index-section " data-page-index-section="#data-types" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#data-types" href="#data-types" data-astro-cid-stacvfhc>Data types</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#duration-metric" data-page-index-parent="#data-types" href="#duration-metric" data-astro-cid-stacvfhc>duration-metric</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#long-metric" data-page-index-parent="#data-types" href="#long-metric" data-astro-cid-stacvfhc>long-metric</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#double-metric" data-page-index-parent="#data-types" href="#double-metric" data-astro-cid-stacvfhc>double-metric</a></li></ul></li></ul></nav></aside><a class="back-to-top" href="#page-top" aria-label="Back to top" data-astro-cid-n67f4zmd><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up back-to-top-icon" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></a></div><script type="module" src="/wakamiti/_astro/SiteLayout.astro_astro_type_script_index_0_lang.IoMBV5lh.js"></script></body></html>
+</ul></div></div></main><aside class="page-rail" data-astro-cid-tq46r5sz><nav class="page-index" aria-label="Page index" data-astro-cid-stacvfhc><ul class="page-index-sections" data-astro-cid-stacvfhc><li class="page-index-section current-section" data-page-index-section="#install" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section current" data-page-index-link data-page-index-depth="2" data-page-index-anchor="#install" href="#install" data-astro-cid-stacvfhc>Install</a></li><li class="page-index-section " data-page-index-section="#options" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#options" href="#options" data-astro-cid-stacvfhc>Options</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterbaseurl" data-page-index-parent="#options" href="#jmeterbaseurl" data-astro-cid-stacvfhc>jmeter.baseURL</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercontenttype" data-page-index-parent="#options" href="#jmetercontenttype" data-astro-cid-stacvfhc>jmeter.contentType</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterhttpcodethreshold" data-page-index-parent="#options" href="#jmeterhttpcodethreshold" data-astro-cid-stacvfhc>jmeter.httpCodeThreshold</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetertimeout" data-page-index-parent="#options" href="#jmetertimeout" data-astro-cid-stacvfhc>jmeter.timeout</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercookies" data-page-index-parent="#options" href="#jmetercookies" data-astro-cid-stacvfhc>jmeter.cookies</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercache" data-page-index-parent="#options" href="#jmetercache" data-astro-cid-stacvfhc>jmeter.cache</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterresourcesdownload" data-page-index-parent="#options" href="#jmeterresourcesdownload" data-astro-cid-stacvfhc>jmeter.resources.download</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterresourcesregex" data-page-index-parent="#options" href="#jmeterresourcesregex" data-astro-cid-stacvfhc>jmeter.resources.regex</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercsvdelimiter" data-page-index-parent="#options" href="#jmetercsvdelimiter" data-astro-cid-stacvfhc>jmeter.csv.delimiter</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercsvencoding" data-page-index-parent="#options" href="#jmetercsvencoding" data-astro-cid-stacvfhc>jmeter.csv.encoding</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercsveofstop" data-page-index-parent="#options" href="#jmetercsveofstop" data-astro-cid-stacvfhc>jmeter.csv.eofStop</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercsvrandom" data-page-index-parent="#options" href="#jmetercsvrandom" data-astro-cid-stacvfhc>jmeter.csv.random</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmetercsvsharing" data-page-index-parent="#options" href="#jmetercsvsharing" data-astro-cid-stacvfhc>jmeter.csv.sharing</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterproxyurl" data-page-index-parent="#options" href="#jmeterproxyurl" data-astro-cid-stacvfhc>jmeter.proxy.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterproxyusername" data-page-index-parent="#options" href="#jmeterproxyusername" data-astro-cid-stacvfhc>jmeter.proxy.username</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterproxypassword" data-page-index-parent="#options" href="#jmeterproxypassword" data-astro-cid-stacvfhc>jmeter.proxy.password</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterauthusername" data-page-index-parent="#options" href="#jmeterauthusername" data-astro-cid-stacvfhc>jmeter.auth.username</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterauthpassword" data-page-index-parent="#options" href="#jmeterauthpassword" data-astro-cid-stacvfhc>jmeter.auth.password</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeteroauth2url" data-page-index-parent="#options" href="#jmeteroauth2url" data-astro-cid-stacvfhc>jmeter.oauth2.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeteroauth2clientid" data-page-index-parent="#options" href="#jmeteroauth2clientid" data-astro-cid-stacvfhc>jmeter.oauth2.clientId</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeteroauth2clientsecret" data-page-index-parent="#options" href="#jmeteroauth2clientsecret" data-astro-cid-stacvfhc>jmeter.oauth2.clientSecret</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeteroauth2cached" data-page-index-parent="#options" href="#jmeteroauth2cached" data-astro-cid-stacvfhc>jmeter.oauth2.cached</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeteroauth2parameters" data-page-index-parent="#options" href="#jmeteroauth2parameters" data-astro-cid-stacvfhc>jmeter.oauth2.parameters</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterjwturl" data-page-index-parent="#options" href="#jmeterjwturl" data-astro-cid-stacvfhc>jmeter.jwt.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterjwtusernamefield" data-page-index-parent="#options" href="#jmeterjwtusernamefield" data-astro-cid-stacvfhc>jmeter.jwt.usernameField</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterjwtpasswordfield" data-page-index-parent="#options" href="#jmeterjwtpasswordfield" data-astro-cid-stacvfhc>jmeter.jwt.passwordField</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterjwttokenpath" data-page-index-parent="#options" href="#jmeterjwttokenpath" data-astro-cid-stacvfhc>jmeter.jwt.tokenPath</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterjwtcached" data-page-index-parent="#options" href="#jmeterjwtcached" data-astro-cid-stacvfhc>jmeter.jwt.cached</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterjwtparameters" data-page-index-parent="#options" href="#jmeterjwtparameters" data-astro-cid-stacvfhc>jmeter.jwt.parameters</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterredirectfollow" data-page-index-parent="#options" href="#jmeterredirectfollow" data-astro-cid-stacvfhc>jmeter.redirect.follow</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreporttree" data-page-index-parent="#options" href="#jmeterreporttree" data-astro-cid-stacvfhc>jmeter.report.tree</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportjtl" data-page-index-parent="#options" href="#jmeterreportjtl" data-astro-cid-stacvfhc>jmeter.report.jtl</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreporthtml" data-page-index-parent="#options" href="#jmeterreporthtml" data-astro-cid-stacvfhc>jmeter.report.html</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxurl" data-page-index-parent="#options" href="#jmeterreportinfluxurl" data-astro-cid-stacvfhc>jmeter.report.influx.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxtoken" data-page-index-parent="#options" href="#jmeterreportinfluxtoken" data-astro-cid-stacvfhc>jmeter.report.influx.token</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxtitle" data-page-index-parent="#options" href="#jmeterreportinfluxtitle" data-astro-cid-stacvfhc>jmeter.report.influx.title</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxapplication" data-page-index-parent="#options" href="#jmeterreportinfluxapplication" data-astro-cid-stacvfhc>jmeter.report.influx.application</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxmeasurement" data-page-index-parent="#options" href="#jmeterreportinfluxmeasurement" data-astro-cid-stacvfhc>jmeter.report.influx.measurement</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxsamplersregex" data-page-index-parent="#options" href="#jmeterreportinfluxsamplersregex" data-astro-cid-stacvfhc>jmeter.report.influx.samplersRegex</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxtags" data-page-index-parent="#options" href="#jmeterreportinfluxtags" data-astro-cid-stacvfhc>jmeter.report.influx.tags</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportinfluxpercentiles" data-page-index-parent="#options" href="#jmeterreportinfluxpercentiles" data-astro-cid-stacvfhc>jmeter.report.influx.percentiles</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportgraphiteurl" data-page-index-parent="#options" href="#jmeterreportgraphiteurl" data-astro-cid-stacvfhc>jmeter.report.graphite.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#jmeterreportgraphiteprefix" data-page-index-parent="#options" href="#jmeterreportgraphiteprefix" data-astro-cid-stacvfhc>jmeter.report.graphite.prefix</a></li></ul></li><li class="page-index-section " data-page-index-section="#steps" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#steps" href="#steps" data-astro-cid-stacvfhc>Steps</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-base-url" data-page-index-parent="#steps" href="#define-base-url" data-astro-cid-stacvfhc>Define base URL</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-content-type" data-page-index-parent="#steps" href="#define-content-type" data-astro-cid-stacvfhc>Define content type</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-timeout" data-page-index-parent="#steps" href="#define-timeout" data-astro-cid-stacvfhc>Define timeout</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-http-code-threshold" data-page-index-parent="#steps" href="#define-http-code-threshold" data-astro-cid-stacvfhc>Define HTTP code threshold</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-cookies" data-page-index-parent="#steps" href="#define-cookies" data-astro-cid-stacvfhc>Define cookies</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-cache" data-page-index-parent="#steps" href="#define-cache" data-astro-cid-stacvfhc>Define cache</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-embedded-resources-download" data-page-index-parent="#steps" href="#define-embedded-resources-download" data-astro-cid-stacvfhc>Define embedded resources download</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-embedded-resources-download-pattern" data-page-index-parent="#steps" href="#define-embedded-resources-download-pattern" data-astro-cid-stacvfhc>Define embedded resources download pattern</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-proxy" data-page-index-parent="#steps" href="#define-proxy" data-astro-cid-stacvfhc>Define proxy</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-basic-authentication" data-page-index-parent="#steps" href="#define-basic-authentication" data-astro-cid-stacvfhc>Define basic authentication</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-oauth2-authentication" data-page-index-parent="#steps" href="#define-oauth2-authentication" data-astro-cid-stacvfhc>Define oauth2 authentication</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-oauth2-authentication-by-token" data-page-index-parent="#steps" href="#define-oauth2-authentication-by-token" data-astro-cid-stacvfhc>Define oauth2 authentication by token</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-oauth2-authentication-by-token-file" data-page-index-parent="#steps" href="#define-oauth2-authentication-by-token-file" data-astro-cid-stacvfhc>Define oauth2 authentication by token (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-oauth2-authentication-by-credentials" data-page-index-parent="#steps" href="#define-oauth2-authentication-by-credentials" data-astro-cid-stacvfhc>Define oauth2 authentication by credentials</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-oauth2-authentication-by-client" data-page-index-parent="#steps" href="#define-oauth2-authentication-by-client" data-astro-cid-stacvfhc>Define oauth2 authentication by client</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-jwt-authentication" data-page-index-parent="#steps" href="#define-jwt-authentication" data-astro-cid-stacvfhc>Define JWT authentication</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#clear-authentication" data-page-index-parent="#steps" href="#clear-authentication" data-astro-cid-stacvfhc>Clear authentication</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-dataset" data-page-index-parent="#steps" href="#define-dataset" data-astro-cid-stacvfhc>Define dataset</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-variables" data-page-index-parent="#steps" href="#define-variables" data-astro-cid-stacvfhc>Define variables</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-variables-table" data-page-index-parent="#steps" href="#define-variables-table" data-astro-cid-stacvfhc>Define variables (table)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request" data-page-index-parent="#steps" href="#define-request" data-astro-cid-stacvfhc>Define request</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request-body" data-page-index-parent="#steps" href="#define-request-body" data-astro-cid-stacvfhc>Define request body</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request-body-file" data-page-index-parent="#steps" href="#define-request-body-file" data-astro-cid-stacvfhc>Define request body (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request-parameters-or-headers" data-page-index-parent="#steps" href="#define-request-parameters-or-headers" data-astro-cid-stacvfhc>Define request parameters or headers</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request-parameters-table" data-page-index-parent="#steps" href="#define-request-parameters-table" data-astro-cid-stacvfhc>Define request parameters (table)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request-attached-file" data-page-index-parent="#steps" href="#define-request-attached-file" data-astro-cid-stacvfhc>Define request attached file</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-request-extractor" data-page-index-parent="#steps" href="#define-request-extractor" data-astro-cid-stacvfhc>Define request extractor</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-simple" data-page-index-parent="#steps" href="#execute-simple" data-astro-cid-stacvfhc>Execute simple</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-load" data-page-index-parent="#steps" href="#execute-load" data-astro-cid-stacvfhc>Execute load</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-load-iterations" data-page-index-parent="#steps" href="#execute-load-iterations" data-astro-cid-stacvfhc>Execute load (iterations)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-load-increase" data-page-index-parent="#steps" href="#execute-load-increase" data-astro-cid-stacvfhc>Execute load (increase)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-load-stretches" data-page-index-parent="#steps" href="#execute-load-stretches" data-astro-cid-stacvfhc>Execute load (stretches)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-metric" data-page-index-parent="#steps" href="#check-metric" data-astro-cid-stacvfhc>Check metric</a></li></ul></li><li class="page-index-section " data-page-index-section="#data-types" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#data-types" href="#data-types" data-astro-cid-stacvfhc>Data types</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#duration-metric" data-page-index-parent="#data-types" href="#duration-metric" data-astro-cid-stacvfhc>duration-metric</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#long-metric" data-page-index-parent="#data-types" href="#long-metric" data-astro-cid-stacvfhc>long-metric</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#double-metric" data-page-index-parent="#data-types" href="#double-metric" data-astro-cid-stacvfhc>double-metric</a></li></ul></li></ul></nav></aside><a class="back-to-top" href="#page-top" aria-label="Back to top" data-astro-cid-n67f4zmd><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up back-to-top-icon" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></a></div><script type="module" src="/wakamiti/_astro/SiteLayout.astro_astro_type_script_index_0_lang.4Fuy4bZA.js"></script></body></html>

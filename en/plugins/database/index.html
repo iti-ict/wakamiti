@@ -1,4 +1,4 @@
-<!DOCTYPE html><html data-astro-transition-scope="astro-vvmeq654-1" lang="en" class="bright" data-astro-cid-tq46r5sz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DB steps | Wakamiti</title><meta name="theme-color" content="#10c186"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/svg+xml" href="/wakamiti/_astro/logo.Bv5JiNPM.svg"><link rel="manifest" href="/wakamiti/manifest.json"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/wakamiti/_astro/ClientRouter.astro_astro_type_script_index_0_lang.mVLAGyxH.js"></script><script>
+<!DOCTYPE html><html data-astro-transition-scope="astro-vvmeq654-1" lang="en" class="bright" data-astro-cid-tq46r5sz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DB steps | Wakamiti</title><meta name="theme-color" content="#10c186"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/svg+xml" href="/wakamiti/_astro/logo.Bv5JiNPM.svg"><link rel="manifest" href="/wakamiti/manifest.json"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/wakamiti/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CRptGS2k.js"></script><script>
       const storedTheme = localStorage.getItem("theme") || "bright";
       document.documentElement.classList.remove("bright", "dark");
       document.documentElement.classList.add(storedTheme);
@@ -330,37 +330,37 @@ If not alias is included, it will be set as the default connection.</p>
 <a href="#databaseconnectionpassword"><code>database.connection.password</code></a> or
 <a href="#databasedatasourcealias"><code>database.datasource.&#x3C;alias>...</code></a>.</p>
 <h4 id="parameters">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>url</code></td><td><code>text</code> <em>required</em></td><td>The URL connection</td></tr><tr><td><code>username</code></td><td><code>text</code> <em>required</em></td><td>User name</td></tr><tr><td><code>password</code></td><td><code>text</code> <em>required</em></td><td>User password</td></tr><tr><td><code>alias</code></td><td><code>text</code></td><td>The connection alias</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>The URL connection</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>User name</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>User password</td>
+</tr>
+<tr>
+<td><code>alias</code></td>
+<td><code>text</code></td>
+<td>The connection alias</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the database connection URL <span class="token string">'jdbc:h2:tcp://localhost:9092/~/test'</span> using the user <span class="token string">'test'</span> and the password <span class="token string">'test'</span>
 </code></pre></div>
@@ -371,22 +371,22 @@ If not alias is included, it will be set as the default connection.</p>
 </code></pre><pre class="hidden">(that) the (default|{alias}) connection is used</pre></div>
 <p>Switch the active database connection to the one specified, or to the default.</p>
 <h4 id="parameters-1">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>alias</code></td><td><code>text</code></td><td>The connection alias</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alias</code></td>
+<td><code>text</code></td>
+<td>The connection alias</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-1">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">When the default connection is used
 </code></pre></div>
@@ -402,22 +402,22 @@ If not alias is included, it will be set as the default connection.</p>
 </ul>
 <p>Execute the specified SQL statements or procedure and retrieve the inserted, updated or selected data as a JSON object.</p>
 <h4 id="parameters-2">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>script</code></td><td><code>document</code> <em>required</em></td><td>Script content</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>script</code></td>
+<td><code>document</code> <em>required</em></td>
+<td>Script content</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-2">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">When the following SQL script is executed:
   <span class="token pystring string">"""sql
@@ -445,22 +445,22 @@ If not alias is included, it will be set as the default connection.</p>
 </ul>
 <p>Execute the specified SQL statements or procedure and retrieve the inserted, updated or selected data as a JSON object.</p>
 <h4 id="parameters-3">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>script</code></td><td><code>file</code> <em>required</em></td><td>Script content</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>script</code></td>
+<td><code>file</code> <em>required</em></td>
+<td>Script content</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-3">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">When the SQL script file <span class="token string">'data/script.sql'</span> is executed
 </code></pre></div>
@@ -471,22 +471,22 @@ If not alias is included, it will be set as the default connection.</p>
    {script}</pre></div>
 <p>Retrieve data from the specified SQL SELECT as a JSON object.</p>
 <h4 id="parameters-4">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>script</code></td><td><code>document</code> <em>required</em></td><td>Script content</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>script</code></td>
+<td><code>document</code> <em>required</em></td>
+<td>Script content</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-4">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the following SQL query values:
   <span class="token pystring string">"""sql
@@ -510,22 +510,22 @@ If not alias is included, it will be set as the default connection.</p>
 </code></pre><pre class="hidden">the SQL query value(s) from the file {sql} ((is|are) retrieved)</pre></div>
 <p>Retrieve data from the specified SQL SELECT as a JSON object.</p>
 <h4 id="parameters-5">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>sql</code></td><td><code>file</code> <em>required</em></td><td>Script content</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sql</code></td>
+<td><code>file</code> <em>required</em></td>
+<td>Script content</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-5">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given the SQL query values from the file <span class="token string">'data/select.sql'</span>
 </code></pre></div>
@@ -539,27 +539,27 @@ If not alias is included, it will be set as the default connection.</p>
 </ul>
 <p>Insert rows from the provided DataTable into the specified table and retrieve the inserted data as a JSON object.</p>
 <h4 id="parameters-6">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr><tr><td><code>data</code></td><td><code>table</code> <em>required</em></td><td>The table data</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>table</code> <em>required</em></td>
+<td>The table data</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-6">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">When the following users are inserted into the table USER:<span class="token table-head">
     <span class="token punctuation">|</span><span class="token th variable"> USER  </span><span class="token punctuation">|</span><span class="token th variable"> STATE </span><span class="token punctuation">|</span><span class="token th variable"> BLOCKING_DATE </span><span class="token punctuation">|</span></span><span class="token table-body">
@@ -592,27 +592,27 @@ If not alias is included, it will be set as the default connection.</p>
 an XLS file, each sheet will represent a table and should be named as such. If it is a CSV file, the name of the table
 where the data shall be inserted shall be indicated.</p>
 <h4 id="parameters-7">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>required</em></td><td>The file name</td></tr><tr><td><code>table</code></td><td><code>word</code></td><td>The table name</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>required</em></td>
+<td>The file name</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code></td>
+<td>The table name</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-7">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">When the content of the XLS file <span class="token string">'data/users.xls'</span> is inserted into the database
 </code></pre></div>
@@ -628,27 +628,27 @@ where the data shall be inserted shall be indicated.</p>
 </ul>
 <p>Delete the rows in the given table that match the specified values.</p>
 <h4 id="parameters-8">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr><tr><td><code>data</code></td><td><code>table</code> <em>required</em></td><td>The table data</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>table</code> <em>required</em></td>
+<td>The table data</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-8">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">When the following users are deleted from the table USER:<span class="token table-head">
     <span class="token punctuation">|</span><span class="token th variable"> USER  </span><span class="token punctuation">|</span><span class="token th variable"> STATE </span><span class="token punctuation">|</span><span class="token th variable"> BLOCKING_DATE </span><span class="token punctuation">|</span></span><span class="token table-body">
@@ -663,32 +663,32 @@ where the data shall be inserted shall be indicated.</p>
 </ul>
 <p>Delete the rows in the given table that match the specified value.</p>
 <h4 id="parameters-9">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>column</code></td><td><code>word</code> <em>required</em></td><td>Column name</td></tr><tr><td><code>value</code></td><td><code>text</code> <em>required</em></td><td>Column value</td></tr><tr><td><code>table</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>Column name</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>Column value</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-9">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">When users having STATE = <span class="token string">'2'</span> are deleted from the table USER
 </code></pre></div>
@@ -702,27 +702,27 @@ where the data shall be inserted shall be indicated.</p>
 </ul>
 <p>Deletes rows from the specified database table based on the provided SQL WHERE clause.</p>
 <h4 id="parameters-10">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr><tr><td><code>where</code></td><td><code>document</code> <em>required</em></td><td>The where clause</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td><code>document</code> <em>required</em></td>
+<td>The where clause</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-10">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">When the user satisfying the following SQL clause is deleted from the table client:
     <span class="token pystring string">"""
@@ -741,27 +741,27 @@ where the data shall be inserted shall be indicated.</p>
 and should be named as such. If it is a CSV file, the name of the table where the data shall be deleted shall be
 indicated.</p>
 <h4 id="parameters-11">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>required</em></td><td>The file name</td></tr><tr><td><code>table</code></td><td><code>word</code></td><td>The table name</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>required</em></td>
+<td>The file name</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code></td>
+<td>The table name</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-11">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">When the content of the XLS file <span class="token string">'data/users.xls'</span> is deleted from the database
 </code></pre></div>
@@ -775,22 +775,22 @@ indicated.</p>
 </ul>
 <p>Delete all rows from the given database table.</p>
 <h4 id="parameters-12">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>word</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>word</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-12">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">When the table USER is cleared
 </code></pre></div>
@@ -805,27 +805,27 @@ indicated.</p>
 </ul>
 <p>Assert that the data provided in the DataTable exists or not in the given table.</p>
 <h4 id="parameters-13">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr><tr><td><code>data</code></td><td><code>table</code> <em>required</em></td><td>Data table</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>table</code> <em>required</em></td>
+<td>Data table</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-13">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Then the following record exists in the table USER:<span class="token table-head">
     <span class="token punctuation">|</span><span class="token th variable"> USER  </span><span class="token punctuation">|</span><span class="token th variable"> STATE </span><span class="token punctuation">|</span><span class="token th variable"> BLOCKING_DATE </span><span class="token punctuation">|</span></span><span class="token table-body">
@@ -846,27 +846,27 @@ indicated.</p>
 <p>Assert that a row in the given table has or not a primary key matching the specified value. The table must have a
 single-column primary key accessible from the database metadata.</p>
 <h4 id="parameters-14">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>text</code> <em>required</em></td><td>Primary key value</td></tr><tr><td><code>table</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>Primary key value</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-14">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Then a user identified by <span class="token string">'user1'</span> exists in the table USER
 </code></pre></div>
@@ -881,32 +881,32 @@ single-column primary key accessible from the database metadata.</p>
 </ul>
 <p>Assert that rows with the specified value in the given column exist or not in the given table.</p>
 <h4 id="parameters-15">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>column</code></td><td><code>word</code> <em>required</em></td><td>Column name</td></tr><tr><td><code>value</code></td><td><code>text</code> <em>required</em></td><td>Column value</td></tr><tr><td><code>table</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>Column name</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>Column value</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-15">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Then a user having STATE = <span class="token string">'1'</span> exists in the table USER
 </code></pre></div>
@@ -923,27 +923,27 @@ single-column primary key accessible from the database metadata.</p>
 </ul>
 <p>Assert that rows with the specified values in the given clause exist or not in the table.</p>
 <h4 id="parameters-16">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr><tr><td><code>where</code></td><td><code>document</code> <em>required</em></td><td>Where clause</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td><code>document</code> <em>required</em></td>
+<td>Where clause</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-16">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Then a user satisfying the following SQL clause exists in the database table USER:
     <span class="token pystring string">"""
@@ -968,27 +968,27 @@ single-column primary key accessible from the database metadata.</p>
 represent a table and should be named as such. If it is a CSV file, the name of the table where the data shall be
 matched shall be indicated.</p>
 <h4 id="parameters-17">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>required</em></td><td>The file name</td></tr><tr><td><code>table</code></td><td><code>word</code></td><td>The table name</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>required</em></td>
+<td>The file name</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code></td>
+<td>The table name</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-17">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Then the content of the XLS file <span class="token string">'data/users.xls'</span> exists in the database
 </code></pre></div>
@@ -1006,32 +1006,32 @@ matched shall be indicated.</p>
 <p>Asserts that the number of rows in the given table matching the specified values for every column satisfies a numeric
 expression.</p>
 <h4 id="parameters-18">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr><tr><td><code>matcher</code></td><td><code>long-assertion</code> <em>required</em></td><td>Numeric <a href="en/wakamiti/architecture#comparators">comparator</a></td></tr><tr><td><code>data</code></td><td><code>table</code> <em>required</em></td><td>Data table</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+<tr>
+<td><code>matcher</code></td>
+<td><code>long-assertion</code> <em>required</em></td>
+<td>Numeric <a href="en/wakamiti/architecture#comparators">comparator</a></td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>table</code> <em>required</em></td>
+<td>Data table</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-18">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Then the number of users satisfying the following in the table USER is 0:<span class="token table-head">
     <span class="token punctuation">|</span><span class="token th variable"> USER  </span><span class="token punctuation">|</span><span class="token th variable"> STATE </span><span class="token punctuation">|</span><span class="token th variable"> BLOCKING_DATE </span><span class="token punctuation">|</span></span><span class="token table-body">
@@ -1050,37 +1050,37 @@ expression.</p>
 </ul>
 <p>Assert that the number of rows satisfying the condition meets the given numerical comparison.</p>
 <h4 id="parameters-19">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>column</code></td><td><code>word</code> <em>required</em></td><td>Column name</td></tr><tr><td><code>value</code></td><td><code>text</code> <em>required</em></td><td>Column value</td></tr><tr><td><code>table</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr><tr><td><code>matcher</code></td><td><code>long-assertion</code> <em>required</em></td><td>Numeric <a href="en/wakamiti/architecture#comparators">comparator</a></td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>Column name</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>text</code> <em>required</em></td>
+<td>Column value</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+<tr>
+<td><code>matcher</code></td>
+<td><code>long-assertion</code> <em>required</em></td>
+<td>Numeric <a href="en/wakamiti/architecture#comparators">comparator</a></td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-19">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Given that the number of users having STATE = <span class="token string">'1'</span> in the database table USER is greater than 5
 </code></pre></div>
@@ -1095,32 +1095,32 @@ expression.</p>
 </ul>
 <p>Asserts that the number of rows in the given table matching the SQL clause satisfies a numeric assertion.</p>
 <h4 id="parameters-20">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr><tr><td><code>matcher</code></td><td><code>long-assertion</code> <em>required</em></td><td>Numeric <a href="en/wakamiti/architecture#comparators">comparator</a></td></tr><tr><td><code>where</code></td><td><code>document</code> <em>required</em></td><td>Where clause</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+<tr>
+<td><code>matcher</code></td>
+<td><code>long-assertion</code> <em>required</em></td>
+<td>Numeric <a href="en/wakamiti/architecture#comparators">comparator</a></td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td><code>document</code> <em>required</em></td>
+<td>Where clause</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-20">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Then the number of users satisfying the following SQL clause in the table USER is less than 10:
     <span class="token pystring string">"""
@@ -1132,22 +1132,22 @@ expression.</p>
 </code></pre><pre class="hidden">(that) the (database) table {table} is (not) empty</pre></div>
 <p>Assert that the given table is empty or not.</p>
 <h4 id="parameters-21">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>required</em></td><td>The table name</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>required</em></td>
+<td>The table name</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-21">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Then the table USER is empty
 </code></pre></div>
@@ -1161,22 +1161,22 @@ expression.</p>
 <p>The step shall be executed once the scenario has finished, regardless of the outcome of the execution.
 If the alias is not included, the default connection will be used.</p>
 <h4 id="parameters-22">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>alias</code></td><td><code>text</code></td><td>The connection alias</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alias</code></td>
+<td><code>text</code></td>
+<td>The connection alias</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-22">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">* On completion, the SQL script file <span class="token string">'data/insert-users.sql'</span> is executed
 </code></pre></div>
@@ -1191,22 +1191,22 @@ If the alias is not included, the default connection will be used.</p>
 </code></pre><pre class="hidden">* in {duration}</pre></div>
 <p>The step waits for a maximum of the indicated duration until the condition indicated in the step is fulfilled.</p>
 <h4 id="parameters-23">Parameters:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Name</th><th>Wakamiti type</th><th>Description</th></tr></thead><tbody><tr><td><code>duration</code></td><td><a href="en/wakamiti/architecture#duration">duration</a> <em>required</em></td><td>The timeout</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Wakamiti type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration</code></td>
+<td><a href="en/wakamiti/architecture#duration">duration</a> <em>required</em></td>
+<td>The timeout</td>
+</tr>
+</tbody>
+</table>
 <h4 id="examples-23">Examples:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Then a user identified by <span class="token string">'1'</span> exists in the table USERS in 10 seconds
-</code></pre></div></div></div></main><aside class="page-rail" data-astro-cid-tq46r5sz><nav class="page-index" aria-label="Page index" data-astro-cid-stacvfhc><ul class="page-index-sections" data-astro-cid-stacvfhc><li class="page-index-section current-section" data-page-index-section="#install" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section current" data-page-index-link data-page-index-depth="2" data-page-index-anchor="#install" href="#install" data-astro-cid-stacvfhc>Install</a></li><li class="page-index-section " data-page-index-section="#options" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#options" href="#options" data-astro-cid-stacvfhc>Options</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectionurl" data-page-index-parent="#options" href="#databaseconnectionurl" data-astro-cid-stacvfhc>database.connection.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectionusername" data-page-index-parent="#options" href="#databaseconnectionusername" data-astro-cid-stacvfhc>database.connection.username</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectionpassword" data-page-index-parent="#options" href="#databaseconnectionpassword" data-astro-cid-stacvfhc>database.connection.password</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectiondriver" data-page-index-parent="#options" href="#databaseconnectiondriver" data-astro-cid-stacvfhc>database.connection.driver</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasemetadataschema" data-page-index-parent="#options" href="#databasemetadataschema" data-astro-cid-stacvfhc>database.metadata.schema</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasemetadatacatalog" data-page-index-parent="#options" href="#databasemetadatacatalog" data-astro-cid-stacvfhc>database.metadata.catalog</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseautotrim" data-page-index-parent="#options" href="#databaseautotrim" data-astro-cid-stacvfhc>database.autotrim</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseautocommit" data-page-index-parent="#options" href="#databaseautocommit" data-astro-cid-stacvfhc>database.autocommit</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasehealthcheck" data-page-index-parent="#options" href="#databasehealthcheck" data-astro-cid-stacvfhc>database.healthcheck</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasescriptshook" data-page-index-parent="#options" href="#databasescriptshook" data-astro-cid-stacvfhc>database.scripts.&lt;hook&gt;</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasedatasourcealias" data-page-index-parent="#options" href="#databasedatasourcealias" data-astro-cid-stacvfhc>database.datasource.&lt;alias&gt;...</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasecsvformat" data-page-index-parent="#options" href="#databasecsvformat" data-astro-cid-stacvfhc>database.csv.format</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasexlsignoresheetpattern" data-page-index-parent="#options" href="#databasexlsignoresheetpattern" data-astro-cid-stacvfhc>database.xls.ignoreSheetPattern</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasenullsymbol" data-page-index-parent="#options" href="#databasenullsymbol" data-astro-cid-stacvfhc>database.nullSymbol</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseenablecleanupuponcompletion" data-page-index-parent="#options" href="#databaseenablecleanupuponcompletion" data-astro-cid-stacvfhc>database.enableCleanupUponCompletion</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasesimilarsearchtimeout" data-page-index-parent="#options" href="#databasesimilarsearchtimeout" data-astro-cid-stacvfhc>database.similarSearch.timeout</a></li></ul></li><li class="page-index-section " data-page-index-section="#steps" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#steps" href="#steps" data-astro-cid-stacvfhc>Steps</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-connection" data-page-index-parent="#steps" href="#define-connection" data-astro-cid-stacvfhc>Define connection</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#switch-connection" data-page-index-parent="#steps" href="#switch-connection" data-astro-cid-stacvfhc>Switch connection</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-script" data-page-index-parent="#steps" href="#execute-script" data-astro-cid-stacvfhc>Execute script</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-script-file" data-page-index-parent="#steps" href="#execute-script-file" data-astro-cid-stacvfhc>Execute script (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#select-data" data-page-index-parent="#steps" href="#select-data" data-astro-cid-stacvfhc>Select data</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#select-data-file" data-page-index-parent="#steps" href="#select-data-file" data-astro-cid-stacvfhc>Select data (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#insert-data" data-page-index-parent="#steps" href="#insert-data" data-astro-cid-stacvfhc>Insert data</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#insert-data-file" data-page-index-parent="#steps" href="#insert-data-file" data-astro-cid-stacvfhc>Insert data (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#delete-data" data-page-index-parent="#steps" href="#delete-data" data-astro-cid-stacvfhc>Delete data</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#delete-data-column" data-page-index-parent="#steps" href="#delete-data-column" data-astro-cid-stacvfhc>Delete data (column)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#delete-data-where" data-page-index-parent="#steps" href="#delete-data-where" data-astro-cid-stacvfhc>Delete data (where)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#delete-data-file" data-page-index-parent="#steps" href="#delete-data-file" data-astro-cid-stacvfhc>Delete data (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#clear-table" data-page-index-parent="#steps" href="#clear-table" data-astro-cid-stacvfhc>Clear table</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-existence" data-page-index-parent="#steps" href="#check-data-existence" data-astro-cid-stacvfhc>Check data existence</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-existence-id" data-page-index-parent="#steps" href="#check-data-existence-id" data-astro-cid-stacvfhc>Check data existence (id)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-existence-column" data-page-index-parent="#steps" href="#check-data-existence-column" data-astro-cid-stacvfhc>Check data existence (column)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-existence-where" data-page-index-parent="#steps" href="#check-data-existence-where" data-astro-cid-stacvfhc>Check data existence (where)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-existence-file" data-page-index-parent="#steps" href="#check-data-existence-file" data-astro-cid-stacvfhc>Check data existence (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-count" data-page-index-parent="#steps" href="#check-data-count" data-astro-cid-stacvfhc>Check data count</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-count-column" data-page-index-parent="#steps" href="#check-data-count-column" data-astro-cid-stacvfhc>Check data count (column)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-count-where" data-page-index-parent="#steps" href="#check-data-count-where" data-astro-cid-stacvfhc>Check data count (where)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-table-content" data-page-index-parent="#steps" href="#check-table-content" data-astro-cid-stacvfhc>Check table content</a></li></ul></li><li class="page-index-section " data-page-index-section="#special-modes" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#special-modes" href="#special-modes" data-astro-cid-stacvfhc>Special modes</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#post-execution-mode" data-page-index-parent="#special-modes" href="#post-execution-mode" data-astro-cid-stacvfhc>Post-execution mode</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#async-mode" data-page-index-parent="#special-modes" href="#async-mode" data-astro-cid-stacvfhc>Async mode</a></li></ul></li></ul></nav></aside><a class="back-to-top" href="#page-top" aria-label="Back to top" data-astro-cid-n67f4zmd><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up back-to-top-icon" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></a></div><script type="module" src="/wakamiti/_astro/SiteLayout.astro_astro_type_script_index_0_lang.IoMBV5lh.js"></script></body></html>
+</code></pre></div></div></div></main><aside class="page-rail" data-astro-cid-tq46r5sz><nav class="page-index" aria-label="Page index" data-astro-cid-stacvfhc><ul class="page-index-sections" data-astro-cid-stacvfhc><li class="page-index-section current-section" data-page-index-section="#install" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section current" data-page-index-link data-page-index-depth="2" data-page-index-anchor="#install" href="#install" data-astro-cid-stacvfhc>Install</a></li><li class="page-index-section " data-page-index-section="#options" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#options" href="#options" data-astro-cid-stacvfhc>Options</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectionurl" data-page-index-parent="#options" href="#databaseconnectionurl" data-astro-cid-stacvfhc>database.connection.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectionusername" data-page-index-parent="#options" href="#databaseconnectionusername" data-astro-cid-stacvfhc>database.connection.username</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectionpassword" data-page-index-parent="#options" href="#databaseconnectionpassword" data-astro-cid-stacvfhc>database.connection.password</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectiondriver" data-page-index-parent="#options" href="#databaseconnectiondriver" data-astro-cid-stacvfhc>database.connection.driver</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasemetadataschema" data-page-index-parent="#options" href="#databasemetadataschema" data-astro-cid-stacvfhc>database.metadata.schema</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasemetadatacatalog" data-page-index-parent="#options" href="#databasemetadatacatalog" data-astro-cid-stacvfhc>database.metadata.catalog</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseautotrim" data-page-index-parent="#options" href="#databaseautotrim" data-astro-cid-stacvfhc>database.autotrim</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseautocommit" data-page-index-parent="#options" href="#databaseautocommit" data-astro-cid-stacvfhc>database.autocommit</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasehealthcheck" data-page-index-parent="#options" href="#databasehealthcheck" data-astro-cid-stacvfhc>database.healthcheck</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasescriptshook" data-page-index-parent="#options" href="#databasescriptshook" data-astro-cid-stacvfhc>database.scripts.&lt;hook&gt;</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasedatasourcealias" data-page-index-parent="#options" href="#databasedatasourcealias" data-astro-cid-stacvfhc>database.datasource.&lt;alias&gt;...</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasecsvformat" data-page-index-parent="#options" href="#databasecsvformat" data-astro-cid-stacvfhc>database.csv.format</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasexlsignoresheetpattern" data-page-index-parent="#options" href="#databasexlsignoresheetpattern" data-astro-cid-stacvfhc>database.xls.ignoreSheetPattern</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasenullsymbol" data-page-index-parent="#options" href="#databasenullsymbol" data-astro-cid-stacvfhc>database.nullSymbol</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseenablecleanupuponcompletion" data-page-index-parent="#options" href="#databaseenablecleanupuponcompletion" data-astro-cid-stacvfhc>database.enableCleanupUponCompletion</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasesimilarsearchtimeout" data-page-index-parent="#options" href="#databasesimilarsearchtimeout" data-astro-cid-stacvfhc>database.similarSearch.timeout</a></li></ul></li><li class="page-index-section " data-page-index-section="#steps" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#steps" href="#steps" data-astro-cid-stacvfhc>Steps</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#define-connection" data-page-index-parent="#steps" href="#define-connection" data-astro-cid-stacvfhc>Define connection</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#switch-connection" data-page-index-parent="#steps" href="#switch-connection" data-astro-cid-stacvfhc>Switch connection</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-script" data-page-index-parent="#steps" href="#execute-script" data-astro-cid-stacvfhc>Execute script</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#execute-script-file" data-page-index-parent="#steps" href="#execute-script-file" data-astro-cid-stacvfhc>Execute script (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#select-data" data-page-index-parent="#steps" href="#select-data" data-astro-cid-stacvfhc>Select data</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#select-data-file" data-page-index-parent="#steps" href="#select-data-file" data-astro-cid-stacvfhc>Select data (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#insert-data" data-page-index-parent="#steps" href="#insert-data" data-astro-cid-stacvfhc>Insert data</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#insert-data-file" data-page-index-parent="#steps" href="#insert-data-file" data-astro-cid-stacvfhc>Insert data (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#delete-data" data-page-index-parent="#steps" href="#delete-data" data-astro-cid-stacvfhc>Delete data</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#delete-data-column" data-page-index-parent="#steps" href="#delete-data-column" data-astro-cid-stacvfhc>Delete data (column)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#delete-data-where" data-page-index-parent="#steps" href="#delete-data-where" data-astro-cid-stacvfhc>Delete data (where)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#delete-data-file" data-page-index-parent="#steps" href="#delete-data-file" data-astro-cid-stacvfhc>Delete data (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#clear-table" data-page-index-parent="#steps" href="#clear-table" data-astro-cid-stacvfhc>Clear table</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-existence" data-page-index-parent="#steps" href="#check-data-existence" data-astro-cid-stacvfhc>Check data existence</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-existence-id" data-page-index-parent="#steps" href="#check-data-existence-id" data-astro-cid-stacvfhc>Check data existence (id)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-existence-column" data-page-index-parent="#steps" href="#check-data-existence-column" data-astro-cid-stacvfhc>Check data existence (column)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-existence-where" data-page-index-parent="#steps" href="#check-data-existence-where" data-astro-cid-stacvfhc>Check data existence (where)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-existence-file" data-page-index-parent="#steps" href="#check-data-existence-file" data-astro-cid-stacvfhc>Check data existence (file)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-count" data-page-index-parent="#steps" href="#check-data-count" data-astro-cid-stacvfhc>Check data count</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-count-column" data-page-index-parent="#steps" href="#check-data-count-column" data-astro-cid-stacvfhc>Check data count (column)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-data-count-where" data-page-index-parent="#steps" href="#check-data-count-where" data-astro-cid-stacvfhc>Check data count (where)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#check-table-content" data-page-index-parent="#steps" href="#check-table-content" data-astro-cid-stacvfhc>Check table content</a></li></ul></li><li class="page-index-section " data-page-index-section="#special-modes" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#special-modes" href="#special-modes" data-astro-cid-stacvfhc>Special modes</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#post-execution-mode" data-page-index-parent="#special-modes" href="#post-execution-mode" data-astro-cid-stacvfhc>Post-execution mode</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#async-mode" data-page-index-parent="#special-modes" href="#async-mode" data-astro-cid-stacvfhc>Async mode</a></li></ul></li></ul></nav></aside><a class="back-to-top" href="#page-top" aria-label="Back to top" data-astro-cid-n67f4zmd><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up back-to-top-icon" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></a></div><script type="module" src="/wakamiti/_astro/SiteLayout.astro_astro_type_script_index_0_lang.4Fuy4bZA.js"></script></body></html>

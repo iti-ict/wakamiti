@@ -1,4 +1,4 @@
-<!DOCTYPE html><html data-astro-transition-scope="astro-vvmeq654-1" lang="es" class="bright" data-astro-cid-tq46r5sz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pasos BD | Wakamiti</title><meta name="theme-color" content="#10c186"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/svg+xml" href="/wakamiti/_astro/logo.Bv5JiNPM.svg"><link rel="manifest" href="/wakamiti/manifest.json"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/wakamiti/_astro/ClientRouter.astro_astro_type_script_index_0_lang.mVLAGyxH.js"></script><script>
+<!DOCTYPE html><html data-astro-transition-scope="astro-vvmeq654-1" lang="es" class="bright" data-astro-cid-tq46r5sz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pasos BD | Wakamiti</title><meta name="theme-color" content="#10c186"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/svg+xml" href="/wakamiti/_astro/logo.Bv5JiNPM.svg"><link rel="manifest" href="/wakamiti/manifest.json"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/wakamiti/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CRptGS2k.js"></script><script>
       const storedTheme = localStorage.getItem("theme") || "bright";
       document.documentElement.classList.remove("bright", "dark");
       document.documentElement.classList.add(storedTheme);
@@ -335,37 +335,37 @@ establecerá como conexión por defecto.</p>
 <a href="#databaseconnectionpassword"><code>database.connection.password</code></a>,
 <a href="#databasedatasourcealias"><code>database.datasource.&#x3C;alias>...</code></a>.</p>
 <h4 id="parámetros">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>url</code></td><td><code>text</code> <em>obligatorio</em></td><td>La URL de conexión</td></tr><tr><td><code>username</code></td><td><code>text</code> <em>obligatorio</em></td><td>Nombre de usuario</td></tr><tr><td><code>password</code></td><td><code>text</code> <em>obligatorio</em></td><td>Contraseña de usuario</td></tr><tr><td><code>alias</code></td><td><code>text</code></td><td>Nombre de la conexión</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td><code>text</code> <em>obligatorio</em></td>
+<td>La URL de conexión</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td><code>text</code> <em>obligatorio</em></td>
+<td>Nombre de usuario</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td><code>text</code> <em>obligatorio</em></td>
+<td>Contraseña de usuario</td>
+</tr>
+<tr>
+<td><code>alias</code></td>
+<td><code>text</code></td>
+<td>Nombre de la conexión</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Dada la URL de conexión a BBDD <span class="token string">'jdbc:h2:tcp://localhost:9092/~/TESTDB'</span> usando el usuario <span class="token string">'test'</span> y la contraseña <span class="token string">'test'</span>
 </code></pre></div>
@@ -376,22 +376,22 @@ establecerá como conexión por defecto.</p>
 </code></pre><pre class="hidden">(que) se usa la conexión ({alias:text}|por defecto)</pre></div>
 <p>Cambiar la conexión de base de datos activa a la especificada, o la predeterminada.</p>
 <h4 id="parámetros-1">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>alias</code></td><td><code>text</code></td><td>El nombre de la conexión</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alias</code></td>
+<td><code>text</code></td>
+<td>El nombre de la conexión</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-1">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando se usa la conexión por defecto
 </code></pre></div>
@@ -408,22 +408,22 @@ establecerá como conexión por defecto.</p>
 <p>Ejecuta las sentencias SQL o el procedimiento indicado y recupera los datos insertados o seleccionados como un objeto
 JSON.</p>
 <h4 id="parámetros-2">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>script</code></td><td><code>document</code> <em>obligatorio</em></td><td>El contenido del script</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>script</code></td>
+<td><code>document</code> <em>obligatorio</em></td>
+<td>El contenido del script</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-2">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando se ejecuta el siguiente script SQL:
 <span class="token pystring string">"""sql
@@ -452,22 +452,22 @@ JSON.</p>
 <p>Ejecuta las sentencias SQL o el procedimiento indicado y recupera los datos insertados o seleccionados como un objeto
 JSON.</p>
 <h4 id="parámetros-3">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>script</code></td><td><code>file</code> <em>obligatorio</em></td><td>Ruta del script</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>script</code></td>
+<td><code>file</code> <em>obligatorio</em></td>
+<td>Ruta del script</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-3">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando se ejecuta el script SQL del fichero <span class="token string">'data/script.sql'</span>
 </code></pre></div>
@@ -480,22 +480,22 @@ JSON.</p>
    {script}</pre></div>
 <p>Recupera los datos de la sentencia SQL especificada como un objeto JSON.</p>
 <h4 id="parámetros-4">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>script</code></td><td><code>document</code>  <em>obligatorio</em></td><td>Contenido del script</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>script</code></td>
+<td><code>document</code>  <em>obligatorio</em></td>
+<td>Contenido del script</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-4">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Dado los valores de la siguiente consulta SQL:
   <span class="token pystring string">"""
@@ -519,22 +519,22 @@ JSON.</p>
 </code></pre><pre class="hidden">(se recupera) (el|los) valor(es) de la consulta SQL del fichero {sql}</pre></div>
 <p>Recupera los datos de la sentencia SQL especificada como un objeto JSON.</p>
 <h4 id="parámetros-5">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>sql</code></td><td><code>file</code></td><td>Fichero SQL</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sql</code></td>
+<td><code>file</code></td>
+<td>Fichero SQL</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-5">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Dado los valores de la consulta SQL del fichero <span class="token string">'data/select-users.sql'</span>
 </code></pre></div>
@@ -548,27 +548,27 @@ JSON.</p>
 </ul>
 <p>Inserta las filas indicadas en la tabla y recupera los datos insertados como un objeto JSON.</p>
 <h4 id="parámetros-6">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>word</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la tabla</td></tr><tr><td><code>data</code></td><td><code>table</code> <em>obligatorio</em></td><td>Tabla con los datos</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>word</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la tabla</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>table</code> <em>obligatorio</em></td>
+<td>Tabla con los datos</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-6">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando se inserta lo siguiente en la tabla de BBDD USER:<span class="token table-head">
     <span class="token punctuation">|</span><span class="token th variable"> USER  </span><span class="token punctuation">|</span><span class="token th variable"> STATE </span><span class="token punctuation">|</span><span class="token th variable"> BLOCKING_DATE </span><span class="token punctuation">|</span></span><span class="token table-body">
@@ -599,27 +599,27 @@ JSON.</p>
 trata de un fichero XLS, cada hoja representará una tabla y deberá llamarse como tal. Si se trata de un fichero CSV, se
 deberá indicar el nombre de la tabla en la que se insertarán los datos.</p>
 <h4 id="parámetros-7">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>obligatorio</em></td><td>Ruta del fichero</td></tr><tr><td><code>table</code></td><td><code>word</code></td><td>Nombre de la tabla</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>obligatorio</em></td>
+<td>Ruta del fichero</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code></td>
+<td>Nombre de la tabla</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-7">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando se inserta el contenido del fichero XLS <span class="token string">'data/users.xls'</span> en la BBDD
 </code></pre></div>
@@ -635,27 +635,27 @@ deberá indicar el nombre de la tabla en la que se insertarán los datos.</p>
 </ul>
 <p>Elimina las filas indicadas en la tabla.</p>
 <h4 id="parámetros-8">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la tabla</td></tr><tr><td><code>data</code></td><td><code>table</code> <em>obligatorio</em></td><td>Tabla con los datos</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la tabla</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>table</code> <em>obligatorio</em></td>
+<td>Tabla con los datos</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-8">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando se eliminan los siguientes usuarios de la tabla USER:<span class="token table-head">
     <span class="token punctuation">|</span><span class="token th variable"> USER  </span><span class="token punctuation">|</span><span class="token th variable"> STATE </span><span class="token punctuation">|</span><span class="token th variable"> BLOCKING_DATE </span><span class="token punctuation">|</span></span><span class="token table-body">
@@ -670,32 +670,32 @@ deberá indicar el nombre de la tabla en la que se insertarán los datos.</p>
 </ul>
 <p>Elimina de la tabla las filas que satisfagan la comparación indicada.</p>
 <h4 id="parámetros-9">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>column</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la columna</td></tr><tr><td><code>value</code></td><td><code>text</code> <em>obligatorio</em></td><td>Valor de la columna</td></tr><tr><td><code>table</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la tabla</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la columna</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>text</code> <em>obligatorio</em></td>
+<td>Valor de la columna</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la tabla</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-9">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">  <span class="token atrule">Cuando</span> se eliminan los usuarios con STATE = <span class="token string">'2'</span> de la tabla USER
 </code></pre></div>
@@ -709,27 +709,27 @@ deberá indicar el nombre de la tabla en la que se insertarán los datos.</p>
 </ul>
 <p>Elimina los registros de la tabla que satisfacen la cláusula WHERE indicada.</p>
 <h4 id="parámetros-10">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la tabla</td></tr><tr><td><code>where</code></td><td><code>document</code> <em>obligatorio</em></td><td>Cláusula where</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la tabla</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td><code>document</code> <em>obligatorio</em></td>
+<td>Cláusula where</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-10">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando se eliminan los usuarios que satisfacen la siguiente cláusula SQL en la tabla client:
     <span class="token pystring string">"""
@@ -748,27 +748,27 @@ deberá indicar el nombre de la tabla en la que se insertarán los datos.</p>
 tabla y deberá llamarse como tal. Si se trata de un fichero CSV, se deberá indicar el nombre de la tabla en la que se
 eliminarán los datos.</p>
 <h4 id="parámetros-11">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>obligatorio</em></td><td>Ruta del fichero</td></tr><tr><td><code>table</code></td><td><code>word</code></td><td>Nombre de la tabla</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>obligatorio</em></td>
+<td>Ruta del fichero</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code></td>
+<td>Nombre de la tabla</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-11">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando se elimina el contenido del fichero XLS <span class="token string">'data/users.xls'</span> de la BBDD
 </code></pre></div>
@@ -782,22 +782,22 @@ eliminarán los datos.</p>
 </ul>
 <p>Elimina todos los registros de la tabla.</p>
 <h4 id="parámetros-12">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>word</code></td><td><code>word</code> <em>ôbligatorio</em></td><td>Nombre de la tabla</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>word</code></td>
+<td><code>word</code> <em>ôbligatorio</em></td>
+<td>Nombre de la tabla</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-12">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando se limpia la tabla USERS
 </code></pre></div>
@@ -812,27 +812,27 @@ eliminarán los datos.</p>
 </ul>
 <p>Comprueba que todas las filas siguientes existen, o no, en la tabla indicada.</p>
 <h4 id="parámetros-13">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la tabla</td></tr><tr><td><code>data</code></td><td><code>table</code> <em>obligatorio</em></td><td>Tabla con los datos</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la tabla</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>table</code> <em>obligatorio</em></td>
+<td>Tabla con los datos</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-13">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Entonces el siguiente registro existe en la tabla USER:<span class="token table-head">
     <span class="token punctuation">|</span><span class="token th variable"> USER  </span><span class="token punctuation">|</span><span class="token th variable"> STATE </span><span class="token punctuation">|</span><span class="token th variable"> BLOCKING_DATE </span><span class="token punctuation">|</span></span><span class="token table-body">
@@ -853,27 +853,27 @@ eliminarán los datos.</p>
 <p>Comprueba que una fila de la tabla indicada tiene, o no, una clave primaria que coincide con el valor especificado. La
 tabla debe tener una clave primaria de una sola columna accesible desde los metadatos de la base de datos.</p>
 <h4 id="parámetros-14">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>id</code></td><td><code>text</code> <em>obligatorio</em></td><td>Valor de la clave primaria</td></tr><tr><td><code>table</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la tabla</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>text</code> <em>obligatorio</em></td>
+<td>Valor de la clave primaria</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la tabla</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-14">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Entonces el usuario identificado por <span class="token string">'user1'</span> existe en la tabla USER
 </code></pre></div>
@@ -888,32 +888,32 @@ tabla debe tener una clave primaria de una sola columna accesible desde los meta
 </ul>
 <p>Comprueba que las filas con el valor especificado en la columna dada existen, o no, en la tabla indicada.</p>
 <h4 id="parámetros-15">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>column</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la columna</td></tr><tr><td><code>value</code></td><td><code>text</code> <em>obligatorio</em></td><td>Valor de la columna</td></tr><tr><td><code>table</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la tabla</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la columna</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>text</code> <em>obligatorio</em></td>
+<td>Valor de la columna</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la tabla</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-15">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Entonces varios usuarios con STATE = <span class="token string">'1'</span> existen en la tabla USER
 </code></pre></div>
@@ -930,27 +930,27 @@ tabla debe tener una clave primaria de una sola columna accesible desde los meta
 </ul>
 <p>Comprueba que las filas con los valores especificados en la cláusula dada existen, o no, en la tabla.</p>
 <h4 id="parámetros-16">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la tabla</td></tr><tr><td><code>where</code></td><td><code>document</code> <em>obligatorio</em></td><td>Cláusula where</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la tabla</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td><code>document</code> <em>obligatorio</em></td>
+<td>Cláusula where</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-16">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Entonces al menos un usuario que satisface la siguiente cláusula SQL existe en la tabla USER:
     <span class="token pystring string">"""
@@ -975,27 +975,27 @@ tabla debe tener una clave primaria de una sola columna accesible desde los meta
 fichero XLS, cada hoja representará una tabla y deberá nombrarse como tal. Si se trata de un fichero CSV, se indicará el
 nombre de la tabla donde se comprobarán los datos.</p>
 <h4 id="parámetros-17">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>obligatorio</em></td><td>Ruta del fichero</td></tr><tr><td><code>table</code></td><td><code>word</code></td><td>Nombre de la tabla</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>obligatorio</em></td>
+<td>Ruta del fichero</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code></td>
+<td>Nombre de la tabla</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-17">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Entonces el contenido del fichero XLS <span class="token string">'data/example.xls'</span> existe en la base de datos
 </code></pre></div>
@@ -1013,32 +1013,32 @@ nombre de la tabla donde se comprobarán los datos.</p>
 <p>Comprueba que el número de filas que satisfacen los valores indicados en la tabla cumple la comparación numérica
 indicada.</p>
 <h4 id="parámetros-18">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la tabla</td></tr><tr><td><code>matcher</code></td><td><code>long-assertion</code> <em>obligatorio</em></td><td><a href="wakamiti/architecture#comparadores">Comparador</a> numérico</td></tr><tr><td><code>data</code></td><td><code>table</code> <em>obligatorio</em></td><td>Tabla con los datos</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la tabla</td>
+</tr>
+<tr>
+<td><code>matcher</code></td>
+<td><code>long-assertion</code> <em>obligatorio</em></td>
+<td><a href="wakamiti/architecture#comparadores">Comparador</a> numérico</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>table</code> <em>obligatorio</em></td>
+<td>Tabla con los datos</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-18">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Entonces el número de usuarios que satisfacen lo siguiente en la tabla de BBDD USER es 0:<span class="token table-head">
     <span class="token punctuation">|</span><span class="token th variable"> USER  </span><span class="token punctuation">|</span><span class="token th variable"> STATE </span><span class="token punctuation">|</span><span class="token th variable"> BLOCKING_DATE </span><span class="token punctuation">|</span></span><span class="token table-body">
@@ -1057,37 +1057,37 @@ indicada.</p>
 </ul>
 <p>Comprueba que el número de filas que satisfacen la condición cumple la comparación numérica indicada.</p>
 <h4 id="parámetros-19">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>column</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la columna</td></tr><tr><td><code>value</code></td><td><code>text</code> <em>obligatorio</em></td><td>Valor de la columna</td></tr><tr><td><code>table</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la tabla</td></tr><tr><td><code>matcher</code></td><td><code>long-assertion</code> <em>obligatorio</em></td><td><a href="wakamiti/architecture#comparadores">Comparador</a> numérico</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>column</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la columna</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td><code>text</code> <em>obligatorio</em></td>
+<td>Valor de la columna</td>
+</tr>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la tabla</td>
+</tr>
+<tr>
+<td><code>matcher</code></td>
+<td><code>long-assertion</code> <em>obligatorio</em></td>
+<td><a href="wakamiti/architecture#comparadores">Comparador</a> numérico</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-19">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Entonces el número de usuarios con STATE = <span class="token string">'1'</span> en la tabla USER es mayor que 5
 </code></pre></div>
@@ -1102,32 +1102,32 @@ indicada.</p>
 </ul>
 <p>Comprueba que el número de filas que satisfacen la condición cumple la comparación numérica indicada.</p>
 <h4 id="parámetros-20">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>table</code></td><td><code>word</code></td><td>Nombre de la tabla</td></tr><tr><td><code>matcher</code></td><td><code>long-assertion</code></td><td><a href="wakamiti/architecture#comparadores">Comparador</a> numérico</td></tr><tr><td><code>where</code></td><td><code>document</code></td><td>Cláusula where</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table</code></td>
+<td><code>word</code></td>
+<td>Nombre de la tabla</td>
+</tr>
+<tr>
+<td><code>matcher</code></td>
+<td><code>long-assertion</code></td>
+<td><a href="wakamiti/architecture#comparadores">Comparador</a> numérico</td>
+</tr>
+<tr>
+<td><code>where</code></td>
+<td><code>document</code></td>
+<td>Cláusula where</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-20">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Entonces el número de usuarios que satisfacen la siguiente cláusula SQL en la tabla USER es menor que 3:
     <span class="token pystring string">"""
@@ -1143,22 +1143,22 @@ indicada.</p>
 </ul>
 <p>Comprueba que la tabla indicada está vacía, o no.</p>
 <h4 id="parámetros-21">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>word</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la tabla</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>word</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la tabla</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-21">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Entonces la tabla USER está vacía
 </code></pre></div>
@@ -1172,22 +1172,22 @@ indicada.</p>
 <p>El paso se ejecutará una vez finalizado el escenario, independientemente del resultado de la ejecución. Si no se incluye
 el alias, se utilizará la conexión por defecto.</p>
 <h4 id="parámetros-22">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>alias</code></td><td><code>text</code></td><td>Nombre de la conexión</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alias</code></td>
+<td><code>text</code></td>
+<td>Nombre de la conexión</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-22">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Al finalizar, se ejecuta el script SQL del fichero <span class="token string">'data/sript.sql'</span>
 </code></pre></div>
@@ -1202,22 +1202,22 @@ el alias, se utilizará la conexión por defecto.</p>
 </code></pre><pre class="hidden">* en {duration}</pre></div>
 <p>El paso espera un máximo de la duración indicada hasta que se cumple la condición indicada en el paso para continuar.</p>
 <h4 id="parámetros-23">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>duration</code></td><td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td><td>Tiempo máximo</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration</code></td>
+<td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td>
+<td>Tiempo máximo</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-23">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Entonces un usuario identificado por <span class="token string">'1'</span> existe en la tabla USERS en 10 segundos
-</code></pre></div></div></div></main><aside class="page-rail" data-astro-cid-tq46r5sz><nav class="page-index" aria-label="Page index" data-astro-cid-stacvfhc><ul class="page-index-sections" data-astro-cid-stacvfhc><li class="page-index-section current-section" data-page-index-section="#instalación" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section current" data-page-index-link data-page-index-depth="2" data-page-index-anchor="#instalación" href="#instalación" data-astro-cid-stacvfhc>Instalación</a></li><li class="page-index-section " data-page-index-section="#configuración" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#configuración" href="#configuración" data-astro-cid-stacvfhc>Configuración</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectionurl" data-page-index-parent="#configuración" href="#databaseconnectionurl" data-astro-cid-stacvfhc>database.connection.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectionusername" data-page-index-parent="#configuración" href="#databaseconnectionusername" data-astro-cid-stacvfhc>database.connection.username</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectionpassword" data-page-index-parent="#configuración" href="#databaseconnectionpassword" data-astro-cid-stacvfhc>database.connection.password</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectiondriver" data-page-index-parent="#configuración" href="#databaseconnectiondriver" data-astro-cid-stacvfhc>database.connection.driver</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasemetadataschema" data-page-index-parent="#configuración" href="#databasemetadataschema" data-astro-cid-stacvfhc>database.metadata.schema</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasemetadatacatalog" data-page-index-parent="#configuración" href="#databasemetadatacatalog" data-astro-cid-stacvfhc>database.metadata.catalog</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseautotrim" data-page-index-parent="#configuración" href="#databaseautotrim" data-astro-cid-stacvfhc>database.autotrim</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseautocommit" data-page-index-parent="#configuración" href="#databaseautocommit" data-astro-cid-stacvfhc>database.autocommit</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasehealthcheck" data-page-index-parent="#configuración" href="#databasehealthcheck" data-astro-cid-stacvfhc>database.healthcheck</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasescriptshook" data-page-index-parent="#configuración" href="#databasescriptshook" data-astro-cid-stacvfhc>database.scripts.&lt;hook&gt;</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasedatasourcealias" data-page-index-parent="#configuración" href="#databasedatasourcealias" data-astro-cid-stacvfhc>database.datasource.&lt;alias&gt;...</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasecsvformat" data-page-index-parent="#configuración" href="#databasecsvformat" data-astro-cid-stacvfhc>database.csv.format</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasexlsignoresheetpattern" data-page-index-parent="#configuración" href="#databasexlsignoresheetpattern" data-astro-cid-stacvfhc>database.xls.ignoreSheetPattern</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasenullsymbol" data-page-index-parent="#configuración" href="#databasenullsymbol" data-astro-cid-stacvfhc>database.nullSymbol</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseenablecleanupuponcompletion" data-page-index-parent="#configuración" href="#databaseenablecleanupuponcompletion" data-astro-cid-stacvfhc>database.enableCleanupUponCompletion</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasesimilarsearchtimeout" data-page-index-parent="#configuración" href="#databasesimilarsearchtimeout" data-astro-cid-stacvfhc>database.similarSearch.timeout</a></li></ul></li><li class="page-index-section " data-page-index-section="#pasos" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#pasos" href="#pasos" data-astro-cid-stacvfhc>Pasos</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#definir-conexión" data-page-index-parent="#pasos" href="#definir-conexión" data-astro-cid-stacvfhc>Definir conexión</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#cambiar-conexión" data-page-index-parent="#pasos" href="#cambiar-conexión" data-astro-cid-stacvfhc>Cambiar conexión</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#ejecutar-script" data-page-index-parent="#pasos" href="#ejecutar-script" data-astro-cid-stacvfhc>Ejecutar script</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#ejecutar-script-fichero" data-page-index-parent="#pasos" href="#ejecutar-script-fichero" data-astro-cid-stacvfhc>Ejecutar script (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#seleccionar-datos" data-page-index-parent="#pasos" href="#seleccionar-datos" data-astro-cid-stacvfhc>Seleccionar datos</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#seleccionar-datos-fichero" data-page-index-parent="#pasos" href="#seleccionar-datos-fichero" data-astro-cid-stacvfhc>Seleccionar datos (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#insertar-datos" data-page-index-parent="#pasos" href="#insertar-datos" data-astro-cid-stacvfhc>Insertar datos</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#insertar-datos-fichero" data-page-index-parent="#pasos" href="#insertar-datos-fichero" data-astro-cid-stacvfhc>Insertar datos (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#eliminar-datos" data-page-index-parent="#pasos" href="#eliminar-datos" data-astro-cid-stacvfhc>Eliminar datos</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#eliminar-datos-columna" data-page-index-parent="#pasos" href="#eliminar-datos-columna" data-astro-cid-stacvfhc>Eliminar datos (columna)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#eliminar-datos-where" data-page-index-parent="#pasos" href="#eliminar-datos-where" data-astro-cid-stacvfhc>Eliminar datos (where)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#eliminar-datos-fichero" data-page-index-parent="#pasos" href="#eliminar-datos-fichero" data-astro-cid-stacvfhc>Eliminar datos (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#vaciar-tabla" data-page-index-parent="#pasos" href="#vaciar-tabla" data-astro-cid-stacvfhc>Vaciar tabla</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-existencia-de-datos" data-page-index-parent="#pasos" href="#comprobar-existencia-de-datos" data-astro-cid-stacvfhc>Comprobar existencia de datos</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-existencia-de-datos-id" data-page-index-parent="#pasos" href="#comprobar-existencia-de-datos-id" data-astro-cid-stacvfhc>Comprobar existencia de datos (id)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-existencia-de-datos-columna" data-page-index-parent="#pasos" href="#comprobar-existencia-de-datos-columna" data-astro-cid-stacvfhc>Comprobar existencia de datos (columna)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-existencia-de-datos-where" data-page-index-parent="#pasos" href="#comprobar-existencia-de-datos-where" data-astro-cid-stacvfhc>Comprobar existencia de datos (where)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-existencia-de-datos-fichero" data-page-index-parent="#pasos" href="#comprobar-existencia-de-datos-fichero" data-astro-cid-stacvfhc>Comprobar existencia de datos (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-número-de-datos-tabla" data-page-index-parent="#pasos" href="#comprobar-número-de-datos-tabla" data-astro-cid-stacvfhc>Comprobar número de datos (tabla)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-número-de-datos-columna" data-page-index-parent="#pasos" href="#comprobar-número-de-datos-columna" data-astro-cid-stacvfhc>Comprobar número de datos (columna)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-número-de-datos-where" data-page-index-parent="#pasos" href="#comprobar-número-de-datos-where" data-astro-cid-stacvfhc>Comprobar número de datos (where)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-contenido-de-tabla" data-page-index-parent="#pasos" href="#comprobar-contenido-de-tabla" data-astro-cid-stacvfhc>Comprobar contenido de tabla</a></li></ul></li><li class="page-index-section " data-page-index-section="#modos-especiales" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#modos-especiales" href="#modos-especiales" data-astro-cid-stacvfhc>Modos especiales</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#modo-post-ejecución" data-page-index-parent="#modos-especiales" href="#modo-post-ejecución" data-astro-cid-stacvfhc>Modo post-ejecución</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#modo-async" data-page-index-parent="#modos-especiales" href="#modo-async" data-astro-cid-stacvfhc>Modo async</a></li></ul></li></ul></nav></aside><a class="back-to-top" href="#page-top" aria-label="Back to top" data-astro-cid-n67f4zmd><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up back-to-top-icon" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></a></div><script type="module" src="/wakamiti/_astro/SiteLayout.astro_astro_type_script_index_0_lang.IoMBV5lh.js"></script></body></html>
+</code></pre></div></div></div></main><aside class="page-rail" data-astro-cid-tq46r5sz><nav class="page-index" aria-label="Page index" data-astro-cid-stacvfhc><ul class="page-index-sections" data-astro-cid-stacvfhc><li class="page-index-section current-section" data-page-index-section="#instalación" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section current" data-page-index-link data-page-index-depth="2" data-page-index-anchor="#instalación" href="#instalación" data-astro-cid-stacvfhc>Instalación</a></li><li class="page-index-section " data-page-index-section="#configuración" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#configuración" href="#configuración" data-astro-cid-stacvfhc>Configuración</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectionurl" data-page-index-parent="#configuración" href="#databaseconnectionurl" data-astro-cid-stacvfhc>database.connection.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectionusername" data-page-index-parent="#configuración" href="#databaseconnectionusername" data-astro-cid-stacvfhc>database.connection.username</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectionpassword" data-page-index-parent="#configuración" href="#databaseconnectionpassword" data-astro-cid-stacvfhc>database.connection.password</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseconnectiondriver" data-page-index-parent="#configuración" href="#databaseconnectiondriver" data-astro-cid-stacvfhc>database.connection.driver</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasemetadataschema" data-page-index-parent="#configuración" href="#databasemetadataschema" data-astro-cid-stacvfhc>database.metadata.schema</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasemetadatacatalog" data-page-index-parent="#configuración" href="#databasemetadatacatalog" data-astro-cid-stacvfhc>database.metadata.catalog</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseautotrim" data-page-index-parent="#configuración" href="#databaseautotrim" data-astro-cid-stacvfhc>database.autotrim</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseautocommit" data-page-index-parent="#configuración" href="#databaseautocommit" data-astro-cid-stacvfhc>database.autocommit</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasehealthcheck" data-page-index-parent="#configuración" href="#databasehealthcheck" data-astro-cid-stacvfhc>database.healthcheck</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasescriptshook" data-page-index-parent="#configuración" href="#databasescriptshook" data-astro-cid-stacvfhc>database.scripts.&lt;hook&gt;</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasedatasourcealias" data-page-index-parent="#configuración" href="#databasedatasourcealias" data-astro-cid-stacvfhc>database.datasource.&lt;alias&gt;...</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasecsvformat" data-page-index-parent="#configuración" href="#databasecsvformat" data-astro-cid-stacvfhc>database.csv.format</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasexlsignoresheetpattern" data-page-index-parent="#configuración" href="#databasexlsignoresheetpattern" data-astro-cid-stacvfhc>database.xls.ignoreSheetPattern</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasenullsymbol" data-page-index-parent="#configuración" href="#databasenullsymbol" data-astro-cid-stacvfhc>database.nullSymbol</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databaseenablecleanupuponcompletion" data-page-index-parent="#configuración" href="#databaseenablecleanupuponcompletion" data-astro-cid-stacvfhc>database.enableCleanupUponCompletion</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#databasesimilarsearchtimeout" data-page-index-parent="#configuración" href="#databasesimilarsearchtimeout" data-astro-cid-stacvfhc>database.similarSearch.timeout</a></li></ul></li><li class="page-index-section " data-page-index-section="#pasos" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#pasos" href="#pasos" data-astro-cid-stacvfhc>Pasos</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#definir-conexión" data-page-index-parent="#pasos" href="#definir-conexión" data-astro-cid-stacvfhc>Definir conexión</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#cambiar-conexión" data-page-index-parent="#pasos" href="#cambiar-conexión" data-astro-cid-stacvfhc>Cambiar conexión</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#ejecutar-script" data-page-index-parent="#pasos" href="#ejecutar-script" data-astro-cid-stacvfhc>Ejecutar script</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#ejecutar-script-fichero" data-page-index-parent="#pasos" href="#ejecutar-script-fichero" data-astro-cid-stacvfhc>Ejecutar script (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#seleccionar-datos" data-page-index-parent="#pasos" href="#seleccionar-datos" data-astro-cid-stacvfhc>Seleccionar datos</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#seleccionar-datos-fichero" data-page-index-parent="#pasos" href="#seleccionar-datos-fichero" data-astro-cid-stacvfhc>Seleccionar datos (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#insertar-datos" data-page-index-parent="#pasos" href="#insertar-datos" data-astro-cid-stacvfhc>Insertar datos</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#insertar-datos-fichero" data-page-index-parent="#pasos" href="#insertar-datos-fichero" data-astro-cid-stacvfhc>Insertar datos (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#eliminar-datos" data-page-index-parent="#pasos" href="#eliminar-datos" data-astro-cid-stacvfhc>Eliminar datos</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#eliminar-datos-columna" data-page-index-parent="#pasos" href="#eliminar-datos-columna" data-astro-cid-stacvfhc>Eliminar datos (columna)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#eliminar-datos-where" data-page-index-parent="#pasos" href="#eliminar-datos-where" data-astro-cid-stacvfhc>Eliminar datos (where)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#eliminar-datos-fichero" data-page-index-parent="#pasos" href="#eliminar-datos-fichero" data-astro-cid-stacvfhc>Eliminar datos (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#vaciar-tabla" data-page-index-parent="#pasos" href="#vaciar-tabla" data-astro-cid-stacvfhc>Vaciar tabla</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-existencia-de-datos" data-page-index-parent="#pasos" href="#comprobar-existencia-de-datos" data-astro-cid-stacvfhc>Comprobar existencia de datos</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-existencia-de-datos-id" data-page-index-parent="#pasos" href="#comprobar-existencia-de-datos-id" data-astro-cid-stacvfhc>Comprobar existencia de datos (id)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-existencia-de-datos-columna" data-page-index-parent="#pasos" href="#comprobar-existencia-de-datos-columna" data-astro-cid-stacvfhc>Comprobar existencia de datos (columna)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-existencia-de-datos-where" data-page-index-parent="#pasos" href="#comprobar-existencia-de-datos-where" data-astro-cid-stacvfhc>Comprobar existencia de datos (where)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-existencia-de-datos-fichero" data-page-index-parent="#pasos" href="#comprobar-existencia-de-datos-fichero" data-astro-cid-stacvfhc>Comprobar existencia de datos (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-número-de-datos-tabla" data-page-index-parent="#pasos" href="#comprobar-número-de-datos-tabla" data-astro-cid-stacvfhc>Comprobar número de datos (tabla)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-número-de-datos-columna" data-page-index-parent="#pasos" href="#comprobar-número-de-datos-columna" data-astro-cid-stacvfhc>Comprobar número de datos (columna)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-número-de-datos-where" data-page-index-parent="#pasos" href="#comprobar-número-de-datos-where" data-astro-cid-stacvfhc>Comprobar número de datos (where)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#comprobar-contenido-de-tabla" data-page-index-parent="#pasos" href="#comprobar-contenido-de-tabla" data-astro-cid-stacvfhc>Comprobar contenido de tabla</a></li></ul></li><li class="page-index-section " data-page-index-section="#modos-especiales" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#modos-especiales" href="#modos-especiales" data-astro-cid-stacvfhc>Modos especiales</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#modo-post-ejecución" data-page-index-parent="#modos-especiales" href="#modo-post-ejecución" data-astro-cid-stacvfhc>Modo post-ejecución</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#modo-async" data-page-index-parent="#modos-especiales" href="#modo-async" data-astro-cid-stacvfhc>Modo async</a></li></ul></li></ul></nav></aside><a class="back-to-top" href="#page-top" aria-label="Back to top" data-astro-cid-n67f4zmd><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up back-to-top-icon" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></a></div><script type="module" src="/wakamiti/_astro/SiteLayout.astro_astro_type_script_index_0_lang.4Fuy4bZA.js"></script></body></html>

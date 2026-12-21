@@ -1,4 +1,4 @@
-<!DOCTYPE html><html data-astro-transition-scope="astro-vvmeq654-1" lang="es" class="bright" data-astro-cid-tq46r5sz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pasos AMQP | Wakamiti</title><meta name="theme-color" content="#10c186"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/svg+xml" href="/wakamiti/_astro/logo.Bv5JiNPM.svg"><link rel="manifest" href="/wakamiti/manifest.json"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/wakamiti/_astro/ClientRouter.astro_astro_type_script_index_0_lang.mVLAGyxH.js"></script><script>
+<!DOCTYPE html><html data-astro-transition-scope="astro-vvmeq654-1" lang="es" class="bright" data-astro-cid-tq46r5sz><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pasos AMQP | Wakamiti</title><meta name="theme-color" content="#10c186"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="icon" type="image/svg+xml" href="/wakamiti/_astro/logo.Bv5JiNPM.svg"><link rel="manifest" href="/wakamiti/manifest.json"><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="swap"><script type="module" src="/wakamiti/_astro/ClientRouter.astro_astro_type_script_index_0_lang.CRptGS2k.js"></script><script>
       const storedTheme = localStorage.getItem("theme") || "bright";
       document.documentElement.classList.remove("bright", "dark");
       document.documentElement.classList.add(storedTheme);
@@ -162,32 +162,32 @@ JSON, purgar colas y comprobar que no se reciben mensajes.</p>
 propiedades <a href="#amqpconnectionurl"><code>amqp.connection.url</code></a>, <a href="#amqpconnectionusername"><code>amqp.connection.username</code></a>,
 <a href="#amqpconnectionpassword"><code>amqp.connection.password</code></a>.</p>
 <h4 id="parámetros">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>url</code></td><td><code>text</code> <em>obligatorio</em></td><td>La URL del agente</td></tr><tr><td><code>username</code></td><td><code>text</code> <em>obligatorio</em></td><td>Nombre de usuario</td></tr><tr><td><code>password</code></td><td><code>text</code> <em>obligatorio</em></td><td>Contraseña de usuario</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>url</code></td>
+<td><code>text</code> <em>obligatorio</em></td>
+<td>La URL del agente</td>
+</tr>
+<tr>
+<td><code>username</code></td>
+<td><code>text</code> <em>obligatorio</em></td>
+<td>Nombre de usuario</td>
+</tr>
+<tr>
+<td><code>password</code></td>
+<td><code>text</code> <em>obligatorio</em></td>
+<td>Contraseña de usuario</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Dada la conexión AMQP con URL <span class="token string">'amqp://127.0.0.1:5671'</span> usando el usuario <span class="token string">'guest'</span> y la contraseña <span class="token string">'guest'</span>
 </code></pre></div>
@@ -197,22 +197,22 @@ propiedades <a href="#amqpconnectionurl"><code>amqp.connection.url</code></a>, <
 <p>Define el protocolo AMQP que se utilizará. Esta es la forma descriptiva de establecer la propiedad
 <a href="#amqpconnectionprotocol"><code>amqp.connection.protocol</code></a>.</p>
 <h4 id="parámetros-1">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>protocol</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre del protocolo</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>protocol</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre del protocolo</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-1">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Dado el protocolo AMQP AMQP_0_9_1
 </code></pre></div>
@@ -221,22 +221,22 @@ propiedades <a href="#amqpconnectionurl"><code>amqp.connection.url</code></a>, <
 </code></pre><pre class="hidden">la cola de destino {word}</pre></div>
 <p>Establece el nombre de la cola que se observará.</p>
 <h4 id="parámetros-2">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>word</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la cola</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>word</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la cola</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-2">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Dada la cola de destino TEST
 </code></pre></div>
@@ -248,22 +248,22 @@ propiedades <a href="#amqpconnectionurl"><code>amqp.connection.url</code></a>, <
 </ul>
 <p>Purga todos los mensajes pendientes de la cola indicada.</p>
 <h4 id="parámetros-3">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>word</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la cola</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>word</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la cola</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-3">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando se vacía la cola TEST
 </code></pre></div>
@@ -274,27 +274,27 @@ propiedades <a href="#amqpconnectionurl"><code>amqp.connection.url</code></a>, <
     {data}</pre></div>
 <p>Envía un mensaje JSON a la cola indicada.</p>
 <h4 id="parámetros-4">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>word</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la cola</td></tr><tr><td><code>data</code></td><td><code>document</code> <em>obligatorio</em></td><td>Mensaje JSON</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>word</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la cola</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>document</code> <em>obligatorio</em></td>
+<td>Mensaje JSON</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-4">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando se envía a la cola TEST el siguiente mensaje JSON:
     <span class="token pystring string">"""json
@@ -310,27 +310,27 @@ propiedades <a href="#amqpconnectionurl"><code>amqp.connection.url</code></a>, <
 </code></pre><pre class="hidden">se envía a la cola {queue} el mensaje del fichero JSON {file}</pre></div>
 <p>Envía el contenido de un fichero JSON a la cola indicada.</p>
 <h4 id="parámetros-5">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>obligatorio</em></td><td>Fichero JSON</td></tr><tr><td><code>queue</code></td><td><code>word</code> <em>obligatorio</em></td><td>Nombre de la cola</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>obligatorio</em></td>
+<td>Fichero JSON</td>
+</tr>
+<tr>
+<td><code>queue</code></td>
+<td><code>word</code> <em>obligatorio</em></td>
+<td>Nombre de la cola</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-5">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando se envía a la cola TEST el mensaje del fichero JSON <span class="token string">'data/message.json'</span>
 </code></pre></div>
@@ -339,22 +339,22 @@ propiedades <a href="#amqpconnectionurl"><code>amqp.connection.url</code></a>, <
 </code></pre><pre class="hidden">se espera durante {duration}</pre></div>
 <p>Se produce una espera de una duración fija (generalmente para asegurarse de que se haya procesado el mensaje).</p>
 <h4 id="parámetros-6">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>duration</code></td><td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td><td>Cantidad de tiempo</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration</code></td>
+<td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td>
+<td>Cantidad de tiempo</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-6">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">* se espera durante 2 segundos
 </code></pre></div>
@@ -366,27 +366,27 @@ propiedades <a href="#amqpconnectionurl"><code>amqp.connection.url</code></a>, <
 <p>Valida que se reciba un mensaje JSON específico en la <a href="#definir-cola-destino">cola observada</a>, produciéndose un fallo
 después del tiempo de espera indicado.</p>
 <h4 id="parámetros-7">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>duration</code></td><td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td><td>Cantidad de tiempo</td></tr><tr><td><code>data</code></td><td><code>document</code> <em>obligatorio</em></td><td>Mensaje JSON</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration</code></td>
+<td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td>
+<td>Cantidad de tiempo</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>document</code> <em>obligatorio</em></td>
+<td>Mensaje JSON</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-7">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando el siguiente mensaje JSON se recibe en 5 segundos:
     <span class="token pystring string">"""json
@@ -403,27 +403,27 @@ después del tiempo de espera indicado.</p>
 <p>Valida que se reciba el contenido de un fichero JSON específico en la <a href="#definir-cola-destino">cola observada</a>,
 produciéndose un fallo después del tiempo de espera indicado.</p>
 <h4 id="parámetros-8">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>obligatorio</em></td><td>Fichero JSON</td></tr><tr><td><code>duration</code></td><td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td><td>Cantidad de tiempo</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>obligatorio</em></td>
+<td>Fichero JSON</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td>
+<td>Cantidad de tiempo</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-8">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando el mensaje del fichero JSON <span class="token string">'data/message.json'</span> se recibe en 5 segundos
 </code></pre></div>
@@ -435,27 +435,27 @@ produciéndose un fallo después del tiempo de espera indicado.</p>
 <p>Valida que se reciba un mensaje JSON en la cola observada, permitiendo que el orden de los campos
 y de los elementos de arrays sea diferente.</p>
 <h4 id="parámetros-9">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>duration</code></td><td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td><td>Cantidad de tiempo</td></tr><tr><td><code>data</code></td><td><code>document</code> <em>obligatorio</em></td><td>Mensaje JSON</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration</code></td>
+<td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td>
+<td>Cantidad de tiempo</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>document</code> <em>obligatorio</em></td>
+<td>Mensaje JSON</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-9">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando el siguiente mensaje JSON se recibe en 5 segundos (en cualquier orden):
     <span class="token pystring string">"""json
@@ -474,27 +474,27 @@ y de los elementos de arrays sea diferente.</p>
     {data}</pre></div>
 <p>Valida que al menos uno de los mensajes JSON recibidos contenga el fragmento esperado como subconjunto.</p>
 <h4 id="parámetros-10">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>duration</code></td><td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td><td>Cantidad de tiempo</td></tr><tr><td><code>data</code></td><td><code>document</code> <em>obligatorio</em></td><td>Fragmento JSON esperado</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration</code></td>
+<td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td>
+<td>Cantidad de tiempo</td>
+</tr>
+<tr>
+<td><code>data</code></td>
+<td><code>document</code> <em>obligatorio</em></td>
+<td>Fragmento JSON esperado</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-10">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando el siguiente fragmento JSON se recibe en 5 segundos:
     <span class="token pystring string">"""json
@@ -510,27 +510,27 @@ y de los elementos de arrays sea diferente.</p>
 </code></pre><pre class="hidden">el fragmento JSON del fichero {file} se recibe en {duration}</pre></div>
 <p>Valida que al menos uno de los mensajes JSON recibidos contenga el fragmento cargado desde fichero.</p>
 <h4 id="parámetros-11">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>file</code></td><td><code>file</code> <em>obligatorio</em></td><td>Fichero con fragmento JSON</td></tr><tr><td><code>duration</code></td><td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td><td>Cantidad de tiempo</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>file</code></td>
+<td><code>file</code> <em>obligatorio</em></td>
+<td>Fichero con fragmento JSON</td>
+</tr>
+<tr>
+<td><code>duration</code></td>
+<td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td>
+<td>Cantidad de tiempo</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-11">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Cuando el fragmento JSON del fichero <span class="token string">'data/message-fragment.json'</span> se recibe en 5 segundos
 </code></pre></div>
@@ -539,22 +539,22 @@ y de los elementos de arrays sea diferente.</p>
 </code></pre><pre class="hidden">no se recibe ningún mensaje durante {duration}</pre></div>
 <p>Valida que no se reciba ningún mensaje en la cola de destino durante el tiempo de espera.</p>
 <h4 id="parámetros-12">Parámetros:</h4>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<table><thead><tr><th>Nombre</th><th>Wakamiti type</th><th>Descripción</th></tr></thead><tbody><tr><td><code>duration</code></td><td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td><td>Cantidad de tiempo</td></tr></tbody></table>
+<table>
+<thead>
+<tr>
+<th>Nombre</th>
+<th>Wakamiti type</th>
+<th>Descripción</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>duration</code></td>
+<td><a href="wakamiti/architecture#duration">duration</a> <em>obligatorio</em></td>
+<td>Cantidad de tiempo</td>
+</tr>
+</tbody>
+</table>
 <h4 id="ejemplos-12">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">Entonces no se recibe ningún mensaje durante 10 segundos
 </code></pre></div>
@@ -566,4 +566,4 @@ y de los elementos de arrays sea diferente.</p>
 <p>El paso se ejecutará una vez finalice el escenario, independientemente del resultado de la ejecución.</p>
 <h4 id="ejemplos-13">Ejemplos:</h4>
 <div class="remark-code-clipboard"><pre class="language-gherkin" data-language="gherkin"><code class="language-gherkin">* Al finalizar, se vacía la cola TEST
-</code></pre></div></div></div></main><aside class="page-rail" data-astro-cid-tq46r5sz><nav class="page-index" aria-label="Page index" data-astro-cid-stacvfhc><ul class="page-index-sections" data-astro-cid-stacvfhc><li class="page-index-section current-section" data-page-index-section="#instalación" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section current" data-page-index-link data-page-index-depth="2" data-page-index-anchor="#instalación" href="#instalación" data-astro-cid-stacvfhc>Instalación</a></li><li class="page-index-section " data-page-index-section="#configuración" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#configuración" href="#configuración" data-astro-cid-stacvfhc>Configuración</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpconnectionurl" data-page-index-parent="#configuración" href="#amqpconnectionurl" data-astro-cid-stacvfhc>amqp.connection.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpconnectionusername" data-page-index-parent="#configuración" href="#amqpconnectionusername" data-astro-cid-stacvfhc>amqp.connection.username</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpconnectionpassword" data-page-index-parent="#configuración" href="#amqpconnectionpassword" data-astro-cid-stacvfhc>amqp.connection.password</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpconnectionprotocol" data-page-index-parent="#configuración" href="#amqpconnectionprotocol" data-astro-cid-stacvfhc>amqp.connection.protocol</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpmessagepersistent" data-page-index-parent="#configuración" href="#amqpmessagepersistent" data-astro-cid-stacvfhc>amqp.message.persistent</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpqueuedurable" data-page-index-parent="#configuración" href="#amqpqueuedurable" data-astro-cid-stacvfhc>amqp.queue.durable</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpqueueexclusive" data-page-index-parent="#configuración" href="#amqpqueueexclusive" data-astro-cid-stacvfhc>amqp.queue.exclusive</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpqueueautodelete" data-page-index-parent="#configuración" href="#amqpqueueautodelete" data-astro-cid-stacvfhc>amqp.queue.autodelete</a></li></ul></li><li class="page-index-section " data-page-index-section="#pasos" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#pasos" href="#pasos" data-astro-cid-stacvfhc>Pasos</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#definir-conexión" data-page-index-parent="#pasos" href="#definir-conexión" data-astro-cid-stacvfhc>Definir conexión</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#definir-protocolo" data-page-index-parent="#pasos" href="#definir-protocolo" data-astro-cid-stacvfhc>Definir protocolo</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#definir-cola-destino" data-page-index-parent="#pasos" href="#definir-cola-destino" data-astro-cid-stacvfhc>Definir cola destino</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#purgar-cola" data-page-index-parent="#pasos" href="#purgar-cola" data-astro-cid-stacvfhc>Purgar cola</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#enviar-mensaje-a-cola" data-page-index-parent="#pasos" href="#enviar-mensaje-a-cola" data-astro-cid-stacvfhc>Enviar mensaje a cola</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#enviar-mensaje-a-cola-fichero" data-page-index-parent="#pasos" href="#enviar-mensaje-a-cola-fichero" data-astro-cid-stacvfhc>Enviar mensaje a cola (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#establecer-pausa" data-page-index-parent="#pasos" href="#establecer-pausa" data-astro-cid-stacvfhc>Establecer pausa</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#validar-mensaje" data-page-index-parent="#pasos" href="#validar-mensaje" data-astro-cid-stacvfhc>Validar mensaje</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#validar-mensaje-fichero" data-page-index-parent="#pasos" href="#validar-mensaje-fichero" data-astro-cid-stacvfhc>Validar mensaje (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#validar-mensaje-en-cualquier-orden" data-page-index-parent="#pasos" href="#validar-mensaje-en-cualquier-orden" data-astro-cid-stacvfhc>Validar mensaje (en cualquier orden)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#validar-fragmento-de-mensaje" data-page-index-parent="#pasos" href="#validar-fragmento-de-mensaje" data-astro-cid-stacvfhc>Validar fragmento de mensaje</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#validar-fragmento-de-mensaje-fichero" data-page-index-parent="#pasos" href="#validar-fragmento-de-mensaje-fichero" data-astro-cid-stacvfhc>Validar fragmento de mensaje (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#validar-ausencia-de-mensajes" data-page-index-parent="#pasos" href="#validar-ausencia-de-mensajes" data-astro-cid-stacvfhc>Validar ausencia de mensajes</a></li></ul></li><li class="page-index-section " data-page-index-section="#modos-especiales" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#modos-especiales" href="#modos-especiales" data-astro-cid-stacvfhc>Modos especiales</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#modo-post-ejecución" data-page-index-parent="#modos-especiales" href="#modo-post-ejecución" data-astro-cid-stacvfhc>Modo post-ejecución</a></li></ul></li></ul></nav></aside><a class="back-to-top" href="#page-top" aria-label="Back to top" data-astro-cid-n67f4zmd><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up back-to-top-icon" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></a></div><script type="module" src="/wakamiti/_astro/SiteLayout.astro_astro_type_script_index_0_lang.IoMBV5lh.js"></script></body></html>
+</code></pre></div></div></div></main><aside class="page-rail" data-astro-cid-tq46r5sz><nav class="page-index" aria-label="Page index" data-astro-cid-stacvfhc><ul class="page-index-sections" data-astro-cid-stacvfhc><li class="page-index-section current-section" data-page-index-section="#instalación" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section current" data-page-index-link data-page-index-depth="2" data-page-index-anchor="#instalación" href="#instalación" data-astro-cid-stacvfhc>Instalación</a></li><li class="page-index-section " data-page-index-section="#configuración" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#configuración" href="#configuración" data-astro-cid-stacvfhc>Configuración</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpconnectionurl" data-page-index-parent="#configuración" href="#amqpconnectionurl" data-astro-cid-stacvfhc>amqp.connection.url</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpconnectionusername" data-page-index-parent="#configuración" href="#amqpconnectionusername" data-astro-cid-stacvfhc>amqp.connection.username</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpconnectionpassword" data-page-index-parent="#configuración" href="#amqpconnectionpassword" data-astro-cid-stacvfhc>amqp.connection.password</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpconnectionprotocol" data-page-index-parent="#configuración" href="#amqpconnectionprotocol" data-astro-cid-stacvfhc>amqp.connection.protocol</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpmessagepersistent" data-page-index-parent="#configuración" href="#amqpmessagepersistent" data-astro-cid-stacvfhc>amqp.message.persistent</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpqueuedurable" data-page-index-parent="#configuración" href="#amqpqueuedurable" data-astro-cid-stacvfhc>amqp.queue.durable</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpqueueexclusive" data-page-index-parent="#configuración" href="#amqpqueueexclusive" data-astro-cid-stacvfhc>amqp.queue.exclusive</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#amqpqueueautodelete" data-page-index-parent="#configuración" href="#amqpqueueautodelete" data-astro-cid-stacvfhc>amqp.queue.autodelete</a></li></ul></li><li class="page-index-section " data-page-index-section="#pasos" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#pasos" href="#pasos" data-astro-cid-stacvfhc>Pasos</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#definir-conexión" data-page-index-parent="#pasos" href="#definir-conexión" data-astro-cid-stacvfhc>Definir conexión</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#definir-protocolo" data-page-index-parent="#pasos" href="#definir-protocolo" data-astro-cid-stacvfhc>Definir protocolo</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#definir-cola-destino" data-page-index-parent="#pasos" href="#definir-cola-destino" data-astro-cid-stacvfhc>Definir cola destino</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#purgar-cola" data-page-index-parent="#pasos" href="#purgar-cola" data-astro-cid-stacvfhc>Purgar cola</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#enviar-mensaje-a-cola" data-page-index-parent="#pasos" href="#enviar-mensaje-a-cola" data-astro-cid-stacvfhc>Enviar mensaje a cola</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#enviar-mensaje-a-cola-fichero" data-page-index-parent="#pasos" href="#enviar-mensaje-a-cola-fichero" data-astro-cid-stacvfhc>Enviar mensaje a cola (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#establecer-pausa" data-page-index-parent="#pasos" href="#establecer-pausa" data-astro-cid-stacvfhc>Establecer pausa</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#validar-mensaje" data-page-index-parent="#pasos" href="#validar-mensaje" data-astro-cid-stacvfhc>Validar mensaje</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#validar-mensaje-fichero" data-page-index-parent="#pasos" href="#validar-mensaje-fichero" data-astro-cid-stacvfhc>Validar mensaje (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#validar-mensaje-en-cualquier-orden" data-page-index-parent="#pasos" href="#validar-mensaje-en-cualquier-orden" data-astro-cid-stacvfhc>Validar mensaje (en cualquier orden)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#validar-fragmento-de-mensaje" data-page-index-parent="#pasos" href="#validar-fragmento-de-mensaje" data-astro-cid-stacvfhc>Validar fragmento de mensaje</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#validar-fragmento-de-mensaje-fichero" data-page-index-parent="#pasos" href="#validar-fragmento-de-mensaje-fichero" data-astro-cid-stacvfhc>Validar fragmento de mensaje (fichero)</a></li><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#validar-ausencia-de-mensajes" data-page-index-parent="#pasos" href="#validar-ausencia-de-mensajes" data-astro-cid-stacvfhc>Validar ausencia de mensajes</a></li></ul></li><li class="page-index-section " data-page-index-section="#modos-especiales" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--section " data-page-index-link data-page-index-depth="2" data-page-index-anchor="#modos-especiales" href="#modos-especiales" data-astro-cid-stacvfhc>Modos especiales</a><ul class="page-index-children" data-astro-cid-stacvfhc><li class="page-index-child" data-astro-cid-stacvfhc><a class="page-index-link page-index-link--child" data-page-index-link data-page-index-depth="3" data-page-index-anchor="#modo-post-ejecución" data-page-index-parent="#modos-especiales" href="#modo-post-ejecución" data-astro-cid-stacvfhc>Modo post-ejecución</a></li></ul></li></ul></nav></aside><a class="back-to-top" href="#page-top" aria-label="Back to top" data-astro-cid-n67f4zmd><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-up back-to-top-icon" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg></a></div><script type="module" src="/wakamiti/_astro/SiteLayout.astro_astro_type_script_index_0_lang.4Fuy4bZA.js"></script></body></html>
