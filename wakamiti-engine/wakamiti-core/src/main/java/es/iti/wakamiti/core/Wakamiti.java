@@ -49,6 +49,7 @@ import es.iti.wakamiti.api.Resource;
 import es.iti.wakamiti.api.WakamitiConfiguration;
 import es.iti.wakamiti.api.WakamitiContributors;
 import es.iti.wakamiti.api.WakamitiException;
+import es.iti.wakamiti.api.event.DispatchListener;
 import es.iti.wakamiti.api.event.Event;
 import es.iti.wakamiti.api.event.EventDispatcher;
 import es.iti.wakamiti.api.extensions.EventObserver;
@@ -461,6 +462,28 @@ public final class Wakamiti {
     }
 
     /**
+     * Adds a listener that is notified before and after each observer and each reporter does its work.
+     *
+     * @param listener The listener to be added.
+     */
+    public void addEventDispatcherListener(
+            DispatchListener listener
+    ) {
+        getEventDispatcher().addListener(listener);
+    }
+
+    /**
+     * Removes a listener of the work of the observers and reporters.
+     *
+     * @param listener The listener to be removed.
+     */
+    public void removeEventDispatcherListener(
+            DispatchListener listener
+    ) {
+        getEventDispatcher().removeListener(listener);
+    }
+
+    /**
      * Publishes an event with the specified type and data.
      *
      * @param eventType The type of the event.
@@ -690,6 +713,7 @@ public final class Wakamiti {
         LOGGER.info(IMPORTANT, "Generating reports...");
         PlanNodeSnapshot rootNode = PlanNodeSnapshot.group(plans);
         for (Reporter reporter : reporters) {
+            getEventDispatcher().notifyStarted(reporter, null);
             try {
                 if (LOGGER.isDebugEnabled()) {
                     LOGGER.debug(
@@ -706,6 +730,8 @@ public final class Wakamiti {
                         e.getMessage(),
                         e
                 );
+            } finally {
+                getEventDispatcher().notifyFinished(reporter, null);
             }
         }
     }

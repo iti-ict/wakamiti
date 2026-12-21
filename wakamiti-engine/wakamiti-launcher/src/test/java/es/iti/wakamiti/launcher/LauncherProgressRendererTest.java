@@ -21,7 +21,9 @@ import java.util.Map;
 
 import org.junit.Test;
 
+import es.iti.commons.jext.Extension;
 import es.iti.wakamiti.api.event.Event;
+import es.iti.wakamiti.api.extensions.Contributor;
 import es.iti.wakamiti.api.plan.NodeType;
 import es.iti.wakamiti.api.plan.PlanNodeSnapshot;
 import es.iti.wakamiti.api.plan.Result;
@@ -271,6 +273,132 @@ public class LauncherProgressRendererTest {
         PlanNodeSnapshot feature = snapshot(NodeType.AGGREGATOR, result, List.of(), null);
         when(feature.getProperties()).thenReturn(Map.of("gherkinType", "feature"));
         return feature;
+    }
+
+    @Test
+    public void testTaskThatFinishesBeforeBeingShownLeavesNoOutput() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        LauncherProgressRenderer renderer = new LauncherProgressRenderer(new PrintStream(bytes), true, false);
+        Contributor reporter = contributor("html-report");
+
+        renderer.startTask(reporter, null);
+        renderer.finished(reporter, null);
+        renderer.showTask(reporter);
+
+        assertThat(bytes.toString()).isEmpty();
+    }
+
+    @Test
+    public void testInteractiveTaskIsShownOnceAndErasedWhenItFinishes() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        LauncherProgressRenderer renderer = new LauncherProgressRenderer(new PrintStream(bytes), true, false);
+        Contributor observer = contributor("jacoco-reporter");
+
+        renderer.startTask(observer, Event.AFTER_WRITE_OUTPUT_FILES);
+        renderer.showTask(observer);
+        renderer.showTask(observer);
+
+        assertThat(screenRows(bytes.toString())).containsExactly("Running jacoco-reporter...");
+        assertThat(bytes.toString()).containsOnlyOnce("Running jacoco-reporter...");
+
+        renderer.finished(observer, Event.AFTER_WRITE_OUTPUT_FILES);
+
+        assertThat(screenRows(bytes.toString())).containsExactly("");
+    }
+
+    @Test
+    public void testPlainTaskPrintsOneLineAndNeverRepeatsIt() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        LauncherProgressRenderer renderer = new LauncherProgressRenderer(new PrintStream(bytes), false, false);
+        Contributor reporter = contributor("html-report");
+
+        renderer.startTask(reporter, null);
+        renderer.showTask(reporter);
+        renderer.showTask(reporter);
+        renderer.finished(reporter, null);
+
+        assertThat(lines(bytes)).containsExactly("Running html-report...");
+        assertThat(bytes.toString()).doesNotContainPattern("\r(?!\n)");
+    }
+
+    @Test
+    public void testOnlyTheOutputFilesEventsAndTheReportersAreShown() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        LauncherProgressRenderer renderer = new LauncherProgressRenderer(new PrintStream(bytes), false, false);
+        Contributor perScenario = contributor("per-scenario");
+        Contributor before = contributor("before");
+
+        renderer.startTask(perScenario, Event.NODE_RUN_FINISHED);
+        renderer.showTask(perScenario);
+        renderer.finished(perScenario, Event.NODE_RUN_FINISHED);
+        renderer.startTask(before, Event.BEFORE_WRITE_OUTPUT_FILES);
+        renderer.showTask(before);
+        renderer.finished(before, Event.BEFORE_WRITE_OUTPUT_FILES);
+        renderer.startTask(renderer, Event.AFTER_WRITE_OUTPUT_FILES);
+        renderer.showTask(renderer);
+
+        assertThat(lines(bytes)).containsExactly("Running before...");
+    }
+
+    @Test
+    public void testFinishingAnotherContributorDoesNotEndTheRunningTask() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        LauncherProgressRenderer renderer = new LauncherProgressRenderer(new PrintStream(bytes), true, false);
+        Contributor running = contributor("slow");
+
+        renderer.startTask(running, null);
+        renderer.showTask(running);
+        renderer.finished(contributor("other"), null);
+
+        assertThat(screenRows(bytes.toString())).containsExactly("Running slow...");
+    }
+
+    @Test
+    public void testMessagesDuringATaskArePrintedAboveItAndTheTaskIsDrawnAgain() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        LauncherProgressRenderer renderer = new LauncherProgressRenderer(new PrintStream(bytes), true, false);
+        Contributor reporter = contributor("html-report");
+
+        renderer.startTask(reporter, null);
+        renderer.showTask(reporter);
+        renderer.printAbove("A warning", Instant.ofEpochSecond(4));
+
+        assertThat(screenRows(bytes.toString())).containsExactly("A warning", "Running html-report...");
+    }
+
+    @Test
+    public void testTaskAfterThePlanKeepsTheSummaryAndDrawsBelowIt() {
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        LauncherProgressRenderer renderer = new LauncherProgressRenderer(new PrintStream(bytes), true, false);
+        PlanNodeSnapshot passed = snapshot(NodeType.TEST_CASE, Result.PASSED, List.of(), null);
+        PlanNodeSnapshot plan = snapshot(NodeType.AGGREGATOR, Result.PASSED, List.of(passed), Map.of(Result.PASSED, 1L));
+        Contributor reporter = contributor("jacoco-reporter");
+
+        renderer.eventReceived(event(Event.PLAN_RUN_STARTED, plan, 0));
+        renderer.eventReceived(event(Event.NODE_RUN_FINISHED, passed, 1));
+        renderer.eventReceived(event(Event.PLAN_RUN_FINISHED, plan, 2));
+        renderer.startTask(reporter, Event.AFTER_WRITE_OUTPUT_FILES);
+        renderer.showTask(reporter);
+
+        List<String> shown = screenRows(bytes.toString());
+        assertThat(shown).anyMatch(row -> row.startsWith("Test Plan PASSED"));
+        assertThat(shown).anyMatch(row -> row.contains("Scenarios:"));
+        assertThat(shown).last().isEqualTo("Running jacoco-reporter...");
+
+        renderer.finished(reporter, Event.AFTER_WRITE_OUTPUT_FILES);
+
+        assertThat(screenRows(bytes.toString())).anyMatch(row -> row.contains("Scenarios:"))
+                .last().isEqualTo("");
+    }
+
+    private static Contributor contributor(
+            String name
+    ) {
+        Extension extension = mock(Extension.class);
+        when(extension.name()).thenReturn(name);
+        Contributor contributor = mock(Contributor.class);
+        when(contributor.extensionMetadata()).thenReturn(extension);
+        return contributor;
     }
 
     private static List<String> lines(
