@@ -14,6 +14,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.nio.file.Path;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -331,6 +332,142 @@ public class JacocoConfigTest {
                     .hasMessageContaining(invalidClassesRoot.toString())
                     .hasMessageContaining("existing directory");
         }
+    }
+
+    @Test
+    public void configureReadsModulesWithListAndScalarValuesPreservingOrder() throws IOException {
+        Path apiClasses = temporaryFolder.newFolder("api-classes").toPath();
+        Path apiGenerated = temporaryFolder.newFolder("api-generated").toPath();
+        Path apiSources = temporaryFolder.newFolder("api-sources").toPath();
+        Path coreClasses = temporaryFolder.newFolder("core-classes").toPath();
+        Path coreSources = temporaryFolder.newFolder("core-sources").toPath();
+        Map<String, Object> properties = new LinkedHashMap<>();
+        properties.put(JacocoConfig.JACOCO_HOSTS, "localhost:6300");
+        properties.put(JacocoConfig.JACOCO_MODULES + ".api.classes",
+                List.of(apiClasses.toString(), apiGenerated.toString()));
+        properties.put(JacocoConfig.JACOCO_MODULES + ".api.sources", List.of(apiSources.toString()));
+        properties.put(JacocoConfig.JACOCO_MODULES + ".core.classes", coreClasses.toString());
+        properties.put(JacocoConfig.JACOCO_MODULES + ".core.sources", coreSources.toString());
+        JacocoReporter reporter = new JacocoReporter();
+
+        new JacocoConfig().configurer().configure(reporter, Configuration.factory().fromMap(properties));
+
+        assertThat(modulesOf(reporter)).containsExactly(
+                Map.entry("api", new JacocoModule(List.of(apiClasses, apiGenerated), List.of(apiSources))),
+                Map.entry("core", new JacocoModule(List.of(coreClasses), List.of(coreSources)))
+        );
+    }
+
+    @Test
+    public void configureAcceptsModulesWithoutSources() throws IOException {
+        Path apiClasses = temporaryFolder.newFolder("api-classes").toPath();
+        Configuration cfg = Configuration.factory().fromMap(Map.of(
+                JacocoConfig.JACOCO_HOSTS, "localhost:6300",
+                JacocoConfig.JACOCO_MODULES + ".api.classes", apiClasses.toString()
+        ));
+        JacocoReporter reporter = new JacocoReporter();
+
+        new JacocoConfig().configurer().configure(reporter, cfg);
+
+        assertThat(modulesOf(reporter)).containsExactly(
+                Map.entry("api", new JacocoModule(List.of(apiClasses), List.of()))
+        );
+    }
+
+    @Test
+    public void configureWithoutModulesKeepsSingleBundleBehaviour() throws IOException {
+        Path classes = classesDirectory();
+        Configuration cfg = Configuration.factory().fromMap(Map.of(
+                JacocoConfig.JACOCO_HOSTS, "localhost:6300",
+                JacocoConfig.JACOCO_CLASSES, classes.toString()
+        ));
+        JacocoReporter reporter = new JacocoReporter();
+
+        new JacocoConfig().configurer().configure(reporter, cfg);
+
+        assertThat(getField(reporter, "classes")).isEqualTo(List.of(classes));
+        assertThat(modulesOf(reporter)).isNullOrEmpty();
+    }
+
+    @Test
+    public void configureRejectsModulesCombinedWithRootClasses() throws IOException {
+        Configuration cfg = Configuration.factory().fromMap(Map.of(
+                JacocoConfig.JACOCO_HOSTS, "localhost:6300",
+                JacocoConfig.JACOCO_CLASSES, classesDirectory().toString(),
+                JacocoConfig.JACOCO_MODULES + ".api.classes", temporaryFolder.newFolder("api-classes").toString()
+        ));
+        Configurer<JacocoReporter> configurer = new JacocoConfig().configurer();
+        JacocoReporter reporter = new JacocoReporter();
+
+        assertThatThrownBy(() -> configurer.configure(reporter, cfg))
+                .isInstanceOf(WakamitiException.class)
+                .hasMessageContaining(JacocoConfig.JACOCO_MODULES)
+                .hasMessageContaining(JacocoConfig.JACOCO_CLASSES)
+                .hasMessageContaining("mutually exclusive");
+    }
+
+    @Test
+    public void configureRejectsModulesCombinedWithRootSources() throws IOException {
+        Configuration cfg = Configuration.factory().fromMap(Map.of(
+                JacocoConfig.JACOCO_HOSTS, "localhost:6300",
+                JacocoConfig.JACOCO_SOURCES, temporaryFolder.newFolder("sources").toString(),
+                JacocoConfig.JACOCO_MODULES + ".api.classes", temporaryFolder.newFolder("api-classes").toString()
+        ));
+        Configurer<JacocoReporter> configurer = new JacocoConfig().configurer();
+        JacocoReporter reporter = new JacocoReporter();
+
+        assertThatThrownBy(() -> configurer.configure(reporter, cfg))
+                .isInstanceOf(WakamitiException.class)
+                .hasMessageContaining(JacocoConfig.JACOCO_MODULES)
+                .hasMessageContaining(JacocoConfig.JACOCO_SOURCES)
+                .hasMessageContaining("mutually exclusive");
+    }
+
+    @Test
+    public void configureRejectsModuleWithoutClasses() throws IOException {
+        Configuration cfg = Configuration.factory().fromMap(Map.of(
+                JacocoConfig.JACOCO_HOSTS, "localhost:6300",
+                JacocoConfig.JACOCO_MODULES + ".api.sources", temporaryFolder.newFolder("api-sources").toString()
+        ));
+        Configurer<JacocoReporter> configurer = new JacocoConfig().configurer();
+        JacocoReporter reporter = new JacocoReporter();
+
+        assertThatThrownBy(() -> configurer.configure(reporter, cfg))
+                .isInstanceOf(WakamitiException.class)
+                .hasMessageContaining(JacocoConfig.JACOCO_MODULES + ".api.classes")
+                .hasMessageContaining("is required");
+    }
+
+    @Test
+    public void configureRejectsMissingModuleDirectories() throws IOException {
+        Path validClasses = temporaryFolder.newFolder("api-classes").toPath();
+        Path missing = temporaryFolder.getRoot().toPath().resolve("missing");
+
+        for (String property : List.of("classes", "sources")) {
+            Map<String, Object> properties = new LinkedHashMap<>();
+            properties.put(JacocoConfig.JACOCO_HOSTS, "localhost:6300");
+            properties.put(JacocoConfig.JACOCO_MODULES + ".api.classes",
+                    property.equals("classes") ? missing.toString() : validClasses.toString());
+            if (property.equals("sources")) {
+                properties.put(JacocoConfig.JACOCO_MODULES + ".api.sources", missing.toString());
+            }
+            Configuration cfg = Configuration.factory().fromMap(properties);
+            Configurer<JacocoReporter> configurer = new JacocoConfig().configurer();
+            JacocoReporter reporter = new JacocoReporter();
+
+            assertThatThrownBy(() -> configurer.configure(reporter, cfg))
+                    .isInstanceOf(WakamitiException.class)
+                    .hasMessageContaining(JacocoConfig.JACOCO_MODULES + ".api." + property)
+                    .hasMessageContaining(missing.toString())
+                    .hasMessageContaining("existing directory");
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, JacocoModule> modulesOf(
+            JacocoReporter reporter
+    ) {
+        return (Map<String, JacocoModule>) getField(reporter, "modules");
     }
 
     private Path classesDirectory() throws IOException {

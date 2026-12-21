@@ -20,7 +20,12 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.stream.Stream;
 
 import org.jacoco.core.analysis.Analyzer;
@@ -33,6 +38,7 @@ import org.jacoco.core.tools.ExecDumpClient;
 import org.jacoco.core.tools.ExecFileLoader;
 import org.jacoco.report.DirectorySourceFileLocator;
 import org.jacoco.report.FileMultiReportOutput;
+import org.jacoco.report.IReportGroupVisitor;
 import org.jacoco.report.IReportVisitor;
 import org.jacoco.report.ISourceFileLocator;
 import org.jacoco.report.MultiReportVisitor;
@@ -73,6 +79,7 @@ public class JacocoReporter implements EventObserver {
     private Path html;
     private List<Path> classes;
     private List<Path> sources;
+    private Map<String, JacocoModule> modules = Map.of();
     private int tabwidth;
     private String name;
     private JacocoMergeMode mergeMode = JacocoMergeMode.NONE;
@@ -155,6 +162,18 @@ public class JacocoReporter implements EventObserver {
             List<Path> sources
     ) {
         this.sources = sources;
+    }
+
+    /**
+     * Sets the report modules. When not empty, the report shows one view per module
+     * instead of a single bundle built from {@code classes} and {@code sources}.
+     *
+     * @param modules modules by name, in the order they must appear in the report
+     */
+    public void setModules(
+            Map<String, JacocoModule> modules
+    ) {
+        this.modules = modules;
     }
 
     /**
@@ -311,8 +330,14 @@ public class JacocoReporter implements EventObserver {
     }
 
     private ISourceFileLocator getSourceLocator() {
+        return getSourceLocator(sources);
+    }
+
+    private ISourceFileLocator getSourceLocator(
+            List<Path> sourceRoots
+    ) {
         final MultiSourceFileLocator multi = new MultiSourceFileLocator(tabwidth);
-        for (Path root : sources) {
+        for (Path root : sourceRoots) {
             multi.add(new DirectorySourceFileLocator(root.toFile(), null, tabwidth));
         }
         return multi;
@@ -320,6 +345,16 @@ public class JacocoReporter implements EventObserver {
 
     private IBundleCoverage analyze(
             String name,
+            final ExecutionDataStore data,
+            boolean coveredOnly,
+            boolean executionDataOnly
+    ) throws IOException {
+        return analyze(name, classes, data, coveredOnly, executionDataOnly);
+    }
+
+    private IBundleCoverage analyze(
+            String name,
+            List<Path> classRoots,
             final ExecutionDataStore data,
             boolean coveredOnly,
             boolean executionDataOnly
@@ -335,7 +370,7 @@ public class JacocoReporter implements EventObserver {
                 builder.visitCoverage(coverage);
             }
         });
-        for (Path root : classes) {
+        for (Path root : classRoots) {
             for (final File f : searchFiles(root, ".class")) {
                 analyzer.analyzeAll(f);
             }
@@ -445,20 +480,75 @@ public class JacocoReporter implements EventObserver {
                     loader.load(file);
                 }
             }
-            IBundleCoverage bundle = analyze(
-                    bundleName,
-                    loader.getExecutionDataStore(),
-                    coveredOnly,
-                    executionDataOnly
-            );
-            LOGGER.info("Analyzing {} classes.", bundle.getClassCounter().getTotalCount());
-
+            final ExecutionDataStore data = loader.getExecutionDataStore();
             final IReportVisitor visitor = createReportVisitor(xmlOutput, csvOutput, htmlOutput);
-            visitor.visitInfo(loader.getSessionInfoStore().getInfos(), loader.getExecutionDataStore().getContents());
-            visitor.visitBundle(bundle, getSourceLocator());
+            visitor.visitInfo(loader.getSessionInfoStore().getInfos(), data.getContents());
+            if (modules == null || modules.isEmpty()) {
+                IBundleCoverage bundle = analyze(bundleName, data, coveredOnly, executionDataOnly);
+                LOGGER.info("Analyzing {} classes.", bundle.getClassCounter().getTotalCount());
+                visitor.visitBundle(bundle, getSourceLocator());
+            } else {
+                visitModules(visitor.visitGroup(bundleName), data, coveredOnly, executionDataOnly);
+            }
             visitor.visitEnd();
         } catch (IOException e) {
             throw new WakamitiException("Cannot generate jacoco coverage report '{}'", bundleName, e);
+        }
+    }
+
+    private void visitModules(
+            IReportGroupVisitor group,
+            ExecutionDataStore data,
+            boolean coveredOnly,
+            boolean executionDataOnly
+    ) throws IOException {
+        List<Map.Entry<String, JacocoModule>> entries = new ArrayList<>(modules.entrySet());
+        int threads = Math.max(1, Math.min(entries.size(), Runtime.getRuntime().availableProcessors()));
+        ExecutorService executor = Executors.newFixedThreadPool(threads);
+        try {
+            // The modules are analyzed concurrently, but visited in the configured order, since the
+            // report visitors are not thread-safe.
+            List<Future<IBundleCoverage>> analyses = new ArrayList<>();
+            for (Map.Entry<String, JacocoModule> module : entries) {
+                analyses.add(executor.submit(() -> analyze(
+                        module.getKey(), module.getValue().classes(), data, coveredOnly, executionDataOnly
+                )));
+            }
+            for (int i = 0; i < entries.size(); i++) {
+                visitModule(group, entries.get(i), result(analyses.get(i)));
+            }
+        } finally {
+            executor.shutdownNow();
+        }
+    }
+
+    private void visitModule(
+            IReportGroupVisitor group,
+            Map.Entry<String, JacocoModule> module,
+            IBundleCoverage bundle
+    ) throws IOException {
+        int classCount = bundle.getClassCounter().getTotalCount();
+        if (classCount == 0) {
+            LOGGER.debug("Module '{}' has no classes to report.", module.getKey());
+            return;
+        }
+        LOGGER.info("Analyzing {} classes of module '{}'.", classCount, module.getKey());
+        group.visitBundle(bundle, getSourceLocator(module.getValue().sources()));
+    }
+
+    private IBundleCoverage result(
+            Future<IBundleCoverage> analysis
+    ) throws IOException {
+        try {
+            return analysis.get();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IOException("Interrupted while analyzing the report modules", e);
+        } catch (ExecutionException e) {
+            if (e.getCause() instanceof IOException) {
+                throw (IOException) e.getCause();
+            }
+            throw new WakamitiException("Cannot analyze the report modules", e.getCause());
         }
     }
 
