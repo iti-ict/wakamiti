@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog][1],
 and this project adheres to [Semantic Versioning][2].
 
 
+## [2.11.1] - 2026-12-23
+
+### Changed
+- Upgrade dependencies: `com.rabbitmq:amqp-client`, `tools.jackson.core:jackson-core`
+
+
 ## [2.11.0] - 2026-09-10
 
 ### Changed

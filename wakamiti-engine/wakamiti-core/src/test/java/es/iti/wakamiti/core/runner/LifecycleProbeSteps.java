@@ -11,7 +11,9 @@ package es.iti.wakamiti.core.runner;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.locks.LockSupport;
 
 import es.iti.wakamiti.api.WakamitiException;
 import es.iti.wakamiti.api.WakamitiStepRunContext;
@@ -44,6 +46,8 @@ public class LifecycleProbeSteps implements StepContributor {
     private static final List<Integer> FEATURE_TEAR_DOWN_INSTANCES = new CopyOnWriteArrayList<>();
     private static final List<Boolean> SCENARIO_CONTEXTS = new CopyOnWriteArrayList<>();
     private static volatile Set<FailurePoint> failurePoints = Set.of();
+    private static volatile Set<FailurePoint> delayPoints = Set.of();
+    private static volatile long delayMillis;
     private static volatile Integer planSetUpInstance;
     private static volatile Integer planTearDownInstance;
 
@@ -55,6 +59,8 @@ public class LifecycleProbeSteps implements StepContributor {
         FEATURE_TEAR_DOWN_INSTANCES.clear();
         SCENARIO_CONTEXTS.clear();
         failurePoints = Set.of();
+        delayPoints = Set.of();
+        delayMillis = 0;
         planSetUpInstance = null;
         planTearDownInstance = null;
     }
@@ -63,6 +69,15 @@ public class LifecycleProbeSteps implements StepContributor {
             FailurePoint... points
     ) {
         failurePoints = Set.of(points);
+    }
+
+    /** Makes the given lifecycle hooks take at least the given time to run. */
+    public static void delayAt(
+            long millis,
+            FailurePoint... points
+    ) {
+        delayMillis = millis;
+        delayPoints = Set.of(points);
     }
 
     public static List<String> events() {
@@ -147,11 +162,26 @@ public class LifecycleProbeSteps implements StepContributor {
         throw new AssertionError("forced lifecycle assertion failure");
     }
 
+    /** Lets the given time elapse in the current thread, giving up if the thread is interrupted. */
+    private static void pause(
+            long millis
+    ) {
+        long deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(millis);
+        long remaining = deadline - System.nanoTime();
+        while (remaining > 0 && !Thread.currentThread().isInterrupted()) {
+            LockSupport.parkNanos(remaining);
+            remaining = deadline - System.nanoTime();
+        }
+    }
+
     private void addEvent(
             String event,
             FailurePoint point
     ) {
         EVENTS.add(event);
+        if (delayPoints.contains(point)) {
+            pause(delayMillis);
+        }
         if (failurePoints.contains(point)) {
             throw new WakamitiException("forced {} error", event);
         }

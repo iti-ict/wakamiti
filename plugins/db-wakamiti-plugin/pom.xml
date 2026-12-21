@@ -29,7 +29,7 @@
         <h2.version>2.4.240</h2.version>
         <test.containers>1.21.4</test.containers>
 
-        <wakamiti-engine.version>3.2.1</wakamiti-engine.version>
+        <wakamiti-engine.version>3.3.0</wakamiti-engine.version>
     </properties>
 
     <dependencies>
@@ -178,7 +178,7 @@
         <dependency>
             <groupId>org.mariadb.jdbc</groupId>
             <artifactId>mariadb-java-client</artifactId>
-            <version>3.5.10</version>
+            <version>3.5.11</version>
             <scope>test</scope>
         </dependency>
 

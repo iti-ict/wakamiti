@@ -32,9 +32,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.commons.io.FileUtils;
+import org.jacoco.core.analysis.Analyzer;
 import org.jacoco.core.analysis.IBundleCoverage;
 import org.jacoco.core.data.ExecutionData;
 import org.jacoco.core.data.ExecutionDataStore;
@@ -490,6 +493,244 @@ public class JacocoReporterTest {
             assertThat(new String(content, 0, resolved.read(content))).isEqualTo("second-only source");
         }
         assertThat(locator.getSourceFile("es/iti/wakamiti/jacoco", "Missing.java")).isNull();
+    }
+
+    @Test
+    public void modulesGenerateOneHtmlAndXmlGroupPerModule() throws Exception {
+        Path parent = Files.createTempDirectory("jacoco-modules");
+        Path out = parent.resolve("out");
+        Path xml = parent.resolve("xml");
+        Path html = parent.resolve("html");
+        Path apiClasses = Files.createTempDirectory("jacoco-api-classes");
+        Path coreClasses = Files.createTempDirectory("jacoco-core-classes");
+        copyClass(apiClasses, JacocoReporter.class);
+        copyClass(coreClasses, JacocoConfig.class);
+        temporaries.addAll(List.of(parent, out, xml, html, apiClasses, coreClasses, Path.of(out + ".exec"),
+                Path.of(xml + ".xml")));
+
+        JacocoReporter reporter = modularReporter(out, xml, html, JacocoMergeMode.ALL, new LinkedHashMap<>(Map.of(
+                "api", new JacocoModule(List.of(apiClasses), List.of()),
+                "core", new JacocoModule(List.of(coreClasses), List.of())
+        )));
+
+        reporter.eventReceived(testCaseEvent("TC"));
+        reporter.eventReceived(new Event(Event.AFTER_WRITE_OUTPUT_FILES, Instant.now(), null));
+
+        assertThat(html.resolve("index.html")).exists();
+        assertThat(html.resolve("api/index.html")).exists();
+        assertThat(html.resolve("core/index.html")).exists();
+        assertThat(html.resolve("api/es.iti.wakamiti.jacoco/JacocoReporter.html")).exists();
+        assertThat(html.resolve("api/es.iti.wakamiti.jacoco/JacocoConfig.html")).doesNotExist();
+        assertThat(html.resolve("core/es.iti.wakamiti.jacoco/JacocoConfig.html")).exists();
+        assertThat(html.resolve("core/es.iti.wakamiti.jacoco/JacocoReporter.html")).doesNotExist();
+        assertThat(Files.readString(Path.of(xml + ".xml")))
+                .contains("<group name=\"api\">", "<group name=\"core\">");
+    }
+
+    @Test
+    public void modulesKeepTheConfiguredOrderInTheRootReport() throws Exception {
+        Path parent = Files.createTempDirectory("jacoco-modules-order");
+        Path out = parent.resolve("out");
+        Path xml = parent.resolve("xml");
+        Path apiClasses = Files.createTempDirectory("jacoco-api-classes");
+        Path coreClasses = Files.createTempDirectory("jacoco-core-classes");
+        copyClass(apiClasses, JacocoReporter.class);
+        copyClass(coreClasses, JacocoConfig.class);
+        temporaries.addAll(List.of(parent, out, xml, apiClasses, coreClasses, Path.of(out + ".exec"),
+                Path.of(xml + ".xml")));
+
+        Map<String, JacocoModule> modules = new LinkedHashMap<>();
+        modules.put("zeta", new JacocoModule(List.of(apiClasses), List.of()));
+        modules.put("alpha", new JacocoModule(List.of(coreClasses), List.of()));
+        JacocoReporter reporter = modularReporter(out, xml, null, JacocoMergeMode.ALL, modules);
+
+        reporter.eventReceived(testCaseEvent("TC"));
+        reporter.eventReceived(new Event(Event.AFTER_WRITE_OUTPUT_FILES, Instant.now(), null));
+
+        assertThat(Files.readString(Path.of(xml + ".xml")))
+                .containsSubsequence("<group name=\"zeta\">", "<group name=\"alpha\">");
+    }
+
+    @Test
+    public void modulesResolveSourcesOnlyFromTheirOwnSourceRoots() throws Exception {
+        Path parent = Files.createTempDirectory("jacoco-modules-sources");
+        Path out = parent.resolve("out");
+        Path html = parent.resolve("html");
+        Path apiClasses = Files.createTempDirectory("jacoco-api-classes");
+        Path coreClasses = Files.createTempDirectory("jacoco-core-classes");
+        Path apiSources = Files.createTempDirectory("jacoco-api-sources");
+        Path coreSources = Files.createTempDirectory("jacoco-core-sources");
+        copyClass(apiClasses, JacocoReporter.class);
+        copyClass(coreClasses, JacocoConfig.class);
+        // api sources hold the source of the class that belongs to the core module, and the other way round
+        writeSource(apiSources, "es/iti/wakamiti/jacoco/JacocoReporter.java");
+        writeSource(apiSources, "es/iti/wakamiti/jacoco/JacocoConfig.java");
+        temporaries.addAll(List.of(parent, out, html, apiClasses, coreClasses, apiSources, coreSources,
+                Path.of(out + ".exec")));
+
+        JacocoReporter reporter = modularReporter(out, null, html, JacocoMergeMode.ALL, new LinkedHashMap<>(Map.of(
+                "api", new JacocoModule(List.of(apiClasses), List.of(apiSources)),
+                "core", new JacocoModule(List.of(coreClasses), List.of(coreSources))
+        )));
+
+        reporter.eventReceived(testCaseEvent("TC"));
+        reporter.eventReceived(new Event(Event.AFTER_WRITE_OUTPUT_FILES, Instant.now(), null));
+
+        assertThat(html.resolve("api/es.iti.wakamiti.jacoco/JacocoReporter.java.html")).exists();
+        assertThat(html.resolve("core/es.iti.wakamiti.jacoco/JacocoConfig.java.html")).doesNotExist();
+    }
+
+    @Test
+    public void modulesAreAlsoAppliedToEachHostReport() throws Exception {
+        Path parent = Files.createTempDirectory("jacoco-modules-host");
+        Path out = parent.resolve("out");
+        Path html = parent.resolve("html");
+        Path apiClasses = Files.createTempDirectory("jacoco-api-classes");
+        copyClass(apiClasses, JacocoReporter.class);
+        temporaries.addAll(List.of(parent, out, html, apiClasses, Path.of(out + "-first.exec"),
+                Path.of(out + "-second.exec")));
+
+        JacocoReporter reporter = modularReporter(out, null, html, JacocoMergeMode.HOST, new LinkedHashMap<>(Map.of(
+                "api", new JacocoModule(List.of(apiClasses), List.of())
+        )));
+        reporter.setHosts(List.of("first:6300", "second:6301"));
+        // host reports only include the classes present in the execution data of the host
+        ExecutionData covered = new ExecutionData(
+                classId(JacocoReporter.class), "es/iti/wakamiti/jacoco/JacocoReporter", allHits(4096)
+        );
+        ExecDumpClient dumpClient = mock(ExecDumpClient.class);
+        when(dumpClient.dump(anyString(), anyInt())).thenAnswer(invocation -> executionDataLoader(covered));
+        setPrivate(reporter, "dumpClient", dumpClient);
+
+        reporter.eventReceived(testCaseEvent("TC"));
+        reporter.eventReceived(new Event(Event.AFTER_WRITE_OUTPUT_FILES, Instant.now(), null));
+
+        assertThat(Path.of(html + "-first/api/index.html")).exists();
+        assertThat(Path.of(html + "-second/api/index.html")).exists();
+    }
+
+    @Test
+    public void scenarioReportsOmitModulesWithoutCoveredClasses() throws Exception {
+        Path parent = Files.createTempDirectory("jacoco-modules-empty");
+        Path out = parent.resolve("out");
+        Path xml = parent.resolve("xml");
+        Path apiClasses = Files.createTempDirectory("jacoco-api-classes");
+        Path coreClasses = Files.createTempDirectory("jacoco-core-classes");
+        copyClass(apiClasses, JacocoReporter.class);
+        copyClass(coreClasses, JacocoConfig.class);
+        temporaries.addAll(List.of(parent, out, xml, apiClasses, coreClasses));
+
+        // no execution data, so no class is covered in a per-scenario report
+        JacocoReporter reporter = modularReporter(out, xml, null, JacocoMergeMode.NONE, new LinkedHashMap<>(Map.of(
+                "api", new JacocoModule(List.of(apiClasses), List.of()),
+                "core", new JacocoModule(List.of(coreClasses), List.of())
+        )));
+
+        reporter.eventReceived(testCaseEvent("TC"));
+
+        assertThat(xml.resolve("TC.xml")).exists();
+        assertThat(Files.readString(xml.resolve("TC.xml")))
+                .doesNotContain("<group name=\"api\">", "<group name=\"core\">");
+    }
+
+    @Test
+    public void classesWithoutModulesProduceASingleBundleWithoutGroups() throws Exception {
+        Path parent = Files.createTempDirectory("jacoco-no-modules");
+        Path out = parent.resolve("out");
+        Path xml = parent.resolve("xml");
+        Path classes = Files.createTempDirectory("jacoco-classes");
+        copyClass(classes, JacocoReporter.class);
+        temporaries.addAll(List.of(parent, out, xml, classes, Path.of(out + ".exec"), Path.of(xml + ".xml")));
+
+        JacocoReporter reporter = modularReporter(out, xml, null, JacocoMergeMode.ALL, null);
+        reporter.setClasses(List.of(classes));
+        reporter.setSources(List.of());
+
+        reporter.eventReceived(testCaseEvent("TC"));
+        reporter.eventReceived(new Event(Event.AFTER_WRITE_OUTPUT_FILES, Instant.now(), null));
+
+        assertThat(Files.readString(Path.of(xml + ".xml")))
+                .contains("es/iti/wakamiti/jacoco/JacocoReporter")
+                .doesNotContain("<group");
+    }
+
+    @Test
+    public void moduleAnalysisFailureIsReportedAndDoesNotGenerateTheReport() throws Exception {
+        Path parent = Files.createTempDirectory("jacoco-modules-failure");
+        Path out = parent.resolve("out");
+        Path xml = parent.resolve("xml");
+        Path apiClasses = Files.createTempDirectory("jacoco-api-classes");
+        Path brokenClasses = Files.createTempDirectory("jacoco-broken-classes");
+        copyClass(apiClasses, JacocoReporter.class);
+        // valid class magic number followed by garbage: JaCoCo ignores anything that does not look like a class
+        Files.write(brokenClasses.resolve("Broken.class"), new byte[]{
+                (byte) 0xCA, (byte) 0xFE, (byte) 0xBA, (byte) 0xBE, 0, 0, 0, 52, 0, 0, 0, 0
+        });
+        temporaries.addAll(List.of(parent, out, xml, apiClasses, brokenClasses, Path.of(out + ".exec"),
+                Path.of(xml + ".xml")));
+
+        Map<String, JacocoModule> modules = new LinkedHashMap<>();
+        modules.put("api", new JacocoModule(List.of(apiClasses), List.of()));
+        modules.put("broken", new JacocoModule(List.of(brokenClasses), List.of()));
+        JacocoReporter reporter = modularReporter(out, xml, null, JacocoMergeMode.ALL, modules);
+        reporter.eventReceived(testCaseEvent("TC"));
+        Event finalEvent = new Event(Event.AFTER_WRITE_OUTPUT_FILES, Instant.now(), null);
+
+        assertThatThrownBy(() -> reporter.eventReceived(finalEvent))
+                .isInstanceOf(WakamitiException.class)
+                .hasMessageContaining("Cannot generate jacoco coverage report");
+    }
+
+    private JacocoReporter modularReporter(
+            Path out,
+            Path xml,
+            Path html,
+            JacocoMergeMode mergeMode,
+            Map<String, JacocoModule> modules
+    ) throws Exception {
+        JacocoReporter reporter = new JacocoReporter();
+        reporter.setHosts(List.of("localhost:6300"));
+        reporter.setMergeMode(mergeMode);
+        reporter.setOutput(out);
+        reporter.setXml(xml);
+        reporter.setHtml(html);
+        reporter.setTabwidth(4);
+        reporter.setName("Report");
+        if (modules != null) {
+            reporter.setModules(modules);
+        }
+        ExecDumpClient dumpClient = mock(ExecDumpClient.class);
+        when(dumpClient.dump(anyString(), anyInt())).thenAnswer(invocation -> new ExecFileLoader());
+        setPrivate(reporter, "dumpClient", dumpClient);
+        return reporter;
+    }
+
+    private static boolean[] allHits(
+            int size
+    ) {
+        boolean[] probes = new boolean[size];
+        java.util.Arrays.fill(probes, true);
+        return probes;
+    }
+
+    private long classId(
+            Class<?> type
+    ) throws IOException {
+        long[] id = new long[1];
+        try (InputStream input = type.getResourceAsStream(type.getSimpleName() + ".class")) {
+            new Analyzer(new ExecutionDataStore(), coverage -> id[0] = coverage.getId())
+                    .analyzeClass(input, type.getName());
+        }
+        return id[0];
+    }
+
+    private void writeSource(
+            Path root,
+            String relativePath
+    ) throws IOException {
+        Path file = root.resolve(relativePath);
+        Files.createDirectories(file.getParent());
+        Files.writeString(file, "class Example {\n}\n");
     }
 
     private static void setPrivate(

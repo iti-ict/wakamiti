@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog][1],
 and this project adheres to [Semantic Versioning][2].
 
 
+## [2.1.0] - 2026-12-23
+
+### Added
+- Split the coverage report into modules with `jacoco.report.modules`, each one with its own class and source
+  directories, so the HTML, XML and CSV reports show a separate view per module.
+
+
 ## [2.0.2] - 2026-09-29
 
 ### Changed

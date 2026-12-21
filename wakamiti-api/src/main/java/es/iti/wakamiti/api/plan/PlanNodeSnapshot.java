@@ -185,7 +185,9 @@ public class PlanNodeSnapshot {
                 PlanNodeSnapshot::getFinishInstant,
                 (x, y) -> x.isAfter(y) ? x : y
         );
-        root.duration = maxChild(root, PlanNodeSnapshot::getDuration);
+        root.duration = root.startInstant == null || root.finishInstant == null
+                ? null
+                : Duration.between(Instant.parse(root.startInstant), Instant.parse(root.finishInstant)).toMillis();
         root.result = maxChild(root, PlanNodeSnapshot::getResult);
         root.testCaseResults = new LinkedHashMap<>();
         root.children.stream().map(PlanNodeSnapshot::getTestCaseResults).filter(Objects::nonNull)
