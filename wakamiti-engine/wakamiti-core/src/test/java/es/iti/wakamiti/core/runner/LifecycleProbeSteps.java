@@ -11,7 +11,9 @@ package es.iti.wakamiti.core.runner;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.locks.LockSupport;
 
 import es.iti.wakamiti.api.WakamitiException;
 import es.iti.wakamiti.api.WakamitiStepRunContext;
@@ -160,17 +162,25 @@ public class LifecycleProbeSteps implements StepContributor {
         throw new AssertionError("forced lifecycle assertion failure");
     }
 
+    /** Lets the given time elapse in the current thread, giving up if the thread is interrupted. */
+    private static void pause(
+            long millis
+    ) {
+        long deadline = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(millis);
+        long remaining = deadline - System.nanoTime();
+        while (remaining > 0 && !Thread.currentThread().isInterrupted()) {
+            LockSupport.parkNanos(remaining);
+            remaining = deadline - System.nanoTime();
+        }
+    }
+
     private void addEvent(
             String event,
             FailurePoint point
     ) {
         EVENTS.add(event);
         if (delayPoints.contains(point)) {
-            try {
-                Thread.sleep(delayMillis);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
+            pause(delayMillis);
         }
         if (failurePoints.contains(point)) {
             throw new WakamitiException("forced {} error", event);
