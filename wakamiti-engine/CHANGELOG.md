@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   execution, including their setup and teardown, instead of only the time spent in their children. The finish of a
   node is the moment it actually finished, not the moment its worst-result child did. Durations of the output of
   previous versions are therefore not directly comparable.
+- The Docker image can download modules again when `/repository` is a mounted volume that belongs to another user
+  (for example, a volume created by a previous version of the image): the volume is now handed over to the user
+  running Wakamiti at startup, instead of failing with an access denied error.
 
 
 ## [3.2.1] - 2026-12-04

@@ -31,6 +31,14 @@ if [ "$(id -u)" = "0" ]; then
 		# do not cross into mounted volumes (e.g. the module repository)
 		find /home/wakamiti -xdev ! -user "$uid" -exec chown "$uid:$gid" {} +
 	fi
+	# the module repository is usually a mounted volume (skipped by the -xdev above), and it may have been created by a
+	# previous image version or with another owner, so make sure Wakamiti can write to it
+	repository_uid=$(id -u wakamiti)
+	repository_gid=$(id -g wakamiti)
+	if [ -d "$WAKAMITI_REPOSITORY" ]; then
+		find "$WAKAMITI_REPOSITORY/" \( ! -user "$repository_uid" -o ! -group "$repository_gid" \) \
+			-exec chown "$repository_uid:$repository_gid" {} +
+	fi
 	export HOME=/home/wakamiti
 	exec su-exec wakamiti:wakamitigroup wakamiti "$@"
 fi
