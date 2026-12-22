@@ -87,10 +87,6 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Set up QEMU
-        if: ${{ steps.docker-meta.outputs.exists == 'false' }}
-        uses: docker/setup-qemu-action@c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
-
       - name: Set up Docker Buildx
         if: ${{ steps.docker-meta.outputs.exists == 'false' }}
         uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
@@ -102,12 +98,12 @@ jobs:
           username: wakamiti
           password: ${{ secrets.WAKAMITI_DOCKER_PWD }}
 
-      - name: Publish Docker tagged version and latest version (amd64 and arm64)
+      - name: Publish Docker tagged version and latest version (amd64)
         if: ${{ steps.docker-meta.outputs.exists == 'false' }}
         uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6
         with:
           context: wakamiti-engine/wakamiti-docker
-          platforms: linux/amd64,linux/arm64
+          platforms: linux/amd64
           push: true
           tags: |
             wakamiti/wakamiti:${{ steps.docker-meta.outputs.version }}

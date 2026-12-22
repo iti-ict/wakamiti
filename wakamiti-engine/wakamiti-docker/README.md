@@ -4,7 +4,7 @@
 in Gherkin and executed by an engine whose steps, data types and reporters come from pluggable modules.
 
 This image bundles the Wakamiti launcher on top of a Java 17 runtime (Eclipse Temurin, Alpine). It is published for
-`linux/amd64` and `linux/arm64`.
+`linux/amd64`.
 
 ## Tags
 
