@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog][1],
 and this project adheres to [Semantic Versioning][2].
 
 
-## [2.1.0] - 2026-12-23
+## [2.1.0] - 2026-12-22
 
 ### Added
 - Split the coverage report into modules with `jacoco.report.modules`, each one with its own class and source

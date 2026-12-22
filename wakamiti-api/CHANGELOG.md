@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
-## [2.13.0] - 2026-12-23
+## [2.13.0] - 2026-12-22
 
 ### Added
 - A listener can now be registered in the event dispatcher to be notified right before and right after each observer
